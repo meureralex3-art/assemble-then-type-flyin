@@ -1,0 +1,41 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1920
+PlayResY: 1080
+WrapStyle: 2
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Narr,Liberation Serif,50,&H00DDEBF2,&H00DDEBF2,&H00101010,&H80000000,0,0,0,0,100,100,0.5,0,1,2.4,1.2,2,160,160,70,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:02.36,0:00:04.65,Narr,,0,0,0,,{\fad(180,220)}São Paulo, 1930.
+Dialogue: 0,0:00:04.70,0:00:06.61,Narr,,0,0,0,,{\fad(180,220)}Vista do alto, a cidade ainda é baixa:
+Dialogue: 0,0:00:06.66,0:00:10.58,Narr,,0,0,0,,{\fad(180,220)}telhados de barro, torres de igrejas e,\Nno horizonte, as chaminés das fábricas.
+Dialogue: 0,0:00:10.63,0:00:16.10,Narr,,0,0,0,,{\fad(180,220)}Quase um milhão de pessoas vivem aqui,\Ne esse número não para de crescer.
+Dialogue: 0,0:00:21.89,0:00:25.63,Narr,,0,0,0,,{\fad(180,220)}No centro, os bondes elétricos da\NLight deslizam sobre os trilhos,
+Dialogue: 0,0:00:25.68,0:00:28.91,Narr,,0,0,0,,{\fad(180,220)}dividindo as ruas com automóveis,\Ncarroças e bicicletas.
+Dialogue: 0,0:00:28.96,0:00:31.94,Narr,,0,0,0,,{\fad(180,220)}Há apenas dois anos, a cidade mudou a mão de direção:
+Dialogue: 0,0:00:31.99,0:00:34.40,Narr,,0,0,0,,{\fad(180,220)}os veículos agora circulam pela direita.
+Dialogue: 0,0:00:34.45,0:00:36.33,Narr,,0,0,0,,{\fad(180,220)}Nenhum homem sai sem chapéu.
+Dialogue: 0,0:00:46.89,0:00:48.26,Narr,,0,0,0,,{\fad(180,220)}Este é o coração da cidade.
+Dialogue: 0,0:00:48.31,0:00:53.17,Narr,,0,0,0,,{\fad(180,220)}O Viaduto do Chá, ainda de ferro,\Natravessa o Vale do Anhangabaú,
+Dialogue: 0,0:00:53.22,0:00:54.91,Narr,,0,0,0,,{\fad(180,220)}transformado em parque, com jardins e alamedas.
+Dialogue: 0,0:00:54.96,0:00:59.05,Narr,,0,0,0,,{\fad(180,220)}Ao fundo, o Theatro Municipal, inaugurado em 1911.
+Dialogue: 0,0:00:59.10,0:01:03.40,Narr,,0,0,0,,{\fad(180,220)}E ali perto, o Edifício Martinelli,\No prédio mais alto do país.
+Dialogue: 0,0:01:11.88,0:01:15.39,Narr,,0,0,0,,{\fad(180,220)}Na Avenida Paulista, no alto\Ndo espigão, a paisagem é outra.
+Dialogue: 0,0:01:15.44,0:01:17.87,Narr,,0,0,0,,{\fad(180,220)}Aberta em 1891,
+Dialogue: 0,0:01:17.92,0:01:23.56,Narr,,0,0,0,,{\fad(180,220)}ela reúne os palacetes dos barões do café e\Ndos grandes industriais, cercados de jardins.
+Dialogue: 0,0:01:23.61,0:01:28.59,Narr,,0,0,0,,{\fad(180,220)}No Belvedere do Trianon, as famílias\Npasseiam e admiram a cidade lá embaixo.
+Dialogue: 0,0:01:36.87,0:01:37.93,Narr,,0,0,0,,{\fad(180,220)}A vida começa cedo.
+Dialogue: 0,0:01:37.98,0:01:40.89,Narr,,0,0,0,,{\fad(180,220)}Comerciantes abrem as portas, os mercados se enchem,
+Dialogue: 0,0:01:40.94,0:01:44.50,Narr,,0,0,0,,{\fad(180,220)}e milhares de operários seguem para\Nas fábricas do Brás e da Mooca.
+Dialogue: 0,0:01:44.55,0:01:46.83,Narr,,0,0,0,,{\fad(180,220)}Italianos, espanhóis, portugueses, japoneses,
+Dialogue: 0,0:01:46.88,0:01:52.33,Narr,,0,0,0,,{\fad(180,220)}sírios e libaneses dividem a cidade com\Nbrasileiros negros e migrantes do interior,
+Dialogue: 0,0:01:52.38,0:01:55.95,Narr,,0,0,0,,{\fad(180,220)}que a construíram enfrentando exclusão e preconceito.
+Dialogue: 0,0:02:02.99,0:02:07.57,Narr,,0,0,0,,{\fad(180,220)}O café, que fez a riqueza paulista, vive\Na crise da quebra da Bolsa de Nova York,
+Dialogue: 0,0:02:07.62,0:02:10.35,Narr,,0,0,0,,{\fad(180,220)}e 1930 é ano de revolução.
+Dialogue: 0,0:02:10.40,0:02:13.95,Narr,,0,0,0,,{\fad(180,220)}Mas a indústria avança, e a\Ncidade se transforma a cada dia.
+Dialogue: 0,0:02:14.00,0:02:17.02,Narr,,0,0,0,,{\fad(180,220)}Esta São Paulo de garoa e bondes não existe mais.
+Dialogue: 0,0:02:17.07,0:02:20.13,Narr,,0,0,0,,{\fad(180,220)}Foi dela, porém, que nasceu a metrópole de hoje.
