@@ -1,0 +1,104 @@
+<title>São Paulo em 1930</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poiret+One&family=Spectral:ital,wght@0,400;0,500;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: a cinema screen on top, the reel's chapters and the narrator's script below, two columns that stack on phones. */
+:root {
+  --bg: #131210; --surface: #1c1a17; --ink: #ece5d6; --muted: #a39b8c; --rule: #34302a; --accent: #cfa967; --screen: #000;
+  --display: 'Poiret One', 'Futura', 'Century Gothic', sans-serif;
+  --body: 'Spectral', Georgia, 'Times New Roman', serif;
+  --mono: 'IBM Plex Mono', ui-monospace, Menlo, monospace;
+  color-scheme: dark;
+}
+@media (prefers-color-scheme: light) { :root:not([data-theme="dark"]) {
+  --bg: #ecebe6; --surface: #f6f5f1; --ink: #1c1a16; --muted: #5d574d; --rule: #cfcbc1; --accent: #8a6326; --screen: #0d0c0b; color-scheme: light } }
+:root[data-theme="light"] { --bg: #ecebe6; --surface: #f6f5f1; --ink: #1c1a16; --muted: #5d574d; --rule: #cfcbc1; --accent: #8a6326; --screen: #0d0c0b; color-scheme: light }
+
+body { background: var(--bg); color: var(--ink); font-family: var(--body); font-size: 17px; line-height: 1.6; }
+.wrap { max-width: 1160px; margin: 0 auto; padding-block: 32px 64px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px));
+  display: grid; gap: 28px; }
+header { display: grid; gap: 4px; text-align: center; }
+.eyebrow { font: 500 12px var(--mono); letter-spacing: .22em; text-transform: uppercase; color: var(--muted); }
+h1 { font-family: var(--display); font-weight: 400; font-size: clamp(40px, 8vw, 84px); line-height: 1; margin: 6px 0 0; letter-spacing: .02em; text-wrap: balance; }
+.sub { font-style: italic; color: var(--accent); font-size: clamp(17px, 2.4vw, 23px); margin: 6px 0 0; }
+.screen { width: 100%; max-width: 100%; aspect-ratio: 16 / 9; background: var(--screen); border-radius: 3px; overflow: hidden; box-shadow: 0 0 0 1px var(--rule); }
+.screen video { width: 100%; height: 100%; display: block; }
+.grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 40px; align-items: start; }
+@media (max-width: 760px) { .grid { grid-template-columns: minmax(0, 1fr); gap: 28px; } }
+h2 { font-family: var(--display); font-weight: 400; font-size: 30px; margin: 0 0 10px; letter-spacing: .03em; }
+ol.chapters { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--rule); }
+.chapters button { all: unset; box-sizing: border-box; cursor: pointer; display: grid; grid-template-columns: 6ch 1fr; gap: 12px; width: 100%; padding: 11px 4px; border-bottom: 1px solid var(--rule); }
+.chapters button:hover .t, .chapters li.on .t { color: var(--accent); }
+.chapters button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.chapters .ts { font: 500 13px var(--mono); color: var(--muted); font-variant-numeric: tabular-nums; padding-top: 3px; }
+.chapters .t { font-weight: 500; }
+.chapters .d { display: block; color: var(--muted); font-size: 14.5px; line-height: 1.45; }
+.script p { margin: 0 0 14px; padding-left: 14px; border-left: 2px solid transparent; color: var(--muted); transition: color .3s, border-color .3s; max-width: 62ch; }
+.script p.on { color: var(--ink); border-left-color: var(--accent); }
+.script .ts { font: 500 12px var(--mono); color: var(--accent); margin-right: 8px; font-variant-numeric: tabular-nums; }
+.notes { border-top: 1px solid var(--rule); padding-top: 18px; color: var(--muted); font-size: 15px; display: grid; gap: 8px; max-width: 80ch; }
+.notes b { color: var(--ink); font-weight: 500; }
+@media (prefers-reduced-motion: reduce) { .script p { transition: none; } }
+</style>
+
+<div class="wrap">
+  <header>
+    <div class="eyebrow">Documentário · 2 min 30 s · reconstrução em código</div>
+    <h1>São Paulo em 1930</h1>
+    <p class="sub">Uma viagem a uma cidade que não existe mais</p>
+  </header>
+
+  <div class="screen"><video id="v" src="sao-paulo-1930.mp4" controls playsinline preload="metadata"></video></div>
+
+  <div class="grid">
+    <section>
+      <h2>Capítulos</h2>
+      <ol class="chapters" id="chapters"></ol>
+    </section>
+    <section class="script">
+      <h2>Narração</h2>
+      <div id="script"></div>
+    </section>
+  </div>
+
+  <div class="notes">
+    <div><b>Como foi feito.</b> A cidade é um cenário 3D gerado em código, sem imagens, modelos ou texturas baixados: Vale do Anhangabaú, Viaduto do Chá de ferro, Theatro Municipal, Edifício Martinelli, Mosteiro de São Bento, a Sé em obras, a Avenida Paulista com o Belvedere Trianon e um bairro operário do Brás. A película (grão, poeira, riscos, tremulação, sépia) é um shader. Música, ruídos de rua e narração também foram sintetizados.</div>
+    <div><b>Limites.</b> Não é fotorrealista. Os prédios comuns, lojas e letreiros são ilustrativos. O vídeo foi renderizado em 1920×1080 e ampliado para 4K. A voz é sintética. Os fatos citados vêm de conhecimento histórico geral e não foram conferidos em arquivos durante a produção.</div>
+  </div>
+</div>
+
+<script>
+const CH = [
+  [0, 'A cidade vista do alto', 'Telhados de barro, torres de igreja, o Martinelli e as chaminés do Brás no horizonte.'],
+  [20, 'As ruas e os transportes', 'Bondes abertos e o "camarão", Fords, carroças, bicicletas e pedestres de chapéu.'],
+  [45, 'O coração da cidade', 'Os jardins do Anhangabaú, o Viaduto do Chá ainda de ferro e o Theatro Municipal.'],
+  [70, 'A Avenida Paulista', 'Palacetes entre jardins, grades de ferro, árvores e o Belvedere Trianon.'],
+  [95, 'O cotidiano', 'Uma loja abre as portas, a feira no largo, operários a caminho da fábrica, o café.'],
+  [120, 'Uma cidade em transformação', 'Andaimes, fábricas e a câmera que se afasta sobre a cidade.'],
+];
+const NAR = [
+  [2.5, 15.8, 'São Paulo, mil novecentos e trinta. Vista do alto, a cidade ainda é baixa: telhados de barro, torres de igrejas e, no horizonte, as chaminés das fábricas. Quase um milhão de pessoas vivem aqui, e esse número não para de crescer.'],
+  [22.0, 36.0, 'No centro, os bondes elétricos da Light deslizam sobre os trilhos, dividindo as ruas com automóveis, carroças e bicicletas. Há apenas dois anos, a cidade mudou a mão de direção: os veículos agora circulam pela direita. Nenhum homem sai sem chapéu.'],
+  [47.0, 63.2, 'Este é o coração da cidade. O Viaduto do Chá, ainda de ferro, atravessa o Vale do Anhangabaú, transformado em parque, com jardins e alamedas. Ao fundo, o Theatro Municipal, inaugurado em mil novecentos e onze. E ali perto, o Edifício Martinelli, o prédio mais alto do país.'],
+  [72.0, 88.2, 'Na Avenida Paulista, no alto do espigão, a paisagem é outra. Aberta em mil oitocentos e noventa e um, ela reúne os palacetes dos barões do café e dos grandes industriais, cercados de jardins. No Belvedere do Trianon, as famílias passeiam e admiram a cidade lá embaixo.'],
+  [97.0, 115.8, 'A vida começa cedo. Comerciantes abrem as portas, os mercados se enchem, e milhares de operários seguem para as fábricas do Brás e da Mooca. Italianos, espanhóis, portugueses, japoneses, sírios e libaneses dividem a cidade com brasileiros negros e migrantes do interior, que a construíram enfrentando exclusão e preconceito.'],
+  [123.0, 139.9, 'O café, que fez a riqueza paulista, vive a crise da quebra da Bolsa de Nova York, e mil novecentos e trinta é ano de revolução. Mas a indústria avança, e a cidade se transforma a cada dia. Esta São Paulo de garoa e bondes não existe mais. Foi dela, porém, que nasceu a metrópole de hoje.'],
+];
+const v = document.getElementById('v');
+const fmt = (s) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`;
+const chEl = document.getElementById('chapters'), scEl = document.getElementById('script');
+CH.forEach(([t, title, d], i) => {
+  const li = document.createElement('li');
+  li.innerHTML = `<button id="ch-${i}"><span class="ts">${fmt(t)}</span><span><span class="t">${title}</span><span class="d">${d}</span></span></button>`;
+  li.querySelector('button').onclick = () => { v.currentTime = t + 0.05; v.play().catch(() => {}); };
+  chEl.appendChild(li);
+});
+NAR.forEach(([a, , text]) => { const p = document.createElement('p'); p.innerHTML = `<span class="ts">${fmt(a)}</span>${text}`; scEl.appendChild(p); });
+v.addEventListener('timeupdate', () => {
+  const t = v.currentTime;
+  [...chEl.children].forEach((li, i) => li.classList.toggle('on', t >= CH[i][0] && t < (CH[i + 1]?.[0] ?? 999)));
+  [...scEl.children].forEach((p, i) => p.classList.toggle('on', t >= NAR[i][0] - 0.3 && t <= NAR[i][1] + 0.5));
+});
+</script>

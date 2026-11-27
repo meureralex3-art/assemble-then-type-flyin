@@ -1,0 +1,19 @@
+<title>São Paulo 1930 render</title>
+<style>html,body{margin:0;background:#000;overflow:hidden}canvas{display:block}</style>
+<canvas id="c"></canvas>
+<script type="importmap">
+{ "imports": {
+  "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+} }
+</script>
+<script type="module">
+const W = window.__W__ || 1920, H = window.__H__ || 1080;
+const c = document.getElementById('c'); c.width = W; c.height = H; c.style.width = W + 'px'; c.style.height = H + 'px';
+const { createFilm } = await import('./js/film.js');
+const t0 = performance.now();
+const film = await createFilm(c, { width: W, height: H });
+window.__BUILD_MS__ = performance.now() - t0;
+window.renderFrame = (t, frame) => film.renderAt(t, frame);
+window.__READY__ = true;
+</script>
