@@ -1,0 +1,263 @@
+{
+  "title": "Market Street, San Francisco - afternoon of April 17, 1906",
+  "scope": "Ferry Building to Fifth Street",
+  "verification_note": "Facts below are drawn from general published knowledge of these sources. The archives themselves (Sanborn sheets, the Miles Brothers film, OpenSFHistory, Library of Congress and David Rumsey scans, USGS sheets) were NOT opened while building this file, so every record carries verified_against_source: false. Confidence is the author's estimate: high = well-documented landmark fact; medium = approximate (position or height within ~15%); low = plausible reconstruction / illustrative infill.",
+  "coordinate_system": {
+    "x": "metres along the Market Street centreline, 0 = west face of the Ferry Building, increasing up-street (south-west, bearing about 233 deg)",
+    "z": "metres across the street, positive = north/west side (right-hand side when walking up-street)",
+    "street_width_m": 36.6,
+    "street_width_source": "S1",
+    "street_width_note": "120 ft right-of-way",
+    "sidewalk_width_m": 6.1,
+    "ground_slope": "y = 0.003 * x (about +4.5 m from the Ferry Building to Fifth St)",
+    "ground_slope_source": "S6",
+    "ground_slope_confidence": "low"
+  },
+  "sources": {
+    "S1": "Sanborn Fire Insurance Maps, San Francisco, 1899-1905 (Library of Congress, Geography & Map Division)",
+    "S2": "Miles Brothers, 'A Trip Down Market Street' (film, spring 1906; Library of Congress / Prelinger Archives)",
+    "S3": "OpenSFHistory (Western Neighborhoods Project) photograph collection",
+    "S4": "Library of Congress Prints & Photographs (Detroit Publishing Co. and others), San Francisco views 1895-1906",
+    "S5": "David Rumsey Map Collection, San Francisco maps and bird's-eye views c. 1900-1906",
+    "S6": "USGS San Francisco topographic sheet (1899 edition) and later survey data",
+    "S7": "Published architectural histories / landmark designations for the named buildings"
+  },
+  "cross_streets": [
+    { "name": "The Embarcadero (East St)", "side": "both", "x": 70, "width": 30, "source": "S1", "confidence": "medium" },
+    { "name": "Steuart", "side": "S", "x": 165, "width": 18, "source": "S1", "confidence": "medium" },
+    { "name": "Drumm", "side": "N", "x": 175, "width": 18, "source": "S1", "confidence": "medium" },
+    { "name": "Spear", "side": "S", "x": 275, "width": 18, "source": "S1", "confidence": "medium" },
+    { "name": "Davis", "side": "N", "x": 280, "width": 15, "source": "S1", "confidence": "medium" },
+    { "name": "Main", "side": "S", "x": 385, "width": 18, "source": "S1", "confidence": "medium" },
+    { "name": "Front", "side": "N", "x": 400, "width": 18, "source": "S1", "confidence": "medium" },
+    { "name": "Beale", "side": "S", "x": 495, "width": 18, "source": "S1", "confidence": "medium" },
+    { "name": "Battery", "side": "N", "x": 540, "width": 18, "source": "S1", "confidence": "medium" },
+    { "name": "Fremont", "side": "S", "x": 605, "width": 18, "source": "S1", "confidence": "medium" },
+    { "name": "Sansome / Bush", "side": "N", "x": 690, "width": 22, "source": "S1", "confidence": "medium" },
+    { "name": "First", "side": "S", "x": 715, "width": 20, "source": "S1", "confidence": "medium" },
+    { "name": "Montgomery / Post", "side": "N", "x": 870, "width": 22, "source": "S1", "confidence": "medium" },
+    { "name": "Second", "side": "S", "x": 885, "width": 22, "source": "S1", "confidence": "medium" },
+    { "name": "New Montgomery", "side": "S", "x": 990, "width": 18, "source": "S1", "confidence": "medium" },
+    { "name": "Kearny / Geary", "side": "N", "x": 1060, "width": 24, "source": "S1", "confidence": "medium" },
+    { "name": "Third", "side": "S", "x": 1095, "width": 22, "source": "S1", "confidence": "medium" },
+    { "name": "Grant Ave / O'Farrell", "side": "N", "x": 1165, "width": 20, "source": "S1", "confidence": "low" },
+    { "name": "Stockton / Ellis", "side": "N", "x": 1290, "width": 20, "source": "S1", "confidence": "low" },
+    { "name": "Fourth", "side": "S", "x": 1290, "width": 22, "source": "S1", "confidence": "medium" },
+    { "name": "Powell", "side": "N", "x": 1500, "width": 22, "source": "S1", "confidence": "medium" },
+    { "name": "Fifth", "side": "S", "x": 1500, "width": 22, "source": "S1", "confidence": "medium" }
+  ],
+  "landmarks": [
+    {
+      "id": "ferry_building",
+      "name": "Ferry Building (Union Depot and Ferry House)",
+      "generator": "ferry_building",
+      "built": 1898,
+      "side": "axis",
+      "x_start": -26, "x_end": 0,
+      "frontage_along_embarcadero_m": 200,
+      "height_m": 75,
+      "eave_height_m": 16,
+      "floors": 2,
+      "facade_material": "Colusa sandstone over steel frame; arcaded ground floor",
+      "color": "#cfc6b4",
+      "occupant": "Southern Pacific / State Board of Harbor Commissioners ferry terminal",
+      "facts": [
+        { "fact": "Clock tower about 245 ft (75 m), modelled on the Giralda, Seville", "source": "S7", "confidence": "high" },
+        { "fact": "Terminates the Market Street axis", "source": "S5", "confidence": "high" },
+        { "fact": "Building length about 660 ft along the waterfront", "source": "S1", "confidence": "medium" }
+      ],
+      "verified_against_source": false
+    },
+    {
+      "id": "grand_hotel",
+      "name": "Grand Hotel",
+      "generator": "victorian_commercial",
+      "built": 1869,
+      "side": "S",
+      "x_start": 897, "x_end": 979, "depth": 45,
+      "height_m": 24, "floors": 5,
+      "facade_material": "Painted brick, Italianate, bay windows",
+      "color": "#d9cdb3",
+      "features": ["bay_windows", "mansard"],
+      "occupant": "Grand Hotel",
+      "facts": [
+        { "fact": "Stood on Market between Second and New Montgomery, linked to the Palace by a bridge", "source": "S7", "confidence": "medium" },
+        { "fact": "Height / storeys", "source": "S4", "confidence": "low" }
+      ],
+      "verified_against_source": false
+    },
+    {
+      "id": "palace_hotel",
+      "name": "Palace Hotel",
+      "generator": "victorian_commercial",
+      "built": 1875,
+      "side": "S",
+      "x_start": 1000, "x_end": 1084, "depth": 84,
+      "height_m": 37, "floors": 7,
+      "facade_material": "Brick, painted pale; tiers of projecting bay windows",
+      "color": "#ece6d6",
+      "features": ["bay_windows"],
+      "occupant": "Palace Hotel",
+      "facts": [
+        { "fact": "Seven storeys, famous for its rows of bay windows", "source": "S4", "confidence": "high" },
+        { "fact": "Market frontage from New Montgomery about 275 ft", "source": "S1", "confidence": "medium" }
+      ],
+      "verified_against_source": false
+    },
+    {
+      "id": "call_building",
+      "name": "Call Building (Claus Spreckels Building)",
+      "generator": "call_building",
+      "built": 1898,
+      "side": "S",
+      "x_start": 1106, "x_end": 1129, "depth": 23,
+      "height_m": 96, "floors": 15,
+      "facade_material": "Sandstone and terra cotta over steel frame; domed cupola",
+      "color": "#d8ccb4",
+      "occupant": "San Francisco Call newspaper",
+      "facts": [
+        { "fact": "315 ft (96 m), the tallest building west of the Mississippi in 1906", "source": "S7", "confidence": "high" },
+        { "fact": "75 ft square footprint at Third and Market", "source": "S1", "confidence": "medium" }
+      ],
+      "verified_against_source": false
+    },
+    {
+      "id": "chronicle_building",
+      "name": "Chronicle Building (de Young Building)",
+      "generator": "chronicle_building",
+      "built": 1890,
+      "side": "N",
+      "x_start": 1072, "x_end": 1112, "depth": 30,
+      "height_m": 66, "eave_height_m": 44, "floors": 10,
+      "facade_material": "Red brick and brownstone (Burnham & Root); corner clock tower",
+      "color": "#8f4a36",
+      "occupant": "San Francisco Chronicle",
+      "facts": [
+        { "fact": "Ten storeys with a corner clock tower about 218 ft", "source": "S7", "confidence": "high" },
+        { "fact": "At Kearny/Geary and Market, facing Lotta's Fountain", "source": "S4", "confidence": "high" }
+      ],
+      "verified_against_source": false
+    },
+    {
+      "id": "mutual_savings",
+      "name": "Mutual Savings Bank Building",
+      "generator": "victorian_commercial",
+      "built": 1902,
+      "side": "N",
+      "x_start": 1112, "x_end": 1132, "depth": 25,
+      "height_m": 48, "floors": 12,
+      "facade_material": "Sandstone, classical",
+      "color": "#cbbfa6",
+      "features": ["parapet"],
+      "occupant": "Mutual Savings Bank",
+      "facts": [
+        { "fact": "At 700 Market, Geary and Kearny", "source": "S7", "confidence": "medium" },
+        { "fact": "Height", "source": "S4", "confidence": "low" }
+      ],
+      "verified_against_source": false
+    },
+    {
+      "id": "crocker_building",
+      "name": "Crocker Building",
+      "generator": "victorian_commercial",
+      "built": 1892,
+      "side": "N",
+      "x_start": 885, "x_end": 935, "depth": 30,
+      "height_m": 50, "floors": 11,
+      "facade_material": "Granite base, brick and terra cotta",
+      "color": "#b9a689",
+      "features": ["parapet"],
+      "occupant": "Crocker Building (offices)",
+      "facts": [
+        { "fact": "Triangular block at Post, Montgomery and Market", "source": "S1", "confidence": "medium" },
+        { "fact": "About 11 storeys", "source": "S4", "confidence": "medium" }
+      ],
+      "verified_against_source": false
+    },
+    {
+      "id": "phelan_building",
+      "name": "Phelan Building (1881)",
+      "generator": "victorian_commercial",
+      "built": 1881,
+      "side": "N",
+      "x_start": 1178, "x_end": 1240, "depth": 30,
+      "height_m": 27, "floors": 6,
+      "facade_material": "Painted cast iron and brick, Italianate",
+      "color": "#e2dac6",
+      "features": ["mansard"],
+      "occupant": "Phelan Building (offices, shops)",
+      "facts": [
+        { "fact": "Wedge block at O'Farrell, Grant and Market", "source": "S1", "confidence": "low" }
+      ],
+      "verified_against_source": false
+    },
+    {
+      "id": "emporium",
+      "name": "The Emporium (Parrott Building)",
+      "generator": "victorian_commercial",
+      "built": 1896,
+      "side": "S",
+      "x_start": 1335, "x_end": 1440, "depth": 80,
+      "height_m": 30, "floors": 6,
+      "facade_material": "Sandstone, Beaux-Arts; large arched entrance",
+      "color": "#d4c7aa",
+      "features": ["parapet", "central_arch"],
+      "occupant": "The Emporium department store",
+      "facts": [
+        { "fact": "Between Fourth and Fifth on the south side", "source": "S1", "confidence": "high" },
+        { "fact": "Six storeys", "source": "S4", "confidence": "medium" }
+      ],
+      "verified_against_source": false
+    },
+    {
+      "id": "flood_building",
+      "name": "James Flood Building",
+      "generator": "victorian_commercial",
+      "built": 1904,
+      "side": "N",
+      "x_start": 1435, "x_end": 1489, "depth": 45,
+      "height_m": 46, "floors": 12,
+      "facade_material": "Sandstone, Renaissance Revival",
+      "color": "#d6c9ad",
+      "features": ["parapet"],
+      "occupant": "Flood Building (offices, shops)",
+      "facts": [
+        { "fact": "Completed 1904 at Powell and Market", "source": "S7", "confidence": "high" },
+        { "fact": "12 storeys", "source": "S7", "confidence": "medium" }
+      ],
+      "verified_against_source": false
+    }
+  ],
+  "street_furniture": [
+    {
+      "id": "lottas_fountain",
+      "name": "Lotta's Fountain",
+      "generator": "lottas_fountain",
+      "built": 1875,
+      "x": 1082, "z": 9,
+      "height_m": 7.5,
+      "material": "Cast iron, painted",
+      "facts": [
+        { "fact": "At the junction of Market, Kearny and Geary, gift of Lotta Crabtree", "source": "S7", "confidence": "high" },
+        { "fact": "Height (before the 1916 extension)", "source": "S4", "confidence": "medium" }
+      ],
+      "verified_against_source": false
+    }
+  ],
+  "traffic": {
+    "cable_car_tracks_z": [-2.1, 2.1],
+    "facts": [
+      { "fact": "Two cable car tracks in the centre of Market, cable slot between the rails", "source": "S2", "confidence": "high" },
+      { "fact": "Mixed traffic of cable cars, horse wagons, a few automobiles, and pedestrians crossing freely", "source": "S2", "confidence": "high" },
+      { "fact": "Gas lamps and electric arc-light masts; many telegraph / telephone poles", "source": "S4", "confidence": "medium" }
+    ]
+  },
+  "infill_policy": {
+    "note": "Blocks without a named landmark are filled with procedurally generated 3-7 storey Victorian commercial buildings. Their occupants and signs are generic trades (e.g. DRY GOODS, HARDWARE), not historical tenants. Treat as illustrative.",
+    "source": "S2 (overall character only)",
+    "confidence": "low"
+  },
+  "topography": {
+    "twin_peaks": { "distance_beyond_fifth_m": 3800, "height_m": 280, "source": "S6", "confidence": "medium", "note": "Market Street's line points toward Twin Peaks" }
+  }
+}

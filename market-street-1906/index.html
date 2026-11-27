@@ -1,0 +1,194 @@
+<title>Market Street, 1906</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Old+Standard+TT:ital,wght@0,400;0,700;1,400&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: one column — film strip on top (video or live scene), the source file as a ledger underneath. */
+:root {
+  --bg: #e9ebe8;
+  --surface: #f6f7f4;
+  --ink: #1c2124;
+  --muted: #5b6366;
+  --rule: #c9cdc8;
+  --brass: #8a5f17;
+  --stage: #0d0f10;
+  --hi: #2f6b3d; --mid: #8a5f17; --lo: #9b3b2c;
+  --display: 'Old Standard TT', 'Times New Roman', Georgia, serif;
+  --body: 'IBM Plex Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --mono: 'IBM Plex Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #121516; --surface: #1a1e20; --ink: #e3e1da; --muted: #9aa19f; --rule: #2e3437; --brass: #d3a650;
+  --stage: #000; --hi: #79b787; --mid: #d3a650; --lo: #e08a74; color-scheme: dark } }
+:root[data-theme="dark"] {
+  --bg: #121516; --surface: #1a1e20; --ink: #e3e1da; --muted: #9aa19f; --rule: #2e3437; --brass: #d3a650;
+  --stage: #000; --hi: #79b787; --mid: #d3a650; --lo: #e08a74; color-scheme: dark }
+
+body { background: var(--bg); color: var(--ink); font-family: var(--body); font-size: 15px; line-height: 1.55; }
+.wrap { max-width: 1180px; margin: 0 auto; padding-block: 28px 56px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px));
+  display: grid; gap: 28px; }
+header { display: grid; gap: 6px; }
+.eyebrow { font-family: var(--mono); font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+h1 { font-family: var(--display); font-weight: 400; font-size: clamp(34px, 6vw, 60px); line-height: 1.02; margin: 0; text-wrap: balance; }
+h1 em { color: var(--brass); }
+.lede { max-width: 66ch; color: var(--muted); margin: 6px 0 0; }
+
+.film { display: grid; gap: 10px; }
+.tabs { display: flex; gap: 6px; flex-wrap: wrap; }
+.tabs button, .ctrl button { font: 500 13px var(--body); color: var(--ink); background: transparent; border: 1px solid var(--rule);
+  padding: 6px 12px; border-radius: 999px; cursor: pointer; }
+.tabs button[aria-selected="true"] { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+button:focus-visible, input:focus-visible { outline: 2px solid var(--brass); outline-offset: 2px; }
+.stage { position: relative; width: 100%; max-width: 100%; aspect-ratio: 16 / 9; background: var(--stage); overflow: hidden; border-radius: 4px; }
+.stage video, .stage canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.ctrl { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+.ctrl input[type=range] { flex: 1 1 220px; min-width: 0; accent-color: var(--brass); }
+.ctrl .time { font: 500 13px var(--mono); font-variant-numeric: tabular-nums; color: var(--muted); min-width: 5ch; }
+.note { font-size: 13px; color: var(--muted); }
+
+/* overlay captions (drawn into the live stage; the video has them baked in) */
+.cap { position: absolute; color: #f3ead6; text-shadow: 0 1px 8px rgba(0,0,0,.55); pointer-events: none; }
+.cap.top { left: 4.2%; top: 6%; }
+.cap .k { font-family: var(--mono); font-size: clamp(9px, 1.15vw, 13px); letter-spacing: .22em; text-transform: uppercase; opacity: .9; }
+.cap .t { font-family: var(--display); font-size: clamp(16px, 2.7vw, 34px); line-height: 1.1; margin-top: .25em; }
+.cap.end { left: 0; right: 0; bottom: 9%; text-align: center; font-family: var(--display); font-style: italic; font-size: clamp(13px, 2.1vw, 26px); }
+.vignette { position: absolute; inset: 0; pointer-events: none; background: radial-gradient(ellipse at center, transparent 55%, rgba(10,8,4,.42) 100%); }
+
+section h2 { font-family: var(--display); font-weight: 400; font-size: 28px; margin: 0 0 4px; }
+.ledger { overflow-x: auto; border-top: 1px solid var(--ink); }
+table { border-collapse: collapse; width: 100%; min-width: 760px; font-size: 13.5px; }
+th { font: 500 11px var(--mono); text-transform: uppercase; letter-spacing: .08em; color: var(--muted); text-align: left; padding: 10px 10px 8px; border-bottom: 1px solid var(--rule); }
+td { padding: 10px; border-bottom: 1px solid var(--rule); vertical-align: top; }
+td.num { font-family: var(--mono); font-variant-numeric: tabular-nums; white-space: nowrap; }
+td .name { font-weight: 600; }
+td .sub { color: var(--muted); font-size: 12.5px; }
+.chip { display: inline-block; font: 500 11px var(--mono); padding: 1px 7px; border-radius: 3px; border: 1px solid currentColor; margin: 0 4px 3px 0; white-space: nowrap; }
+.chip.high { color: var(--hi); } .chip.medium { color: var(--mid); } .chip.low { color: var(--lo); }
+.src { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 6px 24px; margin-top: 14px; font-size: 13px; color: var(--muted); }
+.src b { font-family: var(--mono); color: var(--ink); font-weight: 500; margin-right: 6px; }
+.warn { border-left: 3px solid var(--brass); padding: 4px 0 4px 12px; color: var(--muted); max-width: 80ch; font-size: 13.5px; }
+
+/* render mode: the stage only, fixed size, for frame capture */
+body.render { background: #000; }
+body.render .wrap > :not(.film), body.render .tabs, body.render .ctrl, body.render .note { display: none; }
+body.render .wrap { padding: 0; max-width: none; }
+body.render .stage { width: 1280px; height: 720px; border-radius: 0; }
+@media (prefers-reduced-motion: reduce) { .stage video { animation: none; } }
+</style>
+
+<div class="wrap">
+  <header>
+    <div class="eyebrow">San Francisco · Tuesday, April 17, 1906 · early afternoon</div>
+    <h1>Market Street, <em>the day before</em></h1>
+    <p class="lede">A ten-second flight from behind the Ferry Building tower up Market Street to Third, past the Palace Hotel, the Chronicle clock and the domed Call Building. Every building is generated in code from the source file below. The earthquake struck at 5:12 the next morning.</p>
+  </header>
+
+  <div class="film">
+    <div class="tabs" role="tablist">
+      <button id="tab-video" role="tab" aria-selected="true">Film (MP4)</button>
+      <button id="tab-live" role="tab" aria-selected="false">Live 3D</button>
+    </div>
+    <div class="stage" id="stage">
+      <video id="video" src="market-street-1906.mp4" playsinline muted loop autoplay controls></video>
+      <canvas id="c" hidden></canvas>
+      <div id="overlay" hidden>
+        <div class="vignette"></div>
+        <div class="cap top" id="capTop"><div class="k">Market Street · San Francisco</div><div class="t">Tuesday, April 17, 1906</div></div>
+        <div class="cap end" id="capEnd">At 5:12 the next morning, the earthquake struck.</div>
+      </div>
+    </div>
+    <div class="ctrl" id="ctrl" hidden>
+      <button id="play">Pause</button>
+      <input id="scrub" type="range" min="0" max="10" step="0.01" value="0" aria-label="Time">
+      <span class="time" id="time">0.0 s</span>
+    </div>
+    <p class="note" id="note">The live scene renders the same camera path in your browser and needs a GPU; it can take a few seconds to build.</p>
+  </div>
+
+  <section>
+    <h2>Source file</h2>
+    <p class="warn" id="verify"></p>
+    <div class="ledger">
+      <table>
+        <thead><tr><th>Building</th><th>Built</th><th>Height</th><th>Facade · occupant</th><th>Facts and confidence</th></tr></thead>
+        <tbody id="rows"></tbody>
+      </table>
+    </div>
+    <div class="src" id="sources"></div>
+  </section>
+</div>
+
+<script type="importmap">
+{ "imports": {
+  "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+} }
+</script>
+<script type="module">
+const RENDER = !!window.__RENDER__;
+const $ = (id) => document.getElementById(id);
+const data = await (await fetch('data/market_street_1906.json')).json();
+
+// ---- ledger
+{
+  $('verify').textContent = data.verification_note;
+  const esc = (s) => String(s).replace(/[&<>]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c]));
+  const rows = [...data.landmarks, ...data.street_furniture].sort((a, b) => (a.x_start ?? a.x) - (b.x_start ?? b.x));
+  $('rows').innerHTML = rows.map(b => `<tr>
+    <td><div class="name">${esc(b.name)}</div><div class="sub">${b.side === 'N' ? 'North side' : b.side === 'S' ? 'South side' : 'On the axis'} · ${Math.round(b.x_start ?? b.x)} m up from the ferry</div></td>
+    <td class="num">${b.built}</td>
+    <td class="num">${b.height_m} m${b.floors ? `<div class="sub">${b.floors} floors</div>` : ''}</td>
+    <td>${esc(b.facade_material || b.material)}<div class="sub">${esc(b.occupant || '')}</div></td>
+    <td>${b.facts.map(f => `<div><span class="chip ${f.confidence}">${f.source} · ${f.confidence}</span>${esc(f.fact)}</div>`).join('')}</td>
+  </tr>`).join('');
+  $('sources').innerHTML = Object.entries(data.sources).map(([k, v]) => `<div><b>${k}</b>${esc(v)}</div>`).join('');
+}
+
+// ---- live scene
+let api = null, playing = true, t0 = performance.now(), tNow = 0;
+function captions(t) {
+  $('capTop').style.opacity = Math.max(0, Math.min(1, (t - 0.3) / 0.8, (7.0 - t) / 0.8));
+  $('capEnd').style.opacity = Math.max(0, Math.min(1, (t - 8.2) / 0.8));
+}
+async function boot() {
+  if (api) return api;
+  const { createScene } = await import('./js/scene.js');
+  const canvas = $('c');
+  const w = RENDER ? 1280 : canvas.clientWidth || 1280, h = RENDER ? 720 : canvas.clientHeight || 720;
+  api = await createScene(canvas, data, { width: w, height: h, pixelRatio: RENDER ? 1 : Math.min(2, devicePixelRatio) });
+  if (!RENDER) new ResizeObserver(() => api.resize(canvas.clientWidth, canvas.clientHeight)).observe(canvas);
+  return api;
+}
+function showLive(on) {
+  $('tab-live').setAttribute('aria-selected', on); $('tab-video').setAttribute('aria-selected', !on);
+  $('video').hidden = on; $('c').hidden = !on; $('overlay').hidden = !on; $('ctrl').hidden = !on;
+  if (on) { $('video').pause(); start(); } else { $('video').play().catch(() => {}); }
+}
+async function start() {
+  $('note').textContent = 'Building the street…';
+  await boot();
+  $('note').textContent = 'Live scene: drag the slider to scrub through the ten seconds.';
+  t0 = performance.now() - tNow * 1000;
+  const loop = () => {
+    if ($('c').hidden) return;
+    if (playing) tNow = ((performance.now() - t0) / 1000) % 10;
+    $('scrub').value = tNow; $('time').textContent = tNow.toFixed(1) + ' s';
+    captions(tNow); api.renderAt(tNow);
+    requestAnimationFrame(loop);
+  };
+  loop();
+}
+$('tab-live').onclick = () => showLive(true);
+$('tab-video').onclick = () => showLive(false);
+$('play').onclick = () => { playing = !playing; $('play').textContent = playing ? 'Pause' : 'Play'; t0 = performance.now() - tNow * 1000; };
+$('scrub').oninput = (e) => { tNow = +e.target.value; playing = false; $('play').textContent = 'Play'; };
+
+if (RENDER) {
+  document.body.classList.add('render');
+  $('video').remove(); $('c').hidden = false; $('overlay').hidden = false;
+  await boot();
+  window.renderFrame = (t) => { captions(t); api.renderAt(t); return api.stats; };
+  window.__READY__ = true;
+}
+</script>
