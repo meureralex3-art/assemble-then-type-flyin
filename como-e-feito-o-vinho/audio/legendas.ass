@@ -1,0 +1,71 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1080
+PlayResY: 1920
+WrapStyle: 0
+ScaledBorderAndShadow: yes
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Narr,Inter ExtraBold,74,&H00FFFFFF,&H00FFFFFF,&H00000000,&H96000000,0,0,0,0,100,100,0,0,1,5,3,2,90,90,560,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:01.52,0:00:02.73,Narr,,0,0,0,,{\fad(90,90)\t(0,120,\fscx104\fscy104)\t(120,220,\fscx100\fscy100)}Você já parou para pensar
+Dialogue: 0,0:00:02.73,0:00:03.98,Narr,,0,0,0,,{\fad(90,90)\t(0,120,\fscx104\fscy104)\t(120,220,\fscx100\fscy100)}em como uma simples {\c&H00D2FF&}uva{\c&HFFFFFF&} se
+Dialogue: 0,0:00:03.98,0:00:05.38,Narr,,0,0,0,,{\fad(90,90)\t(0,120,\fscx104\fscy104)\t(120,220,\fscx100\fscy100)}transforma em uma das bebidas
+Dialogue: 0,0:00:05.38,0:00:06.71,Narr,,0,0,0,,{\fad(90,90)\t(0,120,\fscx104\fscy104)\t(120,220,\fscx100\fscy100)}mais apreciadas do mundo?
+Dialogue: 0,0:00:06.71,0:00:08.15,Narr,,0,0,0,,{\fad(90,90)\t(0,120,\fscx104\fscy104)\t(120,220,\fscx100\fscy100)}A fabricação do {\c&H00D2FF&}vinho{\c&HFFFFFF&}
+Dialogue: 0,0:00:08.15,0:00:09.40,Narr,,0,0,0,,{\fad(90,90)\t(0,120,\fscx104\fscy104)\t(120,220,\fscx100\fscy100)}envolve {\c&H00D2FF&}tradição{\c&HFFFFFF&},
+Dialogue: 0,0:00:09.40,0:00:11.18,Narr,,0,0,0,,{\fad(90,90)\t(0,120,\fscx104\fscy104)\t(120,220,\fscx100\fscy100)}{\c&H00D2FF&}ciência{\c&HFFFFFF&} e um processo fascinante.
+Dialogue: 0,0:00:14.05,0:00:15.50,Narr,,0,0,0,,{\fad(90,90)\t(0,120,\fscx104\fscy104)\t(120,220,\fscx100\fscy100)}Tudo começa nos {\c&H00D2FF&}vinhedos{\c&HFFFFFF&}.
+Dialogue: 0,0:00:15.50,0:00:16.32,Narr,,0,0,0,,{\fad(90,90)\t(0,120,\fscx104\fscy104)\t(120,220,\fscx100\fscy100)}As {\c&H00D2FF&}videiras{\c&HFFFFFF&} são
+Dialogue: 0,0:00:16.32,0:00:17.81,Narr,,0,0,0,,{\fad(90,90)\t(0,120,\fscx104\fscy104)\t(120,220,\fscx100\fscy100)}cultivadas durante meses,
+Dialogue: 0,0:00:17.81,0:00:19.16,Narr,,0,0,0,,{\fad(90,90)\t(0,120,\fscx104\fscy104)\t(120,220,\fscx100\fscy100)}até que as {\c&H00D2FF&}uvas{\c&HFFFFFF&} atinjam o
+Dialogue: 0,0:00:19.16,0:00:20.78,Narr,,0,0,0,,{\fad(90,90)\t(0,120,\fscx104\fscy104)\t(120,220,\fscx100\fscy100)}ponto ideal de {\c&H00D2FF&}maturação{\c&HFFFFFF&}.
+Dialogue: 0,0:00:20.78,0:00:22.21,Narr,,0,0,0,,{\fad(90,90)\t(0,120,\fscx104\fscy104)\t(120,220,\fscx100\fscy100)}Quando chega o momento certo,
+Dialogue: 0,0:00:22.21,0:00:23.51,Narr,,0,0,0,,{\fad(90,90)\t(0,120,\fscx104\fscy104)\t(120,220,\fscx100\fscy100)}os cachos são {\c&H00D2FF&}colhidos{\c&HFFFFFF&} e
+Dialogue: 0,0:00:23.51,0:00:24.93,Narr,,0,0,0,,{\fad(90,90)\t(0,120,\fscx104\fscy104)\t(120,220,\fscx100\fscy100)}{\c&H00D2FF&}selecionados{\c&HFFFFFF&} para garantir
+Dialogue: 0,0:00:24.93,0:00:26.32,Narr,,0,0,0,,{\fad(90,90)\t(0,120,\fscx104\fscy104)\t(120,220,\fscx100\fscy100)}a qualidade do {\c&H00D2FF&}vinho{\c&HFFFFFF&}.
+Dialogue: 0,0:00:33.04,0:00:33.48,Narr,,0,0,0,,{\fad(90,90)\t(0,120,\fscx104\fscy104)\t(120,220,\fscx100\fscy100)}Depois da colheita,
+Dialogue: 0,0:00:33.48,0:00:33.93,Narr,,0,0,0,,{\fad(90,90)\t(0,120,\fscx104\fscy104)\t(120,220,\fscx100\fscy100)}as {\c&H00D2FF&}uvas{\c&HFFFFFF&} chegam à {\c&H00D2FF&}vinícola{\c&HFFFFFF&},
+Dialogue: 0,0:00:33.93,0:00:35.36,Narr,,0,0,0,,{\fad(90,90)\t(0,120,\fscx104\fscy104)\t(120,220,\fscx100\fscy100)}onde são selecionadas,
+Dialogue: 0,0:00:35.36,0:00:36.64,Narr,,0,0,0,,{\fad(90,90)\t(0,120,\fscx104\fscy104)\t(120,220,\fscx100\fscy100)}retiradas dos cachos e {\c&H00D2FF&}esmagadas{\c&HFFFFFF&}.
+Dialogue: 0,0:00:36.64,0:00:37.91,Narr,,0,0,0,,{\fad(90,90)\t(0,120,\fscx104\fscy104)\t(120,220,\fscx100\fscy100)}Esse processo libera
+Dialogue: 0,0:00:37.91,0:00:39.14,Narr,,0,0,0,,{\fad(90,90)\t(0,120,\fscx104\fscy104)\t(120,220,\fscx100\fscy100)}o suco da fruta,
+Dialogue: 0,0:00:39.14,0:00:41.30,Narr,,0,0,0,,{\fad(90,90)\t(0,120,\fscx104\fscy104)\t(120,220,\fscx100\fscy100)}conhecido como {\c&H00D2FF&}mosto{\c&HFFFFFF&},
+Dialogue: 0,0:00:41.30,0:00:43.73,Narr,,0,0,0,,{\fad(90,90)\t(0,120,\fscx104\fscy104)\t(120,220,\fscx100\fscy100)}que dará origem ao {\c&H00D2FF&}vinho{\c&HFFFFFF&}.
+Dialogue: 0,0:00:51.03,0:00:52.49,Narr,,0,0,0,,{\fad(90,90)\t(0,120,\fscx104\fscy104)\t(120,220,\fscx100\fscy100)}Agora começa uma das
+Dialogue: 0,0:00:52.49,0:00:54.50,Narr,,0,0,0,,{\fad(90,90)\t(0,120,\fscx104\fscy104)\t(120,220,\fscx100\fscy100)}etapas mais importantes:
+Dialogue: 0,0:00:54.50,0:00:58.66,Narr,,0,0,0,,{\fad(90,90)\t(0,120,\fscx104\fscy104)\t(120,220,\fscx100\fscy100)}a {\c&H00D2FF&}fermentação{\c&HFFFFFF&}.
+Dialogue: 0,0:00:58.76,0:01:00.03,Narr,,0,0,0,,{\fad(90,90)\t(0,120,\fscx104\fscy104)\t(120,220,\fscx100\fscy100)}{\c&H00D2FF&}Leveduras{\c&HFFFFFF&} transformam os
+Dialogue: 0,0:01:00.03,0:01:01.31,Narr,,0,0,0,,{\fad(90,90)\t(0,120,\fscx104\fscy104)\t(120,220,\fscx100\fscy100)}{\c&H00D2FF&}açúcares{\c&HFFFFFF&} naturais da {\c&H00D2FF&}uva{\c&HFFFFFF&}
+Dialogue: 0,0:01:01.31,0:01:02.86,Narr,,0,0,0,,{\fad(90,90)\t(0,120,\fscx104\fscy104)\t(120,220,\fscx100\fscy100)}em {\c&H00D2FF&}álcool{\c&HFFFFFF&} e {\c&H00D2FF&}gás carbônico{\c&HFFFFFF&}.
+Dialogue: 0,0:01:02.86,0:01:03.00,Narr,,0,0,0,,{\fad(90,90)\t(0,120,\fscx104\fscy104)\t(120,220,\fscx100\fscy100)}É nesse momento que o {\c&H00D2FF&}vinho{\c&HFFFFFF&}
+Dialogue: 0,0:01:03.00,0:01:03.14,Narr,,0,0,0,,{\fad(90,90)\t(0,120,\fscx104\fscy104)\t(120,220,\fscx100\fscy100)}começa a desenvolver suas
+Dialogue: 0,0:01:03.14,0:01:03.38,Narr,,0,0,0,,{\fad(90,90)\t(0,120,\fscx104\fscy104)\t(120,220,\fscx100\fscy100)}características de {\c&H00D2FF&}aroma{\c&HFFFFFF&},
+Dialogue: 0,0:01:03.38,0:01:04.60,Narr,,0,0,0,,{\fad(90,90)\t(0,120,\fscx104\fscy104)\t(120,220,\fscx100\fscy100)}{\c&H00D2FF&}sabor{\c&HFFFFFF&} e {\c&H00D2FF&}personalidade{\c&HFFFFFF&}.
+Dialogue: 0,0:01:14.57,0:01:15.71,Narr,,0,0,0,,{\fad(90,90)\t(0,120,\fscx104\fscy104)\t(120,220,\fscx100\fscy100)}Após a {\c&H00D2FF&}fermentação{\c&HFFFFFF&},
+Dialogue: 0,0:01:15.71,0:01:16.91,Narr,,0,0,0,,{\fad(90,90)\t(0,120,\fscx104\fscy104)\t(120,220,\fscx100\fscy100)}alguns {\c&H00D2FF&}vinhos{\c&HFFFFFF&} passam por
+Dialogue: 0,0:01:16.91,0:01:18.22,Narr,,0,0,0,,{\fad(90,90)\t(0,120,\fscx104\fscy104)\t(120,220,\fscx100\fscy100)}um período de {\c&H00D2FF&}maturação{\c&HFFFFFF&} em
+Dialogue: 0,0:01:18.22,0:01:19.88,Narr,,0,0,0,,{\fad(90,90)\t(0,120,\fscx104\fscy104)\t(120,220,\fscx100\fscy100)}tanques ou {\c&H00D2FF&}barris de carvalho{\c&HFFFFFF&}.
+Dialogue: 0,0:01:19.88,0:01:21.57,Narr,,0,0,0,,{\fad(90,90)\t(0,120,\fscx104\fscy104)\t(120,220,\fscx100\fscy100)}Esse tempo permite
+Dialogue: 0,0:01:21.57,0:01:24.03,Narr,,0,0,0,,{\fad(90,90)\t(0,120,\fscx104\fscy104)\t(120,220,\fscx100\fscy100)}desenvolver novos {\c&H00D2FF&}aromas{\c&HFFFFFF&},
+Dialogue: 0,0:01:24.03,0:01:24.45,Narr,,0,0,0,,{\fad(90,90)\t(0,120,\fscx104\fscy104)\t(120,220,\fscx100\fscy100)}suavizar sabores e criar
+Dialogue: 0,0:01:24.45,0:01:25.09,Narr,,0,0,0,,{\fad(90,90)\t(0,120,\fscx104\fscy104)\t(120,220,\fscx100\fscy100)}maior {\c&H00D2FF&}complexidade{\c&HFFFFFF&}.
+Dialogue: 0,0:01:25.09,0:01:26.14,Narr,,0,0,0,,{\fad(90,90)\t(0,120,\fscx104\fscy104)\t(120,220,\fscx100\fscy100)}Cada {\c&H00D2FF&}vinho{\c&HFFFFFF&} possui seu
+Dialogue: 0,0:01:26.14,0:01:27.75,Narr,,0,0,0,,{\fad(90,90)\t(0,120,\fscx104\fscy104)\t(120,220,\fscx100\fscy100)}próprio tempo de {\c&H00D2FF&}maturação{\c&HFFFFFF&}.
+Dialogue: 0,0:01:37.53,0:01:38.61,Narr,,0,0,0,,{\fad(90,90)\t(0,120,\fscx104\fscy104)\t(120,220,\fscx100\fscy100)}Depois da {\c&H00D2FF&}maturação{\c&HFFFFFF&},
+Dialogue: 0,0:01:38.61,0:01:40.53,Narr,,0,0,0,,{\fad(90,90)\t(0,120,\fscx104\fscy104)\t(120,220,\fscx100\fscy100)}o {\c&H00D2FF&}vinho{\c&HFFFFFF&} pode passar por processos
+Dialogue: 0,0:01:40.53,0:01:42.38,Narr,,0,0,0,,{\fad(90,90)\t(0,120,\fscx104\fscy104)\t(120,220,\fscx100\fscy100)}de {\c&H00D2FF&}clarificação{\c&HFFFFFF&} e {\c&H00D2FF&}filtragem{\c&HFFFFFF&}.
+Dialogue: 0,0:01:42.38,0:01:43.11,Narr,,0,0,0,,{\fad(90,90)\t(0,120,\fscx104\fscy104)\t(120,220,\fscx100\fscy100)}Em seguida, é
+Dialogue: 0,0:01:43.11,0:01:44.83,Narr,,0,0,0,,{\fad(90,90)\t(0,120,\fscx104\fscy104)\t(120,220,\fscx100\fscy100)}cuidadosamente {\c&H00D2FF&}engarrafado{\c&HFFFFFF&},
+Dialogue: 0,0:01:44.83,0:01:46.64,Narr,,0,0,0,,{\fad(90,90)\t(0,120,\fscx104\fscy104)\t(120,220,\fscx100\fscy100)}recebe sua {\c&H00D2FF&}rolha{\c&HFFFFFF&}, seu {\c&H00D2FF&}rótulo{\c&HFFFFFF&},
+Dialogue: 0,0:01:46.64,0:01:47.63,Narr,,0,0,0,,{\fad(90,90)\t(0,120,\fscx104\fscy104)\t(120,220,\fscx100\fscy100)}e está pronto para
+Dialogue: 0,0:01:47.63,0:01:49.20,Narr,,0,0,0,,{\fad(90,90)\t(0,120,\fscx104\fscy104)\t(120,220,\fscx100\fscy100)}chegar aos consumidores.
+Dialogue: 0,0:01:57.54,0:01:58.15,Narr,,0,0,0,,{\fad(90,90)\t(0,120,\fscx104\fscy104)\t(120,220,\fscx100\fscy100)}E assim,
+Dialogue: 0,0:01:58.15,0:01:59.66,Narr,,0,0,0,,{\fad(90,90)\t(0,120,\fscx104\fscy104)\t(120,220,\fscx100\fscy100)}uma pequena {\c&H00D2FF&}uva{\c&HFFFFFF&} passa por uma
+Dialogue: 0,0:01:59.66,0:02:01.35,Narr,,0,0,0,,{\fad(90,90)\t(0,120,\fscx104\fscy104)\t(120,220,\fscx100\fscy100)}{\c&H00D2FF&}transformação extraordinária{\c&HFFFFFF&},
+Dialogue: 0,0:02:01.35,0:02:02.53,Narr,,0,0,0,,{\fad(90,90)\t(0,120,\fscx104\fscy104)\t(120,220,\fscx100\fscy100)}até se tornar {\c&H00D2FF&}vinho{\c&HFFFFFF&}.
+Dialogue: 0,0:02:02.53,0:02:04.44,Narr,,0,0,0,,{\fad(90,90)\t(0,120,\fscx104\fscy104)\t(120,220,\fscx100\fscy100)}Um processo que combina {\c&H00D2FF&}natureza{\c&HFFFFFF&},
+Dialogue: 0,0:02:04.44,0:02:06.58,Narr,,0,0,0,,{\fad(90,90)\t(0,120,\fscx104\fscy104)\t(120,220,\fscx100\fscy100)}{\c&H00D2FF&}tecnologia{\c&HFFFFFF&} e séculos de {\c&H00D2FF&}tradição{\c&HFFFFFF&}.

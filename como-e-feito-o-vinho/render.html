@@ -1,0 +1,22 @@
+<!doctype html>
+<title>Vinho render</title>
+<style>html,body{margin:0;background:#000;overflow:hidden}canvas{display:block}</style>
+<canvas id="c"></canvas>
+<script type="importmap">
+{ "imports": {
+  "three": "./vendor/three/build/three.module.js",
+  "three/addons/": "./vendor/three/examples/jsm/"
+} }
+</script>
+<script type="module">
+const q = new URLSearchParams(location.search);
+const W = +(q.get('w') || 1080), H = +(q.get('h') || 1920);
+const c = document.getElementById('c'); c.width = W; c.height = H; c.style.width = W + 'px'; c.style.height = H + 'px';
+try {
+  const { createShots } = await import('./js/scenes.js');
+  const shots = await createShots(c, W, H);
+  window.renderShot = (name, t) => shots[name].render(t);
+  window.__SHOTS__ = Object.fromEntries(Object.entries(shots).map(([k, v]) => [k, v.dur]));
+  window.__READY__ = true;
+} catch (e) { window.__ERR__ = String(e.stack || e); }
+</script>
