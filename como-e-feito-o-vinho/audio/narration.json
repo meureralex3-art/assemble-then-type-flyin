@@ -1,30 +1,214 @@
 [
  {
-  "dur": 9.64,
-  "text": "Você já parou para pensar em como uma simples uva se transforma em uma das bebidas mais apreciadas do mundo? A fabricação do vinho envolve tradição, ciência e um processo fascinante."
+  "dur": 9.91,
+  "text": "Você já parou para pensar em como uma simples uva se transforma em uma das bebidas mais apreciadas do mundo? A fabricação do vinho envolve tradição, ciência e um processo fascinante.",
+  "phrases": [
+   {
+    "text": "Você já parou para pensar em como uma simples uva se transforma em uma das bebidas mais apreciadas do mundo?",
+    "start": 0.0,
+    "end": 5.172
+   },
+   {
+    "text": "A fabricação do vinho envolve tradição,",
+    "start": 5.672,
+    "end": 7.785
+   },
+   {
+    "text": "ciência e um processo fascinante.",
+    "start": 7.945,
+    "end": 9.91
+   }
+  ]
  },
  {
-  "dur": 12.14,
-  "text": "Tudo começa nos vinhedos. As videiras são cultivadas durante meses, até que as uvas atinjam o ponto ideal de maturação. Quando chega o momento certo, os cachos são colhidos e selecionados para garantir a qualidade do vinho."
+  "dur": 12.22,
+  "text": "Tudo começa nos vinhedos. As videiras são cultivadas durante meses, até que as uvas atinjam o ponto ideal de maturação. Quando chega o momento certo, os cachos são colhidos e selecionados para garantir a qualidade do vinho.",
+  "phrases": [
+   {
+    "text": "Tudo começa nos vinhedos.",
+    "start": 0.0,
+    "end": 1.34
+   },
+   {
+    "text": "As videiras são cultivadas durante meses,",
+    "start": 1.76,
+    "end": 3.918
+   },
+   {
+    "text": "até que as uvas atinjam o ponto ideal de maturação.",
+    "start": 4.078,
+    "end": 6.677
+   },
+   {
+    "text": "Quando chega o momento certo,",
+    "start": 7.097,
+    "end": 8.416
+   },
+   {
+    "text": "os cachos são colhidos e selecionados para garantir a qualidade do vinho.",
+    "start": 8.576,
+    "end": 12.221
+   }
+  ]
  },
  {
-  "dur": 10.57,
-  "text": "Depois da colheita, as uvas chegam à vinícola, onde são selecionadas, retiradas dos cachos e esmagadas. Esse processo libera o suco da fruta, conhecido como mosto, que dará origem ao vinho."
+  "dur": 10.84,
+  "text": "Depois da colheita, as uvas chegam à vinícola, onde são selecionadas, retiradas dos cachos e esmagadas. Esse processo libera o suco da fruta, conhecido como mosto, que dará origem ao vinho.",
+  "phrases": [
+   {
+    "text": "Depois da colheita,",
+    "start": 0.0,
+    "end": 0.925
+   },
+   {
+    "text": "as uvas chegam à vinícola,",
+    "start": 1.085,
+    "end": 2.447
+   },
+   {
+    "text": "onde são selecionadas,",
+    "start": 2.607,
+    "end": 3.841
+   },
+   {
+    "text": "retiradas dos cachos e esmagadas.",
+    "start": 4.001,
+    "end": 5.963
+   },
+   {
+    "text": "Esse processo libera o suco da fruta,",
+    "start": 6.383,
+    "end": 8.341
+   },
+   {
+    "text": "conhecido como mosto,",
+    "start": 8.501,
+    "end": 9.546
+   },
+   {
+    "text": "que dará origem ao vinho.",
+    "start": 9.706,
+    "end": 10.837
+   }
+  ]
  },
  {
-  "dur": 13.38,
-  "text": "Agora começa uma das etapas mais importantes: a fermentação. Leveduras transformam os açúcares naturais da uva em álcool e gás carbônico. É nesse momento que o vinho começa a desenvolver suas características de aroma, sabor e personalidade."
+  "dur": 13.97,
+  "text": "Agora começa uma das etapas mais importantes: a fermentação. Leveduras transformam os açúcares naturais da uva em álcool e gás carbônico. É nesse momento que o vinho começa a desenvolver suas características de aroma, sabor e personalidade.",
+  "phrases": [
+   {
+    "text": "Agora começa uma das etapas mais importantes:",
+    "start": 0.0,
+    "end": 2.482
+   },
+   {
+    "text": "a fermentação.",
+    "start": 2.782,
+    "end": 3.576
+   },
+   {
+    "text": "Leveduras transformam os açúcares naturais da uva em álcool e gás carbônico.",
+    "start": 3.996,
+    "end": 8.141
+   },
+   {
+    "text": "É nesse momento que o vinho começa a desenvolver suas características de aroma,",
+    "start": 8.561,
+    "end": 12.429
+   },
+   {
+    "text": "sabor e personalidade.",
+    "start": 12.589,
+    "end": 13.972
+   }
+  ]
  },
  {
-  "dur": 13.19,
-  "text": "Após a fermentação, alguns vinhos passam por um período de maturação em tanques ou barris de carvalho. Esse tempo permite desenvolver novos aromas, suavizar sabores e criar maior complexidade. Cada vinho possui seu próprio tempo de maturação."
+  "dur": 13.36,
+  "text": "Após a fermentação, alguns vinhos passam por um período de maturação em tanques ou barris de carvalho. Esse tempo permite desenvolver novos aromas, suavizar sabores e criar maior complexidade. Cada vinho possui seu próprio tempo de maturação.",
+  "phrases": [
+   {
+    "text": "Após a fermentação,",
+    "start": 0.0,
+    "end": 1.003
+   },
+   {
+    "text": "alguns vinhos passam por um período de maturação em tanques ou barris de carvalho.",
+    "start": 1.163,
+    "end": 5.241
+   },
+   {
+    "text": "Esse tempo permite desenvolver novos aromas,",
+    "start": 5.661,
+    "end": 7.878
+   },
+   {
+    "text": "suavizar sabores e criar maior complexidade.",
+    "start": 8.038,
+    "end": 10.426
+   },
+   {
+    "text": "Cada vinho possui seu próprio tempo de maturação.",
+    "start": 10.846,
+    "end": 13.355
+   }
+  ]
  },
  {
-  "dur": 11.58,
-  "text": "Depois da maturação, o vinho pode passar por processos de clarificação e filtragem. Em seguida, é cuidadosamente engarrafado, recebe sua rolha, seu rótulo, e está pronto para chegar aos consumidores."
+  "dur": 11.64,
+  "text": "Depois da maturação, o vinho pode passar por processos de clarificação e filtragem. Em seguida, é cuidadosamente engarrafado, recebe sua rolha, seu rótulo, e está pronto para chegar aos consumidores.",
+  "phrases": [
+   {
+    "text": "Depois da maturação,",
+    "start": 0.0,
+    "end": 1.097
+   },
+   {
+    "text": "o vinho pode passar por processos de clarificação e filtragem.",
+    "start": 1.257,
+    "end": 4.72
+   },
+   {
+    "text": "Em seguida, é cuidadosamente engarrafado,",
+    "start": 5.14,
+    "end": 7.409
+   },
+   {
+    "text": "recebe sua rolha,",
+    "start": 7.569,
+    "end": 8.546
+   },
+   {
+    "text": "seu rótulo, e está pronto para chegar aos consumidores.",
+    "start": 8.706,
+    "end": 11.644
+   }
+  ]
  },
  {
-  "dur": 9.23,
-  "text": "E assim, uma pequena uva passa por uma transformação extraordinária, até se tornar vinho. Um processo que combina natureza, tecnologia e séculos de tradição."
+  "dur": 9.28,
+  "text": "E assim, uma pequena uva passa por uma transformação extraordinária, até se tornar vinho. Um processo que combina natureza, tecnologia e séculos de tradição.",
+  "phrases": [
+   {
+    "text": "E assim, uma pequena uva passa por uma transformação extraordinária,",
+    "start": 0.0,
+    "end": 3.627
+   },
+   {
+    "text": "até se tornar vinho.",
+    "start": 3.787,
+    "end": 4.823
+   },
+   {
+    "text": "Um processo que combina natureza,",
+    "start": 5.243,
+    "end": 7.014
+   },
+   {
+    "text": "tecnologia e séculos de tradição.",
+    "start": 7.174,
+    "end": 9.276
+   }
+  ]
  }
 ]

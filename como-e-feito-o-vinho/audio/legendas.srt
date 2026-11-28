@@ -1,232 +1,284 @@
 1
-00:00:01,520 --> 00:00:02,727
+00:00:01,500 --> 00:00:02,758
 Você já parou para pensar
 
 2
-00:00:02,727 --> 00:00:03,983
-em como uma simples uva se
+00:00:02,758 --> 00:00:03,737
+em como uma simples
 
 3
-00:00:03,983 --> 00:00:05,383
-transforma em uma das bebidas
+00:00:03,737 --> 00:00:04,715
+uva se transforma em
 
 4
-00:00:05,383 --> 00:00:06,710
-mais apreciadas do mundo?
+00:00:04,715 --> 00:00:05,694
+uma das bebidas mais
 
 5
-00:00:06,710 --> 00:00:08,147
-A fabricação do vinho
+00:00:05,694 --> 00:00:07,172
+apreciadas do mundo?
 
 6
-00:00:08,147 --> 00:00:09,400
-envolve tradição,
+00:00:07,172 --> 00:00:08,379
+A fabricação do vinho
 
 7
-00:00:09,400 --> 00:00:11,180
-ciência e um processo fascinante.
+00:00:08,379 --> 00:00:09,445
+envolve tradição,
 
 8
-00:00:14,050 --> 00:00:15,500
-Tudo começa nos vinhedos.
+00:00:09,445 --> 00:00:10,160
+ciência e um
 
 9
-00:00:15,500 --> 00:00:16,317
-As videiras são
+00:00:10,160 --> 00:00:11,710
+processo fascinante.
 
 10
-00:00:16,317 --> 00:00:17,810
-cultivadas durante meses,
+00:00:14,000 --> 00:00:15,760
+Tudo começa nos vinhedos.
 
 11
-00:00:17,810 --> 00:00:19,165
-até que as uvas atinjam o
+00:00:15,760 --> 00:00:16,531
+As videiras são
 
 12
-00:00:19,165 --> 00:00:20,780
-ponto ideal de maturação.
+00:00:16,531 --> 00:00:18,078
+cultivadas durante meses,
 
 13
-00:00:20,780 --> 00:00:22,210
-Quando chega o momento certo,
+00:00:18,078 --> 00:00:19,446
+até que as uvas atinjam o
 
 14
-00:00:22,210 --> 00:00:23,515
-os cachos são colhidos e
+00:00:19,446 --> 00:00:21,097
+ponto ideal de maturação.
 
 15
-00:00:23,515 --> 00:00:24,928
-selecionados para garantir
+00:00:21,097 --> 00:00:21,757
+Quando chega o
 
 16
-00:00:24,928 --> 00:00:26,320
-a qualidade do vinho.
+00:00:21,757 --> 00:00:22,576
+momento certo,
 
 17
-00:00:33,040 --> 00:00:33,480
-Depois da colheita,
+00:00:22,576 --> 00:00:23,698
+os cachos são colhidos e
 
 18
-00:00:33,480 --> 00:00:33,930
-as uvas chegam à vinícola,
+00:00:23,698 --> 00:00:25,099
+selecionados para garantir
 
 19
-00:00:33,930 --> 00:00:35,360
-onde são selecionadas,
+00:00:25,099 --> 00:00:26,521
+a qualidade do vinho.
 
 20
-00:00:35,360 --> 00:00:36,640
-retiradas dos cachos e esmagadas.
+00:00:33,000 --> 00:00:34,085
+Depois da colheita,
 
 21
-00:00:36,640 --> 00:00:37,912
-Esse processo libera
+00:00:34,085 --> 00:00:35,607
+as uvas chegam à vinícola,
 
 22
-00:00:37,912 --> 00:00:39,140
-o suco da fruta,
+00:00:35,607 --> 00:00:37,001
+onde são selecionadas,
 
 23
-00:00:39,140 --> 00:00:41,300
-conhecido como mosto,
+00:00:37,001 --> 00:00:37,819
+retiradas dos
 
 24
-00:00:41,300 --> 00:00:43,730
-que dará origem ao vinho.
+00:00:37,819 --> 00:00:39,383
+cachos e esmagadas.
 
 25
-00:00:51,030 --> 00:00:52,494
-Agora começa uma das
+00:00:39,383 --> 00:00:40,502
+Esse processo libera
 
 26
-00:00:52,494 --> 00:00:54,500
-etapas mais importantes:
+00:00:40,502 --> 00:00:41,501
+o suco da fruta,
 
 27
-00:00:54,500 --> 00:00:58,660
-a fermentação.
+00:00:41,501 --> 00:00:42,706
+conhecido como mosto,
 
 28
-00:00:58,760 --> 00:01:00,035
-Leveduras transformam os
+00:00:42,706 --> 00:00:44,137
+que dará origem ao vinho.
 
 29
-00:01:00,035 --> 00:01:01,309
-açúcares naturais da uva
+00:00:51,000 --> 00:00:52,314
+Agora começa uma das
 
 30
-00:01:01,309 --> 00:01:02,860
-em álcool e gás carbônico.
+00:00:52,314 --> 00:00:53,782
+etapas mais importantes:
 
 31
-00:01:02,860 --> 00:01:03,004
-É nesse momento que o vinho
+00:00:53,782 --> 00:00:54,996
+a fermentação.
 
 32
-00:01:03,004 --> 00:01:03,137
-começa a desenvolver suas
+00:00:54,996 --> 00:00:56,224
+Leveduras transformam os
 
 33
-00:01:03,137 --> 00:01:03,380
-características de aroma,
+00:00:56,224 --> 00:00:57,759
+açúcares naturais da uva
 
 34
-00:01:03,380 --> 00:01:04,600
-sabor e personalidade.
+00:00:57,759 --> 00:00:59,561
+em álcool e gás carbônico.
 
 35
-00:01:14,570 --> 00:01:15,710
-Após a fermentação,
+00:00:59,561 --> 00:01:00,495
+É nesse momento que
 
 36
-00:01:15,710 --> 00:01:16,913
-alguns vinhos passam por
+00:01:00,495 --> 00:01:01,428
+o vinho começa a
 
 37
-00:01:16,913 --> 00:01:18,216
-um período de maturação em
+00:01:01,428 --> 00:01:02,095
+desenvolver suas
 
 38
-00:01:18,216 --> 00:01:19,880
-tanques ou barris de carvalho.
+00:01:02,095 --> 00:01:03,589
+características de aroma,
 
 39
-00:01:19,880 --> 00:01:21,571
-Esse tempo permite
+00:01:03,589 --> 00:01:05,272
+sabor e personalidade.
 
 40
-00:01:21,571 --> 00:01:24,030
-desenvolver novos aromas,
+00:01:14,500 --> 00:01:15,663
+Após a fermentação,
 
 41
-00:01:24,030 --> 00:01:24,454
-suavizar sabores e criar
+00:01:15,663 --> 00:01:16,604
+alguns vinhos passam
 
 42
-00:01:24,454 --> 00:01:25,090
-maior complexidade.
+00:01:16,604 --> 00:01:17,545
+por um período de
 
 43
-00:01:25,090 --> 00:01:26,144
-Cada vinho possui seu
+00:01:17,545 --> 00:01:18,643
+maturação em tanques
 
 44
-00:01:26,144 --> 00:01:27,750
-próprio tempo de maturação.
+00:01:18,643 --> 00:01:20,161
+ou barris de carvalho.
 
 45
-00:01:37,530 --> 00:01:38,610
-Depois da maturação,
+00:01:20,161 --> 00:01:21,131
+Esse tempo permite
 
 46
-00:01:38,610 --> 00:01:40,530
-o vinho pode passar por processos
+00:01:21,131 --> 00:01:22,538
+desenvolver novos aromas,
 
 47
-00:01:40,530 --> 00:01:42,380
-de clarificação e filtragem.
+00:01:22,538 --> 00:01:23,903
+suavizar sabores e criar
 
 48
-00:01:42,380 --> 00:01:43,115
-Em seguida, é
+00:01:23,903 --> 00:01:25,346
+maior complexidade.
 
 49
-00:01:43,115 --> 00:01:44,830
-cuidadosamente engarrafado,
+00:01:25,346 --> 00:01:26,287
+Cada vinho possui
 
 50
-00:01:44,830 --> 00:01:46,640
-recebe sua rolha, seu rótulo,
+00:01:26,287 --> 00:01:27,071
+seu próprio tempo
 
 51
-00:01:46,640 --> 00:01:47,630
-e está pronto para
+00:01:27,071 --> 00:01:28,155
+de maturação.
 
 52
-00:01:47,630 --> 00:01:49,200
-chegar aos consumidores.
+00:01:37,500 --> 00:01:38,757
+Depois da maturação,
 
 53
-00:01:57,540 --> 00:01:58,150
-E assim,
+00:01:38,757 --> 00:01:39,911
+o vinho pode passar
 
 54
-00:01:58,150 --> 00:01:59,660
-uma pequena uva passa por uma
+00:01:39,911 --> 00:01:40,736
+por processos de
 
 55
-00:01:59,660 --> 00:02:01,350
-transformação extraordinária,
+00:01:40,736 --> 00:01:42,640
+clarificação e filtragem.
 
 56
-00:02:01,350 --> 00:02:02,530
-até se tornar vinho.
+00:01:42,640 --> 00:01:43,349
+Em seguida, é
 
 57
-00:02:02,530 --> 00:02:04,440
-Um processo que combina natureza,
+00:01:43,349 --> 00:01:44,200
+cuidadosamente
 
 58
-00:02:04,440 --> 00:02:06,580
-tecnologia e séculos de tradição.
+00:01:44,200 --> 00:01:45,069
+engarrafado,
+
+59
+00:01:45,069 --> 00:01:46,206
+recebe sua rolha,
+
+60
+00:01:46,206 --> 00:01:47,288
+seu rótulo, e está
+
+61
+00:01:47,288 --> 00:01:48,216
+pronto para chegar
+
+62
+00:01:48,216 --> 00:01:49,444
+aos consumidores.
+
+63
+00:01:57,500 --> 00:01:58,709
+E assim, uma pequena
+
+64
+00:01:58,709 --> 00:01:59,465
+uva passa por
+
+65
+00:01:59,465 --> 00:02:00,371
+uma transformação
+
+66
+00:02:00,371 --> 00:02:01,287
+extraordinária,
+
+67
+00:02:01,287 --> 00:02:02,743
+até se tornar vinho.
+
+68
+00:02:02,743 --> 00:02:03,481
+Um processo que
+
+69
+00:02:03,481 --> 00:02:04,674
+combina natureza,
+
+70
+00:02:04,674 --> 00:02:05,550
+tecnologia e
+
+71
+00:02:05,550 --> 00:02:07,076
+séculos de tradição.
 
