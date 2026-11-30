@@ -78,6 +78,7 @@ function h2(x,z){let h=(Math.imul(x|0,374761393)+Math.imul(z|0,668265263))|0;h=M
 function vnoise(x,z){const xi=Math.floor(x),zi=Math.floor(z),xf=x-xi,zf=z-zi;const u=xf*xf*(3-2*xf),v=zf*zf*(3-2*zf);
   return lerp(lerp(h2(xi,zi),h2(xi+1,zi),u),lerp(h2(xi,zi+1),h2(xi+1,zi+1),u),v);}
 function fbm(x,z){let s=0,a=.5,f=1;for(let i=0;i<4;i++){s+=a*vnoise(x*f+i*17.3,z*f-i*9.1);f*=2.03;a*=.5;}return s/.9375;}
+const RENDER=new URLSearchParams(location.search).has('render');
 const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 /* =====================================================================
@@ -586,7 +587,7 @@ function impulse(ac,sec,decay){const n=ac.sampleRate*sec,b=ac.createBuffer(2,n,a
 function audioInit(){
   if(A.ac)return;
   const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;
-  const ac=new AC();A.ac=ac;
+  const ac=RENDER?new OfflineAudioContext(2,48000*(T_END+3),48000):new AC();A.ac=ac;A.schedT=0;
   A.out=ac.createGain();A.out.gain.value=A.on?1:0;A.out.connect(ac.destination);
   A.master=ac.createGain();A.master.gain.value=.9;A.master.connect(A.out);
   A.voice=ac.createGain();A.voice.gain.value=1.15;A.voice.connect(A.out);
@@ -606,7 +607,7 @@ function audioInit(){
   A.eerie=pad([146.83,155.56,207.65,311.1]);
   A.night=pad([220,277.18,329.63,415.3,554.37]);
 }
-const at=()=>A.ac.currentTime;
+const at=()=>RENDER?A.schedT:A.ac.currentTime;
 function setG(g,v){if(A.ac&&g)g.gain.setTargetAtTime(v,at(),.25);}
 function env(g,t0,a,peak,d){g.gain.setValueAtTime(.0001,t0);g.gain.exponentialRampToValueAtTime(peak,t0+a);g.gain.exponentialRampToValueAtTime(.0001,t0+a+d);}
 function sThunder(delay=0,vol=.9){if(!A.ac)return;const ac=A.ac,t0=at()+delay;const s=ac.createBufferSource();s.buffer=A.noise;
@@ -640,8 +641,8 @@ function loadNarration(){
 }
 function playNarr(i,offset){
   if(!A.ac||!narrBuf[i]){return false;}
-  try{if(narrSrc)narrSrc.stop();}catch(e){}
-  const s=A.ac.createBufferSource();s.buffer=narrBuf[i];s.connect(A.voice);s.start(0,Math.max(0,offset||0));
+  try{if(narrSrc)narrSrc.stop(at());}catch(e){}
+  const s=A.ac.createBufferSource();s.buffer=narrBuf[i];s.connect(A.voice);s.start(at(),Math.max(0,offset||0));
   narrSrc=s;narrPlaying=i;return true;
 }
 /* ---------- fallback: voz do navegador ---------- */
@@ -697,10 +698,11 @@ const SUN=norm([-.45,.62,.38]);
 let bobPh=0,prevCam=null;
 
 function frame(ms){
-  requestAnimationFrame(frame);
+  if(!RENDER)requestAnimationFrame(frame);
   resize();
   const tReal=started?(ms-t0ms)/1000+tOff:0;
   const t=Math.min(tReal,T_END);
+  if(RENDER&&A.ac)A.schedT=Math.min(tReal,T_END+2.9);
   const dt=clamp(t-lastT,0,.05);lastT=t;
   const E=envAt(t);
 
@@ -897,5 +899,17 @@ $('#btnMute').addEventListener('click',()=>{A.on=!A.on;if(A.out)A.out.gain.setTa
 $('#btnFs').addEventListener('click',()=>{const p=$('#player');try{(document.fullscreenElement?document.exitFullscreen():p.requestFullscreen()).catch(()=>{});}catch(e){}});
 // ?t=60 começa direto naquele segundo (útil para revisar cenas)
 const qs=new URLSearchParams(location.search);if(qs.has('t')){A.on=false;begin(parseFloat(qs.get('t'))||0);}
-resize();requestAnimationFrame(frame);
+if(RENDER){
+  // modo de gravação: quadro a quadro com tempo fixo e áudio mixado offline (usado para gerar o MP4)
+  A.on=true;ttsOn=true;audioInit();begin(0);t0ms=0;lastT=0;$('#controls').hidden=true;resize();
+  window.__narrReady=()=>narrBuf.filter(Boolean).length===NARR.length;
+  window.__frame=t=>frame(t*1000);
+  window.__renderAudio=async()=>{const b=await A.ac.startRendering();const n=b.length,L=b.getChannelData(0),Rr=b.getChannelData(1);
+    const out=new DataView(new ArrayBuffer(44+n*4));const ws=(o,str)=>{for(let i=0;i<str.length;i++)out.setUint8(o+i,str.charCodeAt(i));};
+    ws(0,'RIFF');out.setUint32(4,36+n*4,true);ws(8,'WAVEfmt ');out.setUint32(16,16,true);out.setUint16(20,1,true);out.setUint16(22,2,true);
+    out.setUint32(24,48000,true);out.setUint32(28,48000*4,true);out.setUint16(32,4,true);out.setUint16(34,16,true);ws(36,'data');out.setUint32(40,n*4,true);
+    for(let i=0;i<n;i++){out.setInt16(44+i*4,Math.max(-1,Math.min(1,L[i]))*32767,true);out.setInt16(46+i*4,Math.max(-1,Math.min(1,Rr[i]))*32767,true);}
+    window.__wav=new Uint8Array(out.buffer);return window.__wav.length;};
+  window.__wavChunk=(o,len)=>{const u=window.__wav.subarray(o,o+len);let s='';for(let i=0;i<u.length;i+=32768)s+=String.fromCharCode.apply(null,u.subarray(i,i+32768));return btoa(s);};
+}else{resize();requestAnimationFrame(frame);}
 </script>
