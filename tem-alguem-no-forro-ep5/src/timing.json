@@ -1,0 +1,518 @@
+[
+ {
+  "id": "s01_arquivo_costas",
+  "start": 0.25,
+  "phrases": [
+   {
+    "text": "Episódio 5.",
+    "start": 0.25,
+    "end": 1.175487528344671
+   },
+   {
+    "text": "Você não se vira.",
+    "start": 1.7954875283446712,
+    "end": 2.5435147392290247
+   },
+   {
+    "text": "O sussurro repete o seu nome, mais perto.",
+    "start": 3.163514739229025,
+    "end": 5.615895691609977
+   },
+   {
+    "text": "Não no telefone.",
+    "start": 6.2358956916099775,
+    "end": 7.16328798185941
+   },
+   {
+    "text": "Atrás de você.",
+    "start": 7.78328798185941,
+    "end": 8.658253968253968
+   }
+  ],
+  "end": 9.478253968253966
+ },
+ {
+  "id": "s02_lampada",
+  "start": 9.478253968253966,
+  "phrases": [
+   {
+    "text": "A lâmpada do arquivo se apaga.",
+    "start": 9.478253968253966,
+    "end": 11.038253968253967
+   }
+  ],
+  "end": 11.858253968253965
+ },
+ {
+  "id": "s03_lanterna",
+  "start": 11.858253968253965,
+  "phrases": [
+   {
+    "text": "Você gira com o celular na mão, a lanterna acesa.",
+    "start": 11.858253968253965,
+    "end": 14.417392290249431
+   },
+   {
+    "text": "A porta está fechada.",
+    "start": 15.03739229024943,
+    "end": 16.190770975056687
+   },
+   {
+    "text": "Não tem ninguém.",
+    "start": 16.810770975056688,
+    "end": 17.48333333333333
+   }
+  ],
+  "end": 18.30333333333333
+ },
+ {
+  "id": "s04_poeira",
+  "start": 18.30333333333333,
+  "phrases": [
+   {
+    "text": "Só as estantes,",
+    "start": 18.30333333333333,
+    "end": 19.123424036281175
+   },
+   {
+    "text": "e uma poeira fina caindo do alto, devagar,",
+    "start": 19.403424036281177,
+    "end": 21.678117913832196
+   },
+   {
+    "text": "como se alguma coisa tivesse acabado de passar por cima delas.",
+    "start": 21.958117913832197,
+    "end": 25.399523809523807
+   }
+  ],
+  "end": 26.219523809523807
+ },
+ {
+  "id": "s05_foto_tela",
+  "start": 26.219523809523807,
+  "phrases": [
+   {
+    "text": "A ligação cai.",
+    "start": 26.219523809523807,
+    "end": 27.06551020408163
+   },
+   {
+    "text": "Na tela, aparece uma nova foto.",
+    "start": 27.68551020408163,
+    "end": 29.703061224489794
+   },
+   {
+    "text": "Você, dentro do arquivo, segurando o celular.",
+    "start": 30.323061224489795,
+    "end": 32.88655328798186
+   },
+   {
+    "text": "Tirada de cima.",
+    "start": 33.50655328798186,
+    "end": 34.31770975056689
+   },
+   {
+    "text": "Do alto da estante.",
+    "start": 34.93770975056689,
+    "end": 35.8407029478458
+   }
+  ],
+  "end": 36.6607029478458
+ },
+ {
+  "id": "s06_rosto",
+  "start": 36.6607029478458,
+  "phrases": [
+   {
+    "text": "Você não levanta o rosto.",
+    "start": 36.6607029478458,
+    "end": 37.85544217687074
+   }
+  ],
+  "end": 38.67544217687074
+ },
+ {
+  "id": "s07_corre",
+  "start": 38.67544217687074,
+  "phrases": [
+   {
+    "text": "Você pega a pasta e corre.",
+    "start": 38.67544217687074,
+    "end": 40.32165532879818
+   },
+   {
+    "text": "O corredor está escuro.",
+    "start": 40.94165532879818,
+    "end": 42.23607709750566
+   }
+  ],
+  "end": 43.05607709750566
+ },
+ {
+  "id": "s08_balcao",
+  "start": 43.05607709750566,
+  "phrases": [
+   {
+    "text": "No balcão da frente, a cadeira do policial está vazia.",
+    "start": 43.05607709750566,
+    "end": 46.09439909297051
+   },
+   {
+    "text": "O quepe dele está em cima da mesa,",
+    "start": 46.71439909297051,
+    "end": 48.49562358276643
+   }
+  ],
+  "end": 48.97562358276643
+ },
+ {
+  "id": "s09_radio",
+  "start": 48.97562358276643,
+  "phrases": [
+   {
+    "text": "e o rádio da delegacia chia baixinho.",
+    "start": 48.97562358276643,
+    "end": 50.92083900226756
+   },
+   {
+    "text": "A mesma música da sua mãe.",
+    "start": 51.54083900226756,
+    "end": 52.86074829931972
+   }
+  ],
+  "end": 53.68074829931972
+ },
+ {
+  "id": "s10_agarra",
+  "start": 53.68074829931972,
+  "phrases": [
+   {
+    "text": "Alguém agarra o seu braço.",
+    "start": 53.68074829931972,
+    "end": 54.9626984126984
+   },
+   {
+    "text": "Você grita.",
+    "start": 55.5826984126984,
+    "end": 56.25272108843536
+   }
+  ],
+  "end": 57.07272108843536
+ },
+ {
+  "id": "s11_tio",
+  "start": 57.07272108843536,
+  "phrases": [
+   {
+    "text": "É o seu tio, pálido, sem ar.",
+    "start": 57.07272108843536,
+    "end": 58.77167800453513
+   },
+   {
+    "text": "Não tem ninguém aqui.",
+    "start": 59.39167800453513,
+    "end": 60.34419501133785
+   },
+   {
+    "text": "A delegacia inteira está vazia.",
+    "start": 60.96419501133785,
+    "end": 62.71385487528343
+   }
+  ],
+  "end": 63.53385487528343
+ },
+ {
+  "id": "s12_carro_fora",
+  "start": 63.53385487528343,
+  "phrases": [
+   {
+    "text": "Vocês saem correndo e se trancam no carro.",
+    "start": 63.53385487528343,
+    "end": 65.82387755102039
+   }
+  ],
+  "end": 66.6438775510204
+ },
+ {
+  "id": "s13_pasta_painel",
+  "start": 66.6438775510204,
+  "phrases": [
+   {
+    "text": "Com as mãos tremendo, você abre a pasta na luz do painel.",
+    "start": 66.6438775510204,
+    "end": 69.706462585034
+   }
+  ],
+  "end": 70.52646258503401
+ },
+ {
+  "id": "s14_boletim",
+  "start": 70.52646258503401,
+  "phrases": [
+   {
+    "text": "É um boletim de ocorrência de quinze anos atrás.",
+    "start": 70.52646258503401,
+    "end": 72.98750566893423
+   },
+   {
+    "text": "O endereço é o da sua casa.",
+    "start": 73.60750566893424,
+    "end": 75.34437641723356
+   }
+  ],
+  "end": 76.16437641723357
+ },
+ {
+  "id": "s15_menina",
+  "start": 76.16437641723357,
+  "phrases": [
+   {
+    "text": "Uma menina de doze anos ligou para a polícia de madrugada",
+    "start": 76.16437641723357,
+    "end": 78.99512471655329
+   },
+   {
+    "text": "e disse uma frase só:",
+    "start": 79.2751247165533,
+    "end": 80.34922902494331
+   }
+  ],
+  "end": 81.16922902494332
+ },
+ {
+  "id": "s16_forro",
+  "start": 81.16922902494332,
+  "phrases": [
+   {
+    "text": "tem alguém no forro.",
+    "start": 81.16922902494332,
+    "end": 82.07997732426304
+   }
+  ],
+  "end": 82.89997732426305
+ },
+ {
+  "id": "s17_policiais",
+  "start": 82.89997732426305,
+  "phrases": [
+   {
+    "text": "Os policiais subiram.",
+    "start": 82.89997732426305,
+    "end": 84.03680272108845
+   },
+   {
+    "text": "Não encontraram nada.",
+    "start": 84.65680272108845,
+    "end": 85.71820861678006
+   }
+  ],
+  "end": 86.53820861678007
+ },
+ {
+  "id": "s18_familia",
+  "start": 86.53820861678007,
+  "phrases": [
+   {
+    "text": "Uma semana depois,",
+    "start": 86.53820861678007,
+    "end": 87.68396825396827
+   },
+   {
+    "text": "a família inteira desapareceu.",
+    "start": 87.96396825396828,
+    "end": 89.55807256235829
+   }
+  ],
+  "end": 90.3780725623583
+ },
+ {
+  "id": "s19_alcapao",
+  "start": 90.3780725623583,
+  "phrases": [
+   {
+    "text": "Na última página, uma foto do alçapão do forro.",
+    "start": 90.3780725623583,
+    "end": 93.0990702947846
+   },
+   {
+    "text": "Aberto.",
+    "start": 93.7190702947846,
+    "end": 94.18410430839005
+   }
+  ],
+  "end": 95.00410430839005
+ },
+ {
+  "id": "s20_bilhete",
+  "start": 95.00410430839005,
+  "phrases": [
+   {
+    "text": "E, rabiscado embaixo, com a mesma letra da primeira página:",
+    "start": 95.00410430839005,
+    "end": 98.2766666666667
+   },
+   {
+    "text": "ela também me deixou entrar.",
+    "start": 98.8966666666667,
+    "end": 100.24945578231296
+   }
+  ],
+  "end": 101.06945578231297
+ },
+ {
+  "id": "s21_celular_tio",
+  "start": 101.06945578231297,
+  "phrases": [
+   {
+    "text": "O celular do seu tio toca.",
+    "start": 101.06945578231297,
+    "end": 102.41752834467125
+   },
+   {
+    "text": "Na tela: Mãe.",
+    "start": 103.03752834467126,
+    "end": 103.85249433106581
+   },
+   {
+    "text": "Ele coloca no viva-voz.",
+    "start": 104.47249433106582,
+    "end": 105.79471655328804
+   }
+  ],
+  "end": 106.61471655328805
+ },
+ {
+  "id": "s22_mae",
+  "start": 106.61471655328805,
+  "phrases": [
+   {
+    "text": "Filha? Graças a Deus.",
+    "start": 106.61471655328805,
+    "end": 108.12682539682547
+   },
+   {
+    "text": "Eu estou no plantão desde as seis,",
+    "start": 108.74682539682547,
+    "end": 110.34097505668942
+   },
+   {
+    "text": "vi agora as chamadas perdidas.",
+    "start": 110.62097505668942,
+    "end": 112.27612244897966
+   },
+   {
+    "text": "O que aconteceu?",
+    "start": 112.89612244897967,
+    "end": 113.76414965986402
+   }
+  ],
+  "end": 114.58414965986402
+ },
+ {
+  "id": "s23_gelar",
+  "start": 114.58414965986402,
+  "phrases": [
+   {
+    "text": "Você sente o sangue gelar.",
+    "start": 114.58414965986402,
+    "end": 115.86546485260779
+   },
+   {
+    "text": "Mãe... não foi você que me ligou mais cedo?",
+    "start": 116.48546485260779,
+    "end": 118.26188208616789
+   },
+   {
+    "text": "Que mandou eu me esconder?",
+    "start": 118.88188208616789,
+    "end": 119.87730158730167
+   }
+  ],
+  "end": 120.69730158730168
+ },
+ {
+  "id": "s24_silencio",
+  "start": 120.69730158730168,
+  "phrases": [
+   {
+    "text": "Silêncio do outro lado.",
+    "start": 120.69730158730168,
+    "end": 121.87408163265316
+   },
+   {
+    "text": "Filha... eu não te liguei hoje.",
+    "start": 122.49408163265316,
+    "end": 123.71231292517017
+   }
+  ],
+  "end": 124.53231292517017
+ },
+ {
+  "id": "s25_estrada",
+  "start": 124.53231292517017,
+  "phrases": [
+   {
+    "text": "Seu tio liga o carro e vai direto para a sua casa.",
+    "start": 124.53231292517017,
+    "end": 127.2826530612246
+   }
+  ],
+  "end": 128.1026530612246
+ },
+ {
+  "id": "s26_casa",
+  "start": 128.1026530612246,
+  "phrases": [
+   {
+    "text": "Quando vocês viram na sua rua, todas as luzes estão apagadas.",
+    "start": 128.1026530612246,
+    "end": 131.53721088435384
+   },
+   {
+    "text": "Menos uma.",
+    "start": 132.15721088435384,
+    "end": 132.70024943310668
+   },
+   {
+    "text": "A pequena janela redonda, lá no alto.",
+    "start": 133.32024943310668,
+    "end": 135.57952380952392
+   },
+   {
+    "text": "A janela do forro.",
+    "start": 136.19952380952392,
+    "end": 137.3240136054423
+   }
+  ],
+  "end": 138.1440136054423
+ },
+ {
+  "id": "s27_acenando",
+  "start": 138.1440136054423,
+  "phrases": [
+   {
+    "text": "E tem alguém parado nela.",
+    "start": 138.1440136054423,
+    "end": 139.34691609977335
+   },
+   {
+    "text": "Acenando.",
+    "start": 139.96691609977336,
+    "end": 140.61439909297064
+   }
+  ],
+  "end": 141.43439909297064
+ },
+ {
+  "id": "s28_fim",
+  "start": 141.43439909297064,
+  "phrases": [
+   {
+    "text": "Episódio 6. Em breve.",
+    "start": 141.43439909297064,
+    "end": 143.19544217687087
+   }
+  ],
+  "end": 144.01544217687086
+ }
+]
