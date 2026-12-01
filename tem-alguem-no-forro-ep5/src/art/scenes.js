@@ -331,3 +331,11 @@ SC.s27_acenando = () => {
   return svg(o);
 };
 SC.s01b = null;
+SC.capa = () => {
+  let s = SC.s27_acenando();
+  s = s.replace(/<line x1="610" y1="630" x2="610" y2="1470" stroke="#070a14" stroke-width="26"[^>]*\/>/, '<line x1="610" y1="630" x2="610" y2="1470" stroke="#3a2a10" stroke-width="0" opacity="0"/>')
+       .replace(/<line x1="190" y1="1050" x2="1030" y2="1050" stroke="#070a14" stroke-width="26"[^>]*\/>/, '<line x1="190" y1="1050" x2="1030" y2="1050" stroke="#3a2a10" stroke-width="0" opacity="0"/>');
+  const eyes = glow(570, 985, 70, 'redg', 0.9) + glow(650, 985, 70, 'redg', 0.9) + ell(570, 985, 18, 10, '#fff') + ell(650, 985, 18, 10, '#fff');
+  const halo = `<circle cx="610" cy="1050" r="420" fill="none" stroke="#ffcf5a" stroke-width="30" opacity="0.35" filter="url(#blur20)"/>`;
+  return s.replace(/<rect width="1220" height="2168" fill="url\(#vig\)"/, halo + eyes + '<rect width="1220" height="2168" fill="url(#vig)"');
+};
