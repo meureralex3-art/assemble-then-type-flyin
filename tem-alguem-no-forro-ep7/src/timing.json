@@ -1,0 +1,486 @@
+[
+ {
+  "id": "s01_trancada",
+  "start": 0.25,
+  "phrases": [
+   {
+    "text": "Episódio 7. O final.",
+    "start": 0.25,
+    "end": 1.7040136054421768
+   },
+   {
+    "text": "A chave termina de girar.",
+    "start": 2.3240136054421767,
+    "end": 3.5608390022675733
+   },
+   {
+    "text": "Você está trancada dentro de casa.",
+    "start": 4.180839002267573,
+    "end": 6.0069160997732425
+   },
+   {
+    "text": "Sozinha com ele.",
+    "start": 6.626916099773243,
+    "end": 7.523832199546485
+   }
+  ],
+  "end": 8.343832199546483
+ },
+ {
+  "id": "s02_sai_alcapao",
+  "start": 8.343832199546483,
+  "phrases": [
+   {
+    "text": "As mãos cinzentas puxam o resto do corpo para fora do alçapão.",
+    "start": 8.343832199546483,
+    "end": 11.640702947845803
+   },
+   {
+    "text": "Devagar.",
+    "start": 12.260702947845802,
+    "end": 12.771768707482991
+   },
+   {
+    "text": "Comprido demais.",
+    "start": 13.39176870748299,
+    "end": 14.418979591836731
+   },
+   {
+    "text": "Magro demais.",
+    "start": 15.03897959183673,
+    "end": 15.90160997732426
+   }
+  ],
+  "end": 16.72160997732426
+ },
+ {
+  "id": "s03_aranha",
+  "start": 16.72160997732426,
+  "phrases": [
+   {
+    "text": "Ele desce a escada de cabeça para baixo, como uma aranha.",
+    "start": 16.72160997732426,
+    "end": 19.424058956916095
+   },
+   {
+    "text": "Dois olhos brancos, fixos em você.",
+    "start": 20.044058956916096,
+    "end": 21.990272108843534
+   }
+  ],
+  "end": 22.810272108843535
+ },
+ {
+  "id": "s04_desce",
+  "start": 22.810272108843535,
+  "phrases": [
+   {
+    "text": "Você corre para a escada",
+    "start": 22.810272108843535,
+    "end": 24.108276643990926
+   },
+   {
+    "text": "e desce os degraus de dois em dois.",
+    "start": 24.388276643990928,
+    "end": 26.288684807256235
+   },
+   {
+    "text": "Atrás de você, as unhas arranham o corrimão.",
+    "start": 26.908684807256236,
+    "end": 29.52047619047619
+   }
+  ],
+  "end": 30.340476190476192
+ },
+ {
+  "id": "s05_porao",
+  "start": 30.340476190476192,
+  "phrases": [
+   {
+    "text": "A porta do porão fica embaixo da escada.",
+    "start": 30.340476190476192,
+    "end": 32.51956916099773
+   },
+   {
+    "text": "Travada por fora, com uma cadeira.",
+    "start": 33.13956916099773,
+    "end": 34.96083900226757
+   },
+   {
+    "text": "Você chuta a cadeira e abre.",
+    "start": 35.58083900226757,
+    "end": 36.96863945578231
+   }
+  ],
+  "end": 37.78863945578231
+ },
+ {
+  "id": "s06_tio",
+  "start": 37.78863945578231,
+  "phrases": [
+   {
+    "text": "Seu tio sobe correndo, com sangue na testa,",
+    "start": 37.78863945578231,
+    "end": 40.229410430838996
+   },
+   {
+    "text": "e te puxa para trás dele.",
+    "start": 40.509410430839,
+    "end": 41.81385487528344
+   }
+  ],
+  "end": 42.63385487528344
+ },
+ {
+  "id": "s07_silencio",
+  "start": 42.63385487528344,
+  "phrases": [
+   {
+    "text": "Mas a casa ficou em silêncio.",
+    "start": 42.63385487528344,
+    "end": 44.19208616780045
+   },
+   {
+    "text": "Nada na escada.",
+    "start": 44.812086167800445,
+    "end": 45.77875283446711
+   },
+   {
+    "text": "Nada no corredor.",
+    "start": 46.39875283446711,
+    "end": 47.3044671201814
+   }
+  ],
+  "end": 48.1244671201814
+ },
+ {
+  "id": "s08_luzes",
+  "start": 48.1244671201814,
+  "phrases": [
+   {
+    "text": "Então, as luzes da casa acendem.",
+    "start": 48.1244671201814,
+    "end": 50.03603174603174
+   },
+   {
+    "text": "Todas de uma vez.",
+    "start": 50.656031746031736,
+    "end": 51.57435374149659
+   },
+   {
+    "text": "E apagam.",
+    "start": 52.194353741496585,
+    "end": 52.77222222222221
+   }
+  ],
+  "end": 53.59222222222221
+ },
+ {
+  "id": "s09_cozinha",
+  "start": 53.59222222222221,
+  "phrases": [
+   {
+    "text": "No escuro, vem a voz da sua mãe, da cozinha.",
+    "start": 53.59222222222221,
+    "end": 56.227460317460306
+   },
+   {
+    "text": "Filha, está tudo bem.",
+    "start": 56.8474603174603,
+    "end": 58.02233560090701
+   },
+   {
+    "text": "Eu cheguei.",
+    "start": 58.64233560090701,
+    "end": 59.190045351473906
+   }
+  ],
+  "end": 60.010045351473906
+ },
+ {
+  "id": "s10_plantao",
+  "start": 60.010045351473906,
+  "phrases": [
+   {
+    "text": "Seu tio aperta o seu braço.",
+    "start": 60.010045351473906,
+    "end": 61.42106575963717
+   },
+   {
+    "text": "Ela ainda está no plantão.",
+    "start": 62.04106575963717,
+    "end": 63.24206349206347
+   }
+  ],
+  "end": 64.06206349206347
+ },
+ {
+  "id": "s11_entende",
+  "start": 64.06206349206347,
+  "phrases": [
+   {
+    "text": "E então, você entende.",
+    "start": 64.06206349206347,
+    "end": 65.31453514739228
+   },
+   {
+    "text": "Quinze anos atrás, a menina deixou ele entrar.",
+    "start": 65.93453514739228,
+    "end": 68.40859410430838
+   },
+   {
+    "text": "Três meses atrás, você também deixou.",
+    "start": 69.02859410430838,
+    "end": 71.11235827664399
+   }
+  ],
+  "end": 71.932358276644
+ },
+ {
+  "id": "s12_convite",
+  "start": 71.932358276644,
+  "phrases": [
+   {
+    "text": "Ele só entra quando é convidado.",
+    "start": 71.932358276644,
+    "end": 73.41081632653062
+   },
+   {
+    "text": "Então, ele só sai quando é mandado embora.",
+    "start": 74.03081632653063,
+    "end": 76.23281179138323
+   }
+  ],
+  "end": 77.05281179138323
+ },
+ {
+  "id": "s13_coragem",
+  "start": 77.05281179138323,
+  "phrases": [
+   {
+    "text": "Você respira fundo.",
+    "start": 77.05281179138323,
+    "end": 78.0757142857143
+   },
+   {
+    "text": "Dá um passo à frente.",
+    "start": 78.6957142857143,
+    "end": 79.82138321995467
+   },
+   {
+    "text": "E fala alto, com a sua voz.",
+    "start": 80.44138321995467,
+    "end": 82.0380725623583
+   },
+   {
+    "text": "A sua de verdade.",
+    "start": 82.6580725623583,
+    "end": 83.50551020408166
+   }
+  ],
+  "end": 84.32551020408167
+ },
+ {
+  "id": "s14_grito",
+  "start": 84.32551020408167,
+  "phrases": [
+   {
+    "text": "Esta casa é minha.",
+    "start": 84.32551020408167,
+    "end": 85.27911564625853
+   },
+   {
+    "text": "Você não é bem-vindo aqui.",
+    "start": 85.89911564625854,
+    "end": 87.0647845804989
+   },
+   {
+    "text": "Sai.",
+    "start": 87.6847845804989,
+    "end": 87.997074829932
+   }
+  ],
+  "end": 88.81707482993201
+ },
+ {
+  "id": "s15_treme",
+  "start": 88.81707482993201,
+  "phrases": [
+   {
+    "text": "A casa inteira treme.",
+    "start": 88.81707482993201,
+    "end": 89.94210884353745
+   },
+   {
+    "text": "As janelas estalam.",
+    "start": 90.56210884353746,
+    "end": 91.6354421768708
+   },
+   {
+    "text": "Lá em cima, um grito comprido, que não parece humano,",
+    "start": 92.2554421768708,
+    "end": 95.10165532879824
+   },
+   {
+    "text": "vai ficando cada vez mais longe,",
+    "start": 95.38165532879825,
+    "end": 97.10523809523815
+   },
+   {
+    "text": "até sumir.",
+    "start": 97.38523809523815,
+    "end": 97.99530612244904
+   }
+  ],
+  "end": 98.81530612244904
+ },
+ {
+  "id": "s16_fecha",
+  "start": 98.81530612244904,
+  "phrases": [
+   {
+    "text": "O alçapão do forro se fecha sozinho,",
+    "start": 98.81530612244904,
+    "end": 100.83553287981866
+   },
+   {
+    "text": "com uma pancada seca.",
+    "start": 101.11553287981866,
+    "end": 102.16065759637195
+   }
+  ],
+  "end": 102.98065759637196
+ },
+ {
+  "id": "s17_sirenes",
+  "start": 102.98065759637196,
+  "phrases": [
+   {
+    "text": "Sirenes. Faróis.",
+    "start": 102.98065759637196,
+    "end": 104.06396825396833
+   },
+   {
+    "text": "Sua mãe entra correndo, de jaleco,",
+    "start": 104.68396825396833,
+    "end": 106.49575963718829
+   },
+   {
+    "text": "e te abraça tão forte que dói.",
+    "start": 106.77575963718829,
+    "end": 108.34201814058964
+   }
+  ],
+  "end": 109.16201814058965
+ },
+ {
+  "id": "s18_fotos",
+  "start": 109.16201814058965,
+  "phrases": [
+   {
+    "text": "No forro, a polícia encontra caixas de fotos.",
+    "start": 109.16201814058965,
+    "end": 111.89448979591845
+   },
+   {
+    "text": "Quinze anos de fotos.",
+    "start": 112.51448979591845,
+    "end": 113.83589569161006
+   },
+   {
+    "text": "E um caminho de marcas na poeira,",
+    "start": 114.45589569161007,
+    "end": 116.02424036281188
+   },
+   {
+    "text": "até a janela redonda.",
+    "start": 116.30424036281188,
+    "end": 117.55666666666676
+   },
+   {
+    "text": "Aberta.",
+    "start": 118.17666666666676,
+    "end": 118.66210884353751
+   }
+  ],
+  "end": 119.48210884353752
+ },
+ {
+  "id": "s19_mudanca",
+  "start": 119.48210884353752,
+  "phrases": [
+   {
+    "text": "Uma semana depois, vocês se mudam.",
+    "start": 119.48210884353752,
+    "end": 121.50442176870759
+   },
+   {
+    "text": "Casa nova.",
+    "start": 122.12442176870759,
+    "end": 122.75480725623594
+   },
+   {
+    "text": "Quarto novo.",
+    "start": 123.37480725623594,
+    "end": 123.99857142857154
+   },
+   {
+    "text": "Nada no teto.",
+    "start": 124.61857142857154,
+    "end": 125.41263038548765
+   }
+  ],
+  "end": 126.23263038548765
+ },
+ {
+  "id": "s20_primeira_noite",
+  "start": 126.23263038548765,
+  "phrases": [
+   {
+    "text": "Na primeira noite, você deita e fecha os olhos.",
+    "start": 126.23263038548765,
+    "end": 128.89752834467131
+   },
+   {
+    "text": "E ouve, bem baixinho, no teto do quarto novo...",
+    "start": 129.51752834467132,
+    "end": 132.22129251700693
+   }
+  ],
+  "end": 133.1212925170069
+ },
+ {
+  "id": "s21_toc",
+  "start": 133.1212925170069,
+  "phrases": [
+   {
+    "text": "Toc, toc, toc.",
+    "start": 133.1212925170069,
+    "end": 133.77244897959193
+   }
+  ],
+  "end": 134.59244897959192
+ },
+ {
+  "id": "s22_fim",
+  "start": 134.59244897959192,
+  "phrases": [
+   {
+    "text": "Você não responde.",
+    "start": 134.59244897959192,
+    "end": 135.50360544217696
+   },
+   {
+    "text": "Nunca mais.",
+    "start": 136.12360544217697,
+    "end": 136.85680272108854
+   },
+   {
+    "text": "É o fim.",
+    "start": 137.47680272108855,
+    "end": 137.9012925170069
+   }
+  ],
+  "end": 138.7212925170069
+ }
+]
