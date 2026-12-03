@@ -2,7 +2,7 @@
 // Requer Playwright (Chromium) e ffmpeg. Saída: a-ilha-no-ceu.mp4 nesta pasta.
 const {chromium}=require('playwright');const fs=require('fs');const path=require('path');const {spawn}=require('child_process');
 (async()=>{
-  const W=+(process.argv[2]||1280),H=Math.round(W*9/16),FPS=+(process.argv[3]||30),SECS=+(process.argv[4]||128);
+  const W=+(process.argv[2]||1280),H=Math.round(W*9/16),FPS=+(process.argv[3]||30),SECS=+(process.argv[4]||138);
   const dir=__dirname,tmp=fs.mkdtempSync('/tmp/ilha-');
   const html='<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"></head><body>'+fs.readFileSync(path.join(dir,'index.html'),'utf8')+'</body></html>';
   fs.writeFileSync(path.join(tmp,'page.html'),html);
