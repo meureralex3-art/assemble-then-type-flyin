@@ -1,0 +1,9 @@
+<!doctype html><meta charset="utf-8"><title>133 dias</title><style>@font-face{font-family:InterBlack;src:url(vendor/InterDisplay-Black.otf)}body{margin:0;background:#111}canvas{height:100vh;display:block;margin:auto}</style><canvas id="c"></canvas>
+<script type="module">
+const q=new URLSearchParams(location.search),W=+(q.get('w')||720),H=W*16/9,c=document.getElementById('c');c.width=W;c.height=H;
+await document.fonts.load('40px InterBlack');
+const TL=await(await fetch('audio/timeline.json')).json();
+const {createFilm}=await import('./js/film.js');window.film=await createFilm(c,W,H,TL);window.TL=TL;
+window.grab=(t,f)=>{film.at(t,f);return c.toDataURL('image/jpeg',.95).slice(23)};window.READY=1;
+if(q.has('play')){const z=performance.now();(function k(){film.at((performance.now()-z)/1000%film.total,0);requestAnimationFrame(k)})()}
+</script>
