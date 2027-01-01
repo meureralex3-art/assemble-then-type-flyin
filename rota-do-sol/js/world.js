@@ -133,7 +133,9 @@ const World = {
     const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(P, 3)); g.setAttribute('uv', new THREE.Float32BufferAttribute(T, 2)); if (K.length) g.setAttribute('color', new THREE.Float32BufferAttribute(K, 3)); g.setIndex(I); g.computeVertexNormals(); return g;
   },
   ground() {
-    const mat = this.groundM = hook(new THREE.MeshStandardMaterial({ vertexColors: true, roughness: .95, map: TEX.ground, normalMap: TEX.groundN, normalScale: new THREE.Vector2(.9, .9) }), {}, [['v', 'uv_vertex', 'vMapUv=vNormalMapUv=position.xz*.22;']]);
+    const mat = this.groundM = hook(new THREE.MeshStandardMaterial({ vertexColors: true, roughness: .95, map: PBR.get('chao').map, normalMap: PBR.get('chao').normal, aoMap: PBR.get('chao').orm, normalScale: new THREE.Vector2(.9, .9) }), { tN: this.noise }, [['v', 'uv_vertex', 'vMapUv=position.xz*.31;\n#ifdef USE_NORMALMAP\nvNormalMapUv=vAoMapUv=vMapUv;\n#endif\n']], '', 'uniform sampler2D tN;\n'); // capim onde o chão é verde, areia ou terra onde não é
+    { const f = mat.onBeforeCompile; mat.onBeforeCompile = s => { f(s); s.fragmentShader = s.fragmentShader.replace('#include <map_fragment>', 'vec3 gm=texture2D(map,vMapUv).rgb; float gr=smoothstep(.0,.05,vColor.g-vColor.r); float far=smoothstep(25.,110.,length(vViewPosition)); diffuseColor.rgb*=mix(mix(gm.g,gm.r,gr),.88,far*.6)*(.8+.4*texture2D(tN,vMapUv*.07).r);'); }; }
+    PBR.track(mat, [.95, 0]);
     const cut = r => { const a = []; for (const s of [-1, 1]) a.push(r.map(v => v * s)); return [a[0].reverse(), a[1]]; };
     for (const lats of cut([7.9, 9, 11, 14, 19, 26, 35, 46, 56])) {
       const g = this.strip(lats, 4, (o, i, l) => {
@@ -159,18 +161,18 @@ const World = {
   // ---------- asfalto com poças e reflexo planar ----------
   road() {
     const g = this.strip([-8, -7.55, -7, 0, 7, 7.55, 8], 2, (o, i, l) => ({ y: TY[i] + (Math.abs(l) === 7.55 && !track.dirt ? .07 : 0) }));
-    const m = hook(new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 1, normalMap: track.dirt ? TEX.groundN : TEX.asphaltN, normalScale: new THREE.Vector2(.55, .55).multiplyScalar(track.dirt ? 1.5 : 1) }), { wet: { value: track.wet }, tN: this.noise, tR: { value: this.refRT.texture }, rM: this.refM, rOn: this.refOn }, [
+    const m = hook(new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 1, normalMap: PBR.get(track.dirt ? 'terra' : 'asfalto').normal, normalScale: new THREE.Vector2(1, 1).multiplyScalar(track.dirt ? .9 : .5) }), { tA: { value: PBR.get(track.dirt ? 'terra' : 'asfalto').map }, tO: { value: PBR.get(track.dirt ? 'terra' : 'asfalto').orm }, wet: { value: track.wet }, tN: this.noise, tR: { value: this.refRT.texture }, rM: this.refM, rOn: this.refOn }, [
       ['v', 'uv_vertex', 'vR=uv; vNormalMapUv=uv*.55;'], ['v', 'project_vertex', 'vec4 wq=modelMatrix*vec4(transformed,1.); vQ=wq.xyz; vT=rM*wq;'],
       ['f', 'map_fragment', `
         float ax=abs(vR.x), px=fwidth(vR.x)*.7+.004, ps=fwidth(vR.y)*.7+.004;
         vec3 nz=texture2D(tN,vR*.31).rgb, big=texture2D(tN,vR*vec2(.045,.011)).rgb;
-        vec3 asp=vec3(.052,.053,.06)*(.62+.75*nz.b)*(.75+.5*big.g);
+        vec3 alb=texture2D(tA,vNormalMapUv).rgb, orm=texture2D(tO,vNormalMapUv).rgb; vec3 asp=vec3(.072,.073,.082)*(alb*1.15+.12)*orm.r*(.7+.55*big.g);
         asp*=1.-.22*smoothstep(.9,.0,abs(ax-2.9+.5*big.r));
         float ln=smoothstep(.085+px,.085,abs(ax-6.55))+smoothstep(.07+px,.07,abs(ax-2.33))*smoothstep(ps,-ps,abs(mod(vR.y,11.)-2.2)-2.2);
         asp=mix(asp,vec3(.78,.76,.7),clamp(ln,0.,1.)*(.55+.45*smoothstep(.2,.5,nz.g)));
         float kb=smoothstep(6.98-px,6.98+px,ax);
         #ifdef DIRT
-        kb=0.; float rut=smoothstep(.95,.15,abs(abs(ax-3.)-1.05+.5*(big.r-.5))); asp=mix(vec3(.33,.17,.095),vec3(.46,.28,.165),big.g)*(.6+.65*nz.b)*(1.-.3*rut);
+        kb=0.; float rut=smoothstep(.95,.15,abs(abs(ax-3.)-1.05+.5*(big.r-.5))); asp=mix(vec3(.33,.17,.095),vec3(.46,.28,.165),big.g)*(alb*1.1+.2)*orm.r*(1.-.3*rut);
         float tuf=smoothstep(.62,.8,nz.r*.5+nz.b*.5+.35*smoothstep(.9,.0,abs(vR.x))*big.g)*(1.-rut); float edge=smoothstep(6.4,7.9,ax+(nz.r-.5)*2.4); asp=mix(asp,vec3(.13,.17,.045)*(.6+.8*nz.b),max(tuf*.8,edge*.75));
         #endif
         float st=mod(vR.y,${(LEN).toFixed(2)}); if(st<2.4){ float ck=mod(floor(vR.x/.8)+floor(st/.8),2.); asp=mix(vec3(.02),vec3(.8),ck); }
@@ -178,11 +180,11 @@ const World = {
         float pud=smoothstep(.6,.68,texture2D(tN,vR*vec2(.05,.021)).r*.75+nz.g*.25+wet)*(1.-kb);
         float damp=smoothstep(.45,.66,texture2D(tN,vR*vec2(.05,.021)).r*.75+nz.g*.25+wet)*(1.-kb);
         diffuseColor.rgb=mix(asp,kc*(.7+.4*nz.b),kb)*(1.-.5*damp);`],
-      ['f', 'roughnessmap_fragment', 'roughnessFactor=mix(mix(.88-.14*nz.r,.38,damp),.04,pud);'],
+      ['f', 'roughnessmap_fragment', 'roughnessFactor=mix(mix(orm.g*(.95-.1*nz.r),.38,damp),.04,pud);'],
       ['f', 'normal_fragment_maps', 'normal=normalize(mix(normal,nonPerturbedNormal,max(pud*.96,smoothstep(20.,90.,length(vViewPosition)))));'],
       ['f', 'opaque_fragment', `if(rOn>.5){ vec2 r=vT.xy/vT.w; vec3 vn=normalize(vViewPosition); float fr=.03+.97*pow(1.-clamp(dot(vn,nonPerturbedNormal),0.,1.),4.); float w=(pud+damp*.3*(1.-pud))*smoothstep(95.,35.,length(vViewPosition));
         r+=(normal.xz-nonPerturbedNormal.xz)*.05; vec3 rc=texture2D(tR,clamp(r,.002,.998)).rgb; outgoingLight=mix(outgoingLight,outgoingLight*.45+rc*.95,clamp(fr*w*1.25,0.,.92)); }`, 1],
-    ], 'varying vec2 vR; varying vec3 vQ; varying vec4 vT; uniform mat4 rM;\n', 'varying vec2 vR; varying vec3 vQ; varying vec4 vT; uniform sampler2D tN,tR; uniform float rOn,wet;\n');
+    ], 'varying vec2 vR; varying vec3 vQ; varying vec4 vT; uniform mat4 rM;\n', 'varying vec2 vR; varying vec3 vQ; varying vec4 vT; uniform sampler2D tN,tR,tA,tO; uniform float rOn,wet;\n');
     if (track.dirt) m.defines = { ...m.defines, DIRT: 1 }; const r = new THREE.Mesh(g, m); r.receiveShadow = true; r.layers.set(1); r.frustumCulled = false; this.land.add(r);
   },
   reflect(cam, o) { // câmera espelhada no plano da pista sob o carro
@@ -220,9 +222,10 @@ const World = {
       vec3 ip=instanceMatrix[3].xyz; transformed.xz+=vec2(sin(time*1.3+ip.x*.3+position.y*.4),cos(time*1.1+ip.z*.3))*${k}*max(position.y,0.);
       #endif`], ['f', 'normal_fragment_begin', '', 0]], 'uniform float time;\n');
     const leafy = (map, k) => { const m = sway(std({ map, alphaTest: .45, side: THREE.DoubleSide, roughness: .75 }), k), f = m.onBeforeCompile; m.onBeforeCompile = s => { f(s); s.fragmentShader = s.fragmentShader.replace('#include <normal_fragment_begin>', THREE.ShaderChunk.normal_fragment_begin.replace('gl_FrontFacing ? 1.0 : - 1.0', '1.0')); }; return m; };
-    const leaf = leafy(TEX.leaf, '.012'), palmM = leafy(TEX.frond, '.02'), grassM = leafy(TEX.grass, '.16'), plain = std(), metal = std({ metalness: .5, roughness: .45 });
-    const flat = c => new THREE.MeshStandardMaterial({ color: c, roughness: .9, normalMap: TEX.asphaltN });
-    this.towerM = new THREE.MeshStandardMaterial({ map: TEX.tower, emissiveMap: TEX.towerE, emissive: 0xffffff, emissiveIntensity: 2.1, roughness: .5 });
+    const leaf = leafy(TEX.leaf, '.012'), palmM = leafy(TEX.frond, '.02'), grassM = leafy(TEX.grass, '.16'), plain = PBR.mat('pelo', 1.2), metal = PBR.mat('metal', .9, { metalness: .6 });
+    const flat = c => PBR.mat('concreto', .4, { color: c, vertexColors: false });
+    this.towerM = new THREE.MeshStandardMaterial({ map: TEX.tower, emissiveMap: TEX.towerE, emissive: 0xffffff, emissiveIntensity: 2.1, roughness: 1, metalness: 1, normalMap: TEX.towerN, roughnessMap: TEX.towerR, metalnessMap: TEX.towerR });
+    PBR.track(this.towerM, [.5, .3]);
     this.wallM = new THREE.MeshStandardMaterial({ map: TEX.wall, normalMap: TEX.wallN, roughnessMap: TEX.wallR, emissiveMap: TEX.wallE, emissive: 0xffffff, emissiveIntensity: 0, roughness: .92 });
     this.lampHead = new THREE.MeshBasicMaterial({ fog: false });
     const glow = (color, frag, extra = {}) => new THREE.ShaderMaterial({ uniforms: { night: this.night, col: { value: C(color) } }, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, side: THREE.DoubleSide, ...extra,
@@ -236,13 +239,13 @@ const World = {
     this.chevM = new THREE.MeshStandardMaterial({ map: TEX.chev, emissiveMap: TEX.chev, emissive: 0xffffff, roughness: .5 });
     const plane = (w, h, y, z) => { const g = new THREE.PlaneGeometry(w, h); g.rotateY(Math.PI); g.translate(0, y, z); return g; }, flip = g => { const q = g.clone(), t = q.attributes.uv; for (let i = 0; i < t.count; i++) t.setX(i, 1 - t.getX(i)); return q; };
     const chev = plane(2.4, 1.2, 1.75, 0), K = { // geometria, material, alcance, sombra, camada
-      tree: [once('tree', () => treeGeo('#8fc257', '#2e5f2c', 3)), leaf, 700, 1], ipe: [once('ipe', () => treeGeo('#ffd84a', '#c98a12', 5)), leaf, 800, 1], ipeRosa: [once('rosa', () => treeGeo('#ff9cc8', '#b44482', 8)), leaf, 800, 1], palm: [PALM, palmM, 800, 1], bush: [BUSH, leaf, 260, 1, 1], grass: [GRASS, grassM, 120, 0, 1], rock: [ROCK, std({ normalMap: TEX.groundN, roughness: .9 }), 500, 1], sunshade: [SHADE, std({ side: THREE.DoubleSide }), 420, 1],
+      tree: [once('tree', () => treeGeo('#8fc257', '#2e5f2c', 3)), leaf, 700, 1], ipe: [once('ipe', () => treeGeo('#ffd84a', '#c98a12', 5)), leaf, 800, 1], ipeRosa: [once('rosa', () => treeGeo('#ff9cc8', '#b44482', 8)), leaf, 800, 1], palm: [PALM, palmM, 800, 1], bush: [BUSH, leaf, 260, 1, 1], grass: [GRASS, grassM, 120, 0, 1], rock: [ROCK, PBR.mat('rocha', .5), 500, 1], sunshade: [SHADE, std({ side: THREE.DoubleSide }), 420, 1],
       lamp: [LAMP, metal, 600, 1], lampHead: [lh, this.lampHead, 1500, 0], lampCone: [lc, cone, 420, 0, 1], lampPool: [lp, pool, 700, 0, 1], sign: [SIGN, metal, 500, 1], chevR: [chev, this.chevM, 700, 0], chevL: [flip(chev), this.chevM, 700, 0], adPost: [ADPOST, metal, 800, 1], ad0: [plane(6, 3, 4.5, 0), this.adM[0], 1100, 0], ad1: [plane(6, 3, 4.5, 0), this.adM[1], 1100, 0], ad2: [plane(6, 3, 4.5, 0), this.adM[2], 1100, 0],
       casa: [houseGeo(8, 6.4, 8, 3, 2), this.wallM, 900, 1], predio: [houseGeo(12, 28.8, 12, 4, 9), this.wallM, 2600, 1], roof: [ROOF, std({ normalMap: TEX.tile, roughness: .7 }), 900, 1], laje: [box(12.6, .8, 12.6), flat('#b9b2a6'), 2600, 0],
     };
-    if (track.id === 'cidade') { [[15, 20], [15, 34], [16, 56], [18, 92]].forEach(([w, h], i) => K['torre' + i] = [towerGeo(w, h, w, i * 5 + 1), this.towerM, 2600, 1]); TEX.neon.forEach((t, i) => K['neon' + i] = [box(2.3, 6.9, .18), new THREE.MeshBasicMaterial({ map: t, color: new THREE.Color(3.4, 3.4, 3.4) }), 900, 0]); Object.assign(K, { crown: [merge([-1, 1].flatMap(s => [[box(1, .035, .03), null, M4(0, 0, s * .5)], [box(.03, .035, 1), null, M4(s * .5, 0, 0)]])), new THREE.MeshBasicMaterial({ color: new THREE.Color(3, 3, 3) }), 2600, 0], bridge: [bridgeGeo(), plain, 1200, 1] }); }
+    if (track.id === 'cidade') { [[15, 20], [15, 34], [16, 56], [18, 92]].forEach(([w, h], i) => K['torre' + i] = [towerGeo(w, h, w, i * 5 + 1), this.towerM, 2600, 1]); TEX.neon.forEach((t, i) => K['neon' + i] = [box(2.3, 6.9, .18), new THREE.MeshBasicMaterial({ map: t, color: new THREE.Color(3.4, 3.4, 3.4) }), 900, 0]); Object.assign(K, { crown: [merge([-1, 1].flatMap(s => [[box(1, .035, .03), null, M4(0, 0, s * .5)], [box(.03, .035, 1), null, M4(s * .5, 0, 0)]])), new THREE.MeshBasicMaterial({ color: new THREE.Color(3, 3, 3) }), 2600, 0], bridge: [bridgeGeo(), PBR.mat('concreto', .35), 1200, 1] }); }
     if (track.id === 'montanha') Object.assign(K, { pine: [once('pine', pineGeo), leaf, 800, 1], arauc: [once('arauc', araucGeo), leaf, 900, 1], post: [merge([[box(.12, .95, .12), '#8f9299', M4(0, .45, 0)]]), metal, 260, 0], column: [box(.7, 6.4, .7), flat('#a39c92'), 700, 1], tube: [box(.5, .08, 2.4), new THREE.MeshBasicMaterial({ color: new THREE.Color(5, 4.2, 3) }), 700, 0] });
-    if (track.id === 'rural') Object.assign(K, { arauc: [once('arauc', araucGeo), leaf, 900, 1], cow: [cowGeo(), plain, 420, 1], hay: [hayGeo(), std({ normalMap: TEX.groundN, roughness: .95 }), 500, 1], barn: [barnGeo(), plain, 1500, 1], mill: [millGeo(), metal, 1200, 1], corn: [cornGeo(), leafy(TEX.corn, '.03'), 260, 1, 1], post: [merge([[cyl(.07, .09, 1.5, 6), '#6b5038', M4(0, .65, 0)]]), plain, 260, 1] });
+    if (track.id === 'rural') Object.assign(K, { arauc: [once('arauc', araucGeo), leaf, 900, 1], cow: [cowGeo(), plain, 420, 1], hay: [hayGeo(), PBR.mat('palha', .8), 500, 1], barn: [barnGeo(), PBR.mat('madeira', .35), 1500, 1], mill: [millGeo(), metal, 1200, 1], corn: [cornGeo(), leafy(TEX.corn, '.03'), 260, 1, 1], post: [merge([[cyl(.07, .09, 1.5, 6), '#6b5038', M4(0, .65, 0)]]), PBR.mat('casca', 1.5), 260, 1] });
     const walls = ['#ff9d78', '#58b8b4', '#ffd877', '#f4efe2', '#e0788a', '#9cc4e0', '#f0b25a'].map(C), q = (v, s) => v + (r() - .5) * s;
     const sit = (i, lat) => { onTrack(i * SEG, lat, o); if (Math.abs(lat) >= 8) o.y = this.at(o.x, o.z); return o; };
     segs.forEach((s, i) => s.things.forEach(t => {
@@ -276,12 +279,12 @@ const World = {
     const G = new THREE.Group(), truss = merge([-8.9, 8.9].flatMap(x => [...[-.4, .4].flatMap(a => [-.4, .4].map(b => [cyl(.07, .07, 7.6, 6), '#e8e4dc', M4(x + a, 3.8, b)])), ...Array.from({ length: 9 }, (_, i) => [box(.9, .07, .9), i % 2 ? '#f04e33' : '#e8e4dc', M4(x, .5 + i * .85, 0)])]).concat([[box(18.8, 2.5, .5), '#22303c', M4(0, 7.2, 0)]]));
     this.gateM = new THREE.MeshStandardMaterial({ map: TEX.gate, emissiveMap: TEX.gate, emissive: 0xffffff, roughness: .4 }); const t1 = new THREE.Mesh(truss, metal), b1 = new THREE.Mesh(plane(18.4, 2.3, 7.2, -.27), this.gateM), b2 = new THREE.Mesh(b1.geometry, this.gateM); b2.rotation.y = Math.PI; t1.castShadow = true;
     G.add(t1, b1, b2); const p = onTrack(0, 0); G.position.set(p.x, p.y, p.z); G.rotation.y = p.h; this.land.add(G);
-    this.cans = new THREE.InstancedMesh(CAN, std({ metalness: .3, roughness: .25, emissive: '#ff5a20', emissiveIntensity: .5 }), cans.length); this.cans.castShadow = true; this.cans.frustumCulled = false; this.land.add(this.cans);
+    this.cans = new THREE.InstancedMesh(CAN, PBR.mat('tinta', .8, { emissive: '#ff5a20', emissiveIntensity: .4 }), cans.length); this.cans.castShadow = true; this.cans.frustumCulled = false; this.land.add(this.cans);
   },
 
   // objetos próprios de cada pista
   extras(add, r, sit, walls) {
-    const M = new THREE.MeshStandardMaterial({ color: '#b9bec6', metalness: .8, roughness: .38, side: THREE.DoubleSide }), mesh = (g, m, sh = true) => { const e = new THREE.Mesh(g, m); e.castShadow = sh; e.receiveShadow = true; e.frustumCulled = false; this.land.add(e); };
+    const M = PBR.mat('metal', .7, { color: '#b9bec6', vertexColors: false, side: THREE.DoubleSide }), mesh = (g, m, sh = true) => { const e = new THREE.Mesh(g, m); e.castShadow = sh; e.receiveShadow = true; e.frustumCulled = false; this.land.add(e); };
     if (track.id === 'cidade') {
       const tone = ['#8e93a6', '#a58d86', '#6f7c92', '#b7b0a4', '#7c6f8c', '#93a09a'].map(C), glow = ['#39d0ff', '#ff4fa3', '#ffb52e', '#b98cff'].map(C), S = [15, 15, 16, 18], H = [20, 34, 56, 92];
       const tower = (i, x, z, w, n, sy) => { const y = this.at(x, z); add('torre' + n, i, M4(x, y - 1, z, 0, w, 0, 1, sy, 1), tone[r() * 6 | 0]); if (r() < .4) add('crown', i, M4(x, y - 1 + H[n] * sy + .2, z, 0, w, 0, S[n] + .5, 20, S[n] + .5), glow[r() * 4 | 0]); };
@@ -295,7 +298,7 @@ const World = {
     if (track.id === 'montanha') {
       for (const y of [.42, .72]) mesh(this.strip([-8.75, -8.74], 2, (o, i, l) => ({ y: TY[i] + y + (l === -8.75 ? 0 : .2) })), M);
       for (let i = 0; i < NSEG; i += 3) { const p = onTrack(i * SEG, -8.82); add('post', i, M4(p.x, p.y, p.z, 0, p.h, 0)); }
-      const con = new THREE.MeshStandardMaterial({ color: '#a39c92', roughness: .9, normalMap: TEX.groundN, normalScale: new THREE.Vector2(.5, .5), side: THREE.DoubleSide });
+      const con = PBR.mat('concreto', .3, { color: '#a39c92', vertexColors: false, side: THREE.DoubleSide });
       for (const [a, b] of galleries) {
         mesh(this.strip([-10, -9.99, 10.19, 10.2, 10.21], 2, (o, i, l) => ({ y: TY[i] + (l === -10 ? 6.3 : l === -9.99 ? 7.3 : l === 10.19 ? 8.4 : l === 10.2 ? 6.3 : -1) }), a, b), con);
         mesh(this.strip([-10, 10.2], 2, (o, i) => ({ y: TY[i] + 6.3 }), a, b), con);
@@ -321,9 +324,9 @@ const World = {
     const old = this.fleetM ||= []; let at = 0; // os materiais são reaproveitados: recompilar na troca de veículo trava a tela
     const mk = (g, m, n = 8) => { if (old[at]) { m.dispose(); m = old[at]; } else old[at] = m; at++; const e = new THREE.InstancedMesh(g, m, n); e.frustumCulled = false; this.fleet.add(e); return e; };
     // alfa 0 marca os veículos para o desfoque de movimento não borrá-los
-    const keep = m => hook(m, {}, [['f', 'dithering_fragment', 'gl_FragColor.a=0.;']]), gloss = () => keep(new THREE.MeshPhysicalMaterial({ roughness: .36, metalness: .3, clearcoat: 1, clearcoatRoughness: .04, envMapIntensity: 1.15 }));
+    const keep = m => hook(m, {}, [['f', 'dithering_fragment', 'gl_FragColor.a=0.;']]), solid = [['f', 'dithering_fragment', 'gl_FragColor.a=0.;']], gloss = () => PBR.mat('laca', 3, { vertexColors: false, clearcoat: 1, clearcoatRoughness: .04, envMapIntensity: 1.15 }, solid, THREE.MeshPhysicalMaterial), skin = (kind, rep, o) => PBR.mat(kind, rep, o, solid);
     const lamp = () => keep(new THREE.MeshBasicMaterial({ fog: false })), part = (metalness = .25, roughness = .5) => keep(new THREE.MeshStandardMaterial({ vertexColors: true, roughness, metalness }));
-    const c = this.car = { paint: mk(V.paint, gloss()), stripe: mk(V.stripe, gloss()), wing: mk(V.wing, gloss()), glass: mk(V.glass, keep(new THREE.MeshPhysicalMaterial({ color: '#070a10', roughness: .05, metalness: .1, clearcoat: 1, envMapIntensity: 1.5 }))), dark: mk(V.dark, part()), pipe: mk(V.pipe, part(.9, .2)), turbo: mk(V.turbo, part(.3, .3)), tail: mk(V.tail, lamp()), head: mk(V.head, lamp()), tire: mk(STD_WHEEL.tire, part(.05, .75), nw), rim: mk(STD_WHEEL.rim, part(.75, .3), nw), knob: mk(STD_WHEEL.knob, part(0, .9), nw) };
+    const c = this.car = { paint: mk(V.paint, gloss()), stripe: mk(V.stripe, gloss()), wing: mk(V.wing, gloss()), glass: mk(V.glass, keep(new THREE.MeshPhysicalMaterial({ color: '#070a10', roughness: .05, metalness: .1, clearcoat: 1, envMapIntensity: 1.5 }))), dark: mk(V.dark, skin('plastico', 1.5)), pipe: mk(V.pipe, skin('cromo', 1.3)), turbo: mk(V.turbo, skin('tinta', 1.5)), tail: mk(V.tail, lamp()), head: mk(V.head, lamp()), tire: mk(STD_WHEEL.tire, skin('borracha', 1.4), nw), rim: mk(STD_WHEEL.rim, skin('cromo', 1.7), nw), knob: mk(STD_WHEEL.knob, skin('borracha', 1.4), nw) };
     for (const k in c) { c[k].castShadow = k !== 'tail' && k !== 'head'; c[k].receiveShadow = c[k].castShadow; }
     for (const k of ['paint', 'stripe', 'wing', 'tail', 'head', 'rim']) for (let i = 0; i < c[k].count; i++) c[k].setColorAt(i, C('#fff'));
     const b = new THREE.ConeGeometry(2.1, 15, 20, 1, true); b.rotateX(-Math.PI / 2); b.translate(0, 0, 7.5); const [by, bz] = V.beam, flat = (w, l, z) => { const g = new THREE.PlaneGeometry(w, l); g.rotateX(-Math.PI / 2); g.translate(0, .08, z); return g; }, off = { polygonOffset: true, polygonOffsetFactor: -6, polygonOffsetUnits: -6 };
@@ -351,7 +354,7 @@ const World = {
 
   // ---------- rampas, moedas e obstáculos ----------
   course() {
-    const sm = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: .6, metalness: .2 }), R = rampGeo(), tm = this.rampM = new THREE.MeshStandardMaterial({ map: TEX.ramp, emissiveMap: TEX.ramp, emissive: 0xffffff, emissiveIntensity: .35, roughness: .6 });
+    const ch = PBR.get('chapa'), sm = PBR.mat('chapa', .5, { metalness: .5 }), R = rampGeo(), tm = this.rampM = new THREE.MeshStandardMaterial({ map: TEX.ramp, emissiveMap: TEX.ramp, emissive: 0xffffff, emissiveIntensity: .35, roughness: 1, metalness: .4 }); hook(tm, {}, [['v', 'uv_vertex', '\n#ifdef USE_NORMALMAP\nvNormalMapUv=vRoughnessMapUv=vMetalnessMapUv=uv*vec2(2.,4.5);\n#endif\n']]); Object.assign(tm, { normalMap: ch.normal, roughnessMap: ch.orm, metalnessMap: ch.orm }); PBR.track(tm, [.5, .9]);
     const A = new THREE.InstancedMesh(R.body, sm, ramps.length), B = new THREE.InstancedMesh(R.top, tm, ramps.length); A.castShadow = A.receiveShadow = B.receiveShadow = true;
     ramps.forEach((r, i) => { const a = onTrack(r.z, r.x * HALF), b = onTrack(r.z + RAMP.len * U, r.x * HALF), m = M4(a.x, a.y, a.z, -Math.atan2(b.y - a.y, RAMP.len), Math.atan2(b.x - a.x, b.z - a.z), 0); m.copy(M4(a.x, a.y, a.z).multiply(new THREE.Matrix4().makeRotationY(Math.atan2(b.x - a.x, b.z - a.z))).multiply(M4(0, 0, 0, -Math.atan2(b.y - a.y, RAMP.len)))); A.setMatrixAt(i, m); B.setMatrixAt(i, m); });
     this.coinI = new THREE.InstancedMesh(coinGeo(), new THREE.MeshStandardMaterial({ vertexColors: true, metalness: .75, roughness: .25, emissive: '#ff9d00', emissiveIntensity: .55 }), coins.length); this.coinI.castShadow = true;
@@ -362,7 +365,7 @@ const World = {
     if (this.warn) { this.warn.parent?.remove(this.warn); this.warn.geometry.dispose(); this.warn.dispose(); }
     this.warn = new THREE.InstancedMesh(warnGeo(), this.warnM ||= new THREE.MeshBasicMaterial({ vertexColors: true }), obst.length); this.warn.frustumCulled = false; this.land.add(this.warn);
     this.obI = {}; const by = {}; for (const o of obst) { o.n = (by[o.k] ||= []).length; by[o.k].push(o); const p = onTrack(o.z, o.x * HALF); o.p = [p.x, p.y, p.z, p.h + (OBST[o.k].turn ? Math.PI / 2 : o.k === 'cone' || o.k === 'rock' ? o.ry : 0)]; }
-    for (const k in by) { const wet = k === 'oil' || k === 'mud', e = this.obI[k] = new THREE.InstancedMesh(OBST[k].geo(), this.obM[k] ||= new THREE.MeshStandardMaterial({ vertexColors: true, roughness: wet ? .06 : .7, emissive: wet || k === 'cow' ? 0 : '#ffffff', emissiveIntensity: .035, polygonOffset: wet, polygonOffsetFactor: -3, polygonOffsetUnits: -3 }), by[k].length); e.castShadow = !wet; e.receiveShadow = true; e.frustumCulled = false; if (wet) e.layers.set(1); this.land.add(e); }
+    for (const k in by) { const wet = k === 'oil' || k === 'mud', e = this.obI[k] = new THREE.InstancedMesh(OBST[k].geo(), this.obM[k] ||= wet ? new THREE.MeshStandardMaterial({ vertexColors: true, roughness: .06, polygonOffset: true, polygonOffsetFactor: -3, polygonOffsetUnits: -3 }) : PBR.mat(...({ cone: ['plastico', 1.2], barrier: ['tinta', 1.5], drum: ['tinta', 1.5], tires: ['borracha', 1.1], rock: ['rocha', .6], hay: ['palha', .8], cow: ['pelo', 1.5], log: ['casca', .8] })[k], k === 'cow' ? {} : { emissive: '#ffffff', emissiveIntensity: .03 }), by[k].length); e.castShadow = !wet; e.receiveShadow = true; e.frustumCulled = false; if (wet) e.layers.set(1); this.land.add(e); }
   },
   drawCourse() { // só o que está perto entra na lista
     const t = this.time.value, far = 300 * this.reach * U, near = z => { const g = (((z - P.d + 20 * U) % LAP) + LAP) % LAP; return g < far + 20 * U; }; let n = 0;

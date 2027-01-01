@@ -16,7 +16,7 @@ let paused = false, count = 0, clock = 0, P, rivals = [], msgT = 0, shake = 0, p
 function reset(next) {
   const car = Garage.spec(), lv = LEVELS[cfg.level], K = KINDS[cfg.kind]; Sound.pitch = K.pitch;
   const slot = i => ({ h: 0, vh: 0, ramp: null, d: -700 - i * K.gap, x: i % 2 ? .45 : -.45 });
-  P = { me: true, name: 'Você', car, ...slot(7), v: 0, steer: 0, nitro: .5, boost: false, lap: 1, lapAt: 0, best: 0, slip: 0, stun: 0, dirt: false, skid: 0, slick: 0, got: 0, end: 0 };
+  P = { me: true, name: 'Você', car, ...slot(7), v: 0, steer: 0, nitro: .5, boost: false, lap: 1, lapAt: 0, best: 0, slip: 0, stun: 0, dirt: false, skid: 0, slick: 0, push: 0, got: 0, end: 0 };
   rivals = RIVALS.map(([name, color], i) => ({ name, color, ...slot(i), v: 0, tx: 0, top: K.top * lv.top * (1.02 - i * .012), gear: { tire: track.dirt ? 'mud' : ['std', 'sport', 'slick'][i % 3], acc: [['wing', 'stripe'], ['stripe'], ['wing'], ['neon', 'pipe']][i % 4] }, pace: i * 1.7, end: 0 }));
   for (const r of rivals) r.tx = r.x;
   for (const c of [...cans, ...coins]) c.t = 0;
@@ -54,7 +54,7 @@ function input() {
   const mob = document.body.classList.contains('touch'), brake = keys.has('d') || touch.tb || b(6) || b(1);
   let s = (keys.has('r') || touch.tr || b(15) ? 1 : 0) - (keys.has('l') || touch.tl || b(14) ? 1 : 0);
   if (!s && Math.abs(ax) > .15) s = ax;
-  return { s, brake, gas: !brake && (keys.has('u') || mob || b(7) || b(0)), nitro: keys.has('n') || touch.tn || b(2) || b(5) };
+  return { s, brake, help: mob, gas: !brake && (keys.has('u') || mob || b(7) || b(0)), nitro: keys.has('n') || touch.tn || b(2) || b(5) };
 }
 // Piloto automático do menu e depois da chegada
 function auto(c) {
@@ -101,7 +101,7 @@ function drivePlayer(i) {
   P.v = Math.max(0, P.v);
   P.steer += (i.s - P.steer) * Math.min(1, DT * 9);
   const turn = P.steer * P.car.grip * Math.min(1, vp * 1.8) * (air ? .4 : P.slick ? .25 : 1) + (P.slick ? Math.sin(P.slick * 9) * .5 : 0), pull = s.curve * PULL * vp * vp * (air ? .5 : 1);
-  const nx = P.x + (turn - pull) * 2 * DT; P.x = clamp(nx, ...track.lim);
+  const help = i.help && !i.s ? 1 : 0, nx = P.x + (turn - pull * (1 - help * [.8, .6, .35][cfg.level]) + (help && Math.abs(P.x) > .8 ? -Math.sign(P.x) * .5 : 0) + P.push * 1.3) * 2 * DT; P.push *= .88; P.x = clamp(nx, ...track.lim);
   if (nx !== P.x && P.v > MAX * .15) { // raspou na mureta, cerca ou calçada
     P.v -= MAX * .45 * DT; if (shake < .1) { shake = .22; Sound.crash(.2); } puff('spark', P, Math.sign(nx));
   }
@@ -126,7 +126,7 @@ function drivePlayer(i) {
   // bater no cenário
   for (let k = Math.floor(from / SEG) + 1; k <= Math.floor(P.d / SEG); k++) for (const t of segs[((k % NSEG) + NSEG) % NSEG].things) {
     const h = HIT[t.k];
-    if (h && P.h < 2.5 && Math.abs(t.x - P.x) < h + P.car.w && P.v > MAX * .08) { Sound.crash(Math.min(1, vp + .2)); shake = 1; P.v *= .14 ** (1 / P.car.mass); P.stun = .45; P.x += P.x > 0 ? -.35 : .35; for (let n = 0; n < 14; n++) puff('spark'); }
+    if (h && P.h < 2.5 && Math.abs(t.x - P.x) < h + P.car.w && P.v > MAX * .08) { Sound.crash(Math.min(1, vp + .2)); shake = 1; P.v *= .45 ** (1 / P.car.mass); P.stun = .15; P.push = P.x > 0 ? -1 : 1; for (let n = 0; n < 14; n++) puff('spark'); }
   }
   const lap = Math.floor(P.d / LAP) + 1;
   if (lap > P.lap) {
@@ -170,8 +170,11 @@ function collide() {
     if (Math.abs(dx) > side || Math.abs(P.v - r.v) < MAX * .03) {
       const s = dx >= 0 ? 1 : -1; P.x -= s * .035; r.x = clamp(r.x + s * .05, -1, 1); r.tx = clamp(r.x + s * .2, -.85, .85);
       if (shake < .1) { shake = .25; Sound.crash(.25); puff('spark'); puff('spark'); }
-    } else if (g > 0 && P.v > r.v) { Sound.crash(.6); shake = .6; P.v = r.v * .78; r.v = Math.min(MAX, r.v * 1.06); P.d = r.d - len - 5; for (let n = 0; n < 8; n++) puff('spark'); }
-    else if (g <= 0 && r.v > P.v) { r.v = P.v * .85; r.d = P.d - len - 5; P.v = Math.min(MAX, P.v * 1.03); shake = .3; Sound.crash(.3); }
+    } else if (g > 0 && P.v > r.v) { 
+      const hard = P.v - r.v > MAX * .08; if (shake < .1) { Sound.crash(hard ? .5 : .2); shake = hard ? .45 : .2; for (let n = 0; n < (hard ? 8 : 2); n++) puff('spark'); }
+      const s = dx > 0 ? -1 : dx < 0 ? 1 : P.x > 0 ? -1 : 1; P.v = Math.max(r.v * .97, P.v - MAX * .1); r.v = Math.min(MAX, r.v * 1.05); P.d -= Math.min(len - g, 25); P.x += s * .012; r.tx = clamp(r.x - s * .5, -.85, .85); // abre caminho
+    }
+    else if (g <= 0 && r.v > P.v) { r.v = P.v * .95; r.d -= Math.min(len + g, 25); r.tx = clamp(r.x + (dx >= 0 ? .5 : -.5), -.85, .85); if (shake < .1) { P.v = Math.min(MAX, P.v * 1.03); shake = .2; Sound.crash(.25); } }
   }
 }
 // rampas, saltos e obstáculos, para todos os veículos
@@ -220,19 +223,19 @@ function puff(k, c = P, wall = 0) {
 }
 
 // ---------- cena 3D ----------
-const view = $('view'); let R, cam, tod = 0, cut = true, res = 1, scroll = 0, aspect = 1;
-const eye = new THREE.Vector3(), aim = new THREE.Vector3(), look = { fov: 60, off: 0, offY: 0 };
+const view = $('view'); let frameK = 1, R, cam, tod = 0, cut = true, res = 1, scroll = 0, aspect = 1;
+const seen = new THREE.Vector3(), eye = new THREE.Vector3(), aim = new THREE.Vector3(), look = { fov: 60, off: 0, offY: 0 };
 function size() {
-  if (!R) return; const w = innerWidth, h = innerHeight, d = Math.min(devicePixelRatio || 1, [1, 1.25, 1.5][cfg.q]) * res, k = Math.min(d, 2200 / Math.max(w, h));
+  if (!R) return; const w = innerWidth, h = innerHeight, d = Math.min(devicePixelRatio || 1, [.85, 1.15, 1.5][cfg.q]) * res, k = Math.min(d, 2200 / Math.max(w, h));
   aspect = w / h; R.setPixelRatio(1); R.setSize(Math.max(2, w * k | 0), Math.max(2, h * k | 0), false); FX.size(R.domElement.width, R.domElement.height, cfg.q);
   const m = $('map'); m.width = m.height = (m.clientWidth || 110) * Math.min(2, devicePixelRatio || 1);
 }
 addEventListener('pagehide', () => Garage.flush()); document.addEventListener('visibilitychange', () => { Garage.flush(); settle(); });
 addEventListener('resize', () => { settle(); size(); cut = true; });
 function quality(q) {
-  cfg.q = q; World.q = q; World.reach = [.55, .8, 1][q]; World.refOn.value = q ? 1 : 0; World.refRT.setSize(q > 1 ? 960 : 512, q > 1 ? 540 : 288);
+  const swap = PBR.setLite(!q); cfg.q = q; World.q = q; World.reach = [.55, .8, 1][q]; World.refOn.value = q ? 1 : 0; World.refRT.setSize(q > 1 ? 960 : 512, q > 1 ? 540 : 288);
   const s = World.sun.shadow, n = [1024, 1536, 2048][q]; if (s.mapSize.x !== n) { s.mapSize.set(n, n); s.map?.dispose(); s.map = null; }
-  size(); document.querySelectorAll('[data-q]').forEach(b => b.setAttribute('aria-pressed', +b.dataset.q === q));
+  size(); if (swap && $('load').hidden) warm(); document.querySelectorAll('[data-q]').forEach(b => b.setAttribute('aria-pressed', +b.dataset.q === q));
 }
 function start3D() {
   R = new THREE.WebGLRenderer({ canvas: view, antialias: false, powerPreference: 'high-performance' }); R.toneMapping = THREE.NoToneMapping; R.shadowMap.enabled = true; R.shadowMap.type = THREE.PCFSoftShadowMap; R.shadowMap.autoUpdate = false;
@@ -244,7 +247,7 @@ function pose(c, e) {
   const d = c.d + (mode === 'menu' || mode === 'grid' ? 0 : c.v * e), lat = c.x * HALF, o = onTrack(d, lat), f = onTrack(d + 260, lat), b = onTrack(d - 260, lat), vp = c.v / MAX, st = c.me ? c.steer : clamp((c.turn || 0) * 1.5 + o.h * 0, -1, 1);
   let y = o.y; if (Math.abs(lat) > 8) y = World.at(o.x, o.z);
   y += c.h;
-  const k = c.look ||= { roll: 0, pitch: 0, yaw: 0, v: c.v, bump: 0 }, acc = clamp((c.v - k.v) / MAX * 14, -1, 1); k.v = c.v;
+  const k = c.look ||= { roll: 0, pitch: 0, yaw: 0, v: c.v, bump: 0 }, acc = clamp((c.v - k.v) / MAX * 14 * frameK, -1, 1); k.v = c.v;
   const s = .12; k.roll += ((cfg.kind === 1 ? clamp(st * .8 + segAt(d).curve * vp * .11, -1, 1) : st) * vp * KINDS[cfg.kind].lean - k.roll) * s; k.pitch += (-acc * .05 - k.pitch) * s; k.yaw += (-st * vp * (c.skid ? .24 : .11) - k.yaw) * s; k.bump = c.dirt && vp > .05 ? (Math.random() - .5) * .07 : 0;
   c.yaw = o.h; c.mat = M4(o.x, y + k.bump, o.z).multiply(new THREE.Matrix4().makeRotationY(o.h + k.yaw)).multiply(M4(0, 0, 0, -Math.atan2(f.y - b.y, 520 / U) + k.pitch - (c.ramp ? Math.atan2(RAMP.h, RAMP.len) : c.h > 0 ? clamp(c.vh * .022, -.16, .16) : 0) + (c.stun ? Math.sin(c.stun * 26) * .05 : 0), 0, k.roll));
   c.pos = V3(o.x, y - c.h * .3, o.z); return c.mat;
@@ -254,6 +257,7 @@ const SHOTS = [[0, -3.1, .95, 5.6, .75, 0, 38, .33, 3], [.3, -3.2, 3.4, -13, 2.2
 function shot(t) { let i = 0; while (i < SHOTS.length - 2 && t > SHOTS[i + 1][0]) i++; const a = SHOTS[i], b = SHOTS[i + 1], u = smooth(a[0], b[0], t); return a.map((v, j) => lerp(v, b[j], u)); }
 
 function render(dt, e = 0) {
+  frameK = clamp(1 / 60 / Math.max(dt, .004), .05, 2);
   const t3 = mode === 'menu' ? null : clamp(P.d / (LAP * LAPS), 0, 1); dt = Math.min(dt, .1);
   let n = 0; const still = mode === 'menu' || mode === 'grid';
   for (const c of [P, ...rivals]) {
@@ -270,11 +274,12 @@ function render(dt, e = 0) {
     const s = shot(scroll), far = aspect < 1 ? 1.25 : 1, z = KINDS[cfg.kind].shot; for (const k of [1, 2, 3, 4]) s[k] *= z; want.copy(P.pos).addScaledVector(right, s[1] * far).addScaledVector(fwd, s[3] * far); want.y += s[2]; at.copy(P.pos).addScaledVector(fwd, s[5]); at.y += s[4];
     fov = s[6]; goal = lerp(...track.tod, s[7]); const wide = aspect > 1.15 ? 1 : 0; off = wide * -(.2 + .045 * smooth(.45, .64, scroll) - .115 * smooth(.72, 1, scroll)); offY = (1 - wide) * (.12 + .13 * smooth(.45, .64, scroll) * (1 - smooth(.74, 1, scroll))); dof = { foc: want.distanceTo(P.pos), rng: s[8], mx: 7 * (1 - smooth(.7, 1, scroll) * .75) * (1 - smooth(.05, .28, scroll) * (1 - smooth(.4, .62, scroll)) * .9), far: [want.distanceTo(P.pos) + s[8], 70] }; ease = 1;
   } else {
-    const B = onTrack(P.d + P.v * e - KINDS[cfg.kind].cam[0] * U, P.x * HALF * .96), F = onTrack(P.d + P.v * e + 13 * U, P.x * HALF * .72); want.set(B.x, Math.max(B.y, P.pos.y) + KINDS[cfg.kind].cam[1], B.z); at.set(F.x, F.y + KINDS[cfg.kind].cam[2] + P.h * .5, F.z);
-    fov = 58 + vp * 12 + (P.boost && !calm ? 9 : 0); goal = lerp(...track.tod, t3); dof = { foc: KINDS[cfg.kind].cam[0] + .6, rng: 3.5 + cfg.kind, mx: 2.2, far: [170, 1100] }; ease = mode === 'grid' ? Math.min(1, dt * 3.2) : Math.min(1, dt * 16);
+    const B = onTrack(P.d + P.v * e - (KINDS[cfg.kind].cam[0] + vp * 3) * U, P.x * HALF * .96), F = onTrack(P.d + P.v * e + 13 * U, P.x * HALF * .72); want.set(B.x, Math.max(B.y, P.pos.y) + KINDS[cfg.kind].cam[1], B.z); at.set(F.x, F.y + KINDS[cfg.kind].cam[2] + P.h * .5, F.z);
+    fov = 58 + vp * 12 + (P.boost && !calm ? 9 : 0); goal = lerp(...track.tod, t3); dof = { foc: KINDS[cfg.kind].cam[0] + .6 + vp * 3, rng: 3.5 + cfg.kind, mx: 2.2, far: [170, 1100] }; ease = 1 - Math.exp(-dt * (mode === 'grid' ? 3.2 : 12));
     if (!calm && shake) { want.x += (Math.random() - .5) * shake * .5; want.y += (Math.random() - .5) * shake * .4; }
   }
-  if (cut) { eye.copy(want); aim.copy(at); tod = goal; look.fov = fov; look.off = off; look.offY = offY; } else { eye.lerp(want, ease); aim.lerp(at, ease); tod += (goal - tod) * Math.min(1, dt * (mode === 'menu' ? 8 : 1.6)); const k = Math.min(1, dt * 4); look.fov += (fov - look.fov) * k; look.off += (off - look.off) * k; look.offY += (offY - look.offY) * k; }
+  if (cut) { eye.copy(want); aim.copy(at); tod = goal; look.fov = fov; look.off = off; look.offY = offY; } else { if (mode !== 'menu') { const mv = V3().subVectors(P.pos, seen); eye.add(mv); aim.add(mv); } eye.lerp(want, ease); aim.lerp(at, ease); tod += (goal - tod) * Math.min(1, dt * (mode === 'menu' ? 8 : 1.6)); const k = Math.min(1, dt * 4); look.fov += (fov - look.fov) * k; look.off += (off - look.off) * k; look.offY += (offY - look.offY) * k; }
+  seen.copy(P.pos);
   const floor = World.near(eye.x, eye.z); if (floor[1] > 8) eye.y = Math.max(eye.y, World.height(eye.x, eye.z, ...floor) + .5);
   cam.position.copy(eye); cam.up.set(0, 1, 0); cam.lookAt(aim); if (mode !== 'menu') cam.rotateZ(-P.steer * vp * .025); cam.aspect = aspect; cam.fov = aspect < 1 ? Math.min(88, 2 * Math.atan(Math.tan(look.fov * Math.PI / 360) / Math.max(aspect, .5) * .78) * 180 / Math.PI) : look.fov;
   cam.setViewOffset(1000, 1000, look.off * 1000, look.offY * 1000, 1000, 1000); cam.aspect = aspect; cam.updateProjectionMatrix(); cam.updateMatrixWorld();
@@ -294,7 +299,7 @@ function watch(ms) {
   if (pace.last && avg > pace.last * .93 && avg < 36) { pace.off = true; return; } // baixar não ajudou: a tela é que está presa em 30 quadros
   pace.last = avg; const hard = avg > 42;
   if (cfg.q && (hard || res < .8)) { res = 1; quality(hard ? 0 : cfg.q - 1); store.set('cfg', cfg); } else if (res > .5) { res = Math.max(.5, res - (hard ? .25 : .15)); size(); } else pace.off = true;
-  cut = true; settle();
+  settle();
 }
 
 // ---------- telas ----------
@@ -367,7 +372,7 @@ let last = 0, acc = 0;
 // compila tudo na tela de carga, para não engasgar na primeira vez que algo aparece
 function warm() { for (const o of [World.refRT, FX.main]) { R.setRenderTarget(o); R.compile(World.scene, cam); } R.setRenderTarget(null); }
 function frame(now) {
-  const ms = now - last; acc += Math.min(.1, ms / 1000); last = now; if (paused) acc = 0;
+  const ms = now - last; acc += Math.min(.25, ms / 1000); last = now; if (paused) acc = 0;
   while (acc >= DT) { step(); acc -= DT; }
   watch(ms); render(ms / 1000, paused ? 0 : acc);
   if (mode !== 'menu') hud();

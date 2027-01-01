@@ -21,7 +21,7 @@ As moedas pegas e o prêmio de chegada compram cores, pneus, motores e acessóri
 
 ## No celular
 
-No celular o veículo acelera sozinho e os botões aparecem na tela. O nitro enche com os cilindros da pista e ao andar no vácuo de um rival.
+No celular, sem tocar nas setas, o jogo ajuda a seguir a curva: bastante no Fácil, pouco no Difícil. O veículo acelera sozinho e os botões aparecem na tela. O nitro enche com os cilindros da pista e ao andar no vácuo de um rival.
 
 Gráficos: Leve, Médio ou Alto, no fim do menu e na pausa. Se o aparelho não acompanhar, o jogo reduz a qualidade e a resolução sozinho em poucos segundos, já no menu.
 
@@ -29,6 +29,7 @@ Gráficos: Leve, Médio ou Alto, no fim do menu e na pausa. Se o aparelho não a
 
 - `js/track.js`: as pistas (`TRACKS`: traçado, altura, horário, voltas, aderência) e os obstáculos de cada uma
 - `js/textures.js`: ruído, mapas de normal e rugosidade, folhagem, fachadas, placas
+- `js/pbr.js`: conjuntos PBR por material (cor, relevo, oclusão, rugosidade e metal): asfalto, terra, capim, rocha, concreto, madeira, metal, tinta, borracha
 - `js/models.js`: geometria dos carros, árvores, palmeiras, casas e objetos
 - `js/vehicles.js`: moto, caminhão, peças, rampas, moedas e obstáculos
 - `js/garage.js`: veículos (`KINDS`), loja (`SHOP`), prêmios (`PRIZE`) e o que está equipado
