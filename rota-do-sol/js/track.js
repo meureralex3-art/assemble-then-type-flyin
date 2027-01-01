@@ -1,64 +1,79 @@
-// O circuito: segmentos de 200 unidades com curva, altura, zona e cenário.
-const SEG = 200, ROAD = 2000;
-const segs = [], cans = [];
-{
-  const ease = (a, b, t) => a + (b - a) * (.5 - Math.cos(t * Math.PI) / 2);
-  let y = 0;
-  // zona: 0 praia, 1 serra, 2 cidade
-  const add = (zone, n, curve, rise = 0) => {
-    const e = Math.round(n * .25), y0 = y, y1 = y + rise * SEG;
-    for (let i = 0; i < n; i++) {
-      const c = i < e ? ease(0, curve, i / e) : i > n - e ? ease(curve, 0, (i - n + e) / e) : curve;
-      segs.push({ i: segs.length, curve: c, y: ease(y0, y1, i / n), zone, things: [] });
-    }
-    y = y1;
-  };
-  add(0, 130, 0); add(0, 120, 2.2); add(0, 90, 0, 14); add(0, 130, -3, -14); add(0, 70, 0); add(0, 110, 4); add(0, 100, 0, 10); add(0, 110, -2, -4);
-  add(1, 110, 0, 34); add(1, 130, 4.4, 24); add(1, 110, -5, 10); add(1, 60, 0, -14); add(1, 130, 5.4, 16); add(1, 90, -3.4, -30); add(1, 140, -5.6, -14); add(1, 90, 0, 20); add(1, 110, 3.4, -42); add(1, 120, 0, -14);
-  add(2, 110, 0); add(2, 90, 4.6); add(2, 70, 0, 8); add(2, 100, -4.8, -8); add(2, 120, 0, 0); add(2, 90, 5); add(2, 80, -2.6, 6); add(2, 110, 0, -6);
-  add(0, 110, -3.6, 12); add(0, 90, 0, -14); add(0, 130, 4.8); add(0, 110, -2); add(0, 100, 0, -y / SEG);
+// O circuito: um traçado 3D fechado, gerado por harmônicas, com zonas, curvas e obstáculos.
+// A física usa "unidades" ao longo da pista (200 por segmento) e x em meias larguras de pista.
+const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+const lerp = (a, b, t) => a + (b - a) * t;
+const smooth = (a, b, v) => { const t = clamp((v - a) / (b - a), 0, 1); return t * t * (3 - 2 * t); };
+function rng(seed) { return () => ((seed = (seed * 16807) % 2147483647) - 1) / 2147483646; }
 
-  const N = segs.length, r = rng(41), put = (i, k, x) => segs[(i + N) % N].things.push({ k, x });
-  // transições suaves de zona e recuo do mar
-  const raw = segs.map(s => s.zone);
-  segs.forEach((s, i) => {
-    s.mix = [0, 0, 0];
-    for (let j = -20; j <= 20; j++) s.mix[raw[(i + j + N) % N]] += 1 / 41;
-    s.sea = s.mix[0];
-  });
-  for (let i = 0; i < N; i++) {
+const SEG = 200, NSEG = 3000, LAP = NSEG * SEG, HALF = 7, LEN = 4200, U = LAP / LEN; // U: unidades por metro
+const TAU = Math.PI * 2, A0 = Math.PI - .42;
+const segs = [], cans = [];
+const TX = new Float32Array(NSEG), TY = new Float32Array(NSEG), TZ = new Float32Array(NSEG), TH = new Float32Array(NSEG);
+let scaleR = 1;
+
+const wrapA = a => a - TAU * Math.round(a / TAU);
+// raio do traçado em cada ângulo (o circuito gira em sentido horário; o mar fica a oeste, do lado de fora)
+function radius(a) {
+  const u = (((a - A0) / TAU) % 1 + 1) % 1, w = smooth(.2, .32, u) * (1 - smooth(.86, .97, u));
+  return scaleR * (600 + 62 * Math.cos(2 * a + .9) + 34 * Math.cos(3 * a + 2) + 9 * Math.sin(7 * a) + w * (24 * Math.sin(9 * a + .6) + 13 * Math.sin(14 * a + 1)));
+}
+{
+  const M = 12000;
+  for (let pass = 0; pass < 3; pass++) {
+    const xs = [], zs = [], len = [0];
+    for (let i = 0; i <= M; i++) { const a = A0 + i / M * TAU, r = radius(a); xs.push(Math.cos(a) * r); zs.push(Math.sin(a) * r); if (i) len.push(len[i - 1] + Math.hypot(xs[i] - xs[i - 1], zs[i] - zs[i - 1])); }
+    if (pass < 2) { scaleR *= LEN / len[M]; continue; }
+    for (let i = 0, j = 0; i < NSEG; i++) {
+      const d = i / NSEG * len[M]; while (len[j + 1] < d) j++;
+      const f = (d - len[j]) / (len[j + 1] - len[j]), u = i / NSEG;
+      TX[i] = lerp(xs[j], xs[j + 1], f); TZ[i] = lerp(zs[j], zs[j + 1], f);
+      TY[i] = 4 + 46 * smooth(.25, .42, u) * (1 - smooth(.44, .62, u)) + 7 * smooth(.56, .68, u) * (1 - smooth(.8, .92, u)) + Math.sin(u * TAU * 11) * 1.6 * smooth(.02, .1, u) * (1 - smooth(.9, .98, u));
+    }
+  }
+  const at = i => (i % NSEG + NSEG) % NSEG;
+  for (let i = 0; i < NSEG; i++) TH[i] = Math.atan2(TX[at(i + 1)] - TX[at(i - 1)], TZ[at(i + 1)] - TZ[at(i - 1)]);
+  for (let i = 0; i < NSEG; i++) {
+    const k = -wrapA(TH[at(i + 6)] - TH[at(i - 6)]) / (12 * LEN / NSEG), u = i / NSEG;
+    segs.push({ i, curve: clamp(k * 480, -6, 6), zone: u < .27 || u > .87 ? 0 : u < .57 ? 1 : 2, things: [] });
+  }
+}
+const segAt = z => segs[((Math.floor(z / SEG) % NSEG) + NSEG) % NSEG];
+
+// Posição no mundo: d em unidades, lat em metros para a direita
+function onTrack(d, lat, o = {}) {
+  const s = d / SEG, f0 = Math.floor(s), f = s - f0, i = ((f0 % NSEG) + NSEG) % NSEG, j = (i + 1) % NSEG;
+  const h = TH[i] + wrapA(TH[j] - TH[i]) * f;
+  o.h = h; o.x = lerp(TX[i], TX[j], f) - Math.cos(h) * lat; o.z = lerp(TZ[i], TZ[j], f) + Math.sin(h) * lat; o.y = lerp(TY[i], TY[j], f); o.i = i;
+  return o;
+}
+
+// Cenário com colisão: hit é a meia largura que bate (em meias pistas)
+const HIT = { palm: .1, tree: .13, ipe: .13, ipeRosa: .13, rock: .2, lamp: .06, sign: .2, ad: .42, house: .7, bush: 0, sunshade: 0 };
+{
+  const r = rng(41), put = (i, k, x, e = 0) => segs[(i + NSEG) % NSEG].things.push({ k, x, e });
+  for (let i = 14; i < NSEG - 8; i++) {
     const s = segs[i], c = s.curve;
-    if (i < 12) continue;
-    if (Math.abs(c) > 3.2 && i % 9 === 0) put(i, c > 0 ? 'right' : 'left', c > 0 ? -1.42 : 1.42);
+    if (Math.abs(c) > 3 && i % 11 === 0) put(i, 'sign', c > 0 ? -1.45 : 1.45, Math.sign(c));
     if (s.zone === 0) {
-      if (i % 16 === 0) put(i, 'palm', -1.75 - r() * .5);
-      if (i % 11 === 0) put(i, 'sunshade', -2.3 - r() * .9);
-      if (i % 13 === 0) put(i, r() < .7 ? 'palm' : 'ipe', 1.8 + r() * 2.6);
-      if (i % 9 === 0) put(i, 'bush', 2.1 + r() * 4);
+      if (i % 17 === 0) put(i, 'palm', -1.7 - r() * .8);
+      if (i % 12 === 0) put(i, 'sunshade', -2.6 - r() * 1.6);
+      if (i % 14 === 0) put(i, r() < .7 ? 'palm' : 'ipe', 1.8 + r() * 2.6);
+      if (i % 9 === 0) put(i, 'bush', 2 + r() * 4);
     } else if (s.zone === 1) {
       for (const d of [-1, 1]) {
-        if (i % 5 === (d > 0 ? 0 : 2)) put(i, r() < .74 ? 'tree' : r() < .6 ? 'ipe' : 'ipeRosa', d * (1.9 + r() * 3.6));
-        if (i % 8 === 0) put(i, r() < .25 ? 'rock' : 'bush', d * (1.6 + r() * 2));
+        if (i % 6 === (d > 0 ? 0 : 3)) put(i, r() < .76 ? 'tree' : r() < .6 ? 'ipe' : 'ipeRosa', d * (1.9 + r() * 3.6));
+        if (i % 9 === 0) put(i, r() < .25 ? 'rock' : 'bush', d * (1.6 + r() * 2));
       }
     } else {
-      if (i % 18 === 0) { put(i, 'casa' + 'ABC'[r() * 3 | 0], -3 - r() * .3); put(i + 9, 'casa' + 'ABC'[r() * 3 | 0], 3 + r() * .3); }
-      if (i % 24 === 0) { put(i, 'lamp', -1.35); put(i + 12, 'ipeRosa', 1.75); }
+      if (i % 13 === 0) { put(i, 'house', -3.1, r()); put(i + 6, 'house', 3.1, r()); }
+      if (i % 24 === 12) put(i, r() < .5 ? 'ipeRosa' : 'ipe', i % 48 === 12 ? 1.7 : -1.7);
     }
-    if (i % 190 === 95) put(i, 'ad' + 'ABC'[(i / 190 | 0) % 3], (i / 190 | 0) % 2 ? 2 : -2);
-    if (i % 210 === 150) for (let k = 0; k < 3; k++) cans.push({ z: (i + k * 5) * SEG, x: [-.6, 0, .6][(i / 210 | 0) % 3], t: 0 });
+    if (i % 24 === 0 && (s.zone === 2 || s.zone === 0)) put(i, 'lamp', i % 48 ? 1.35 : -1.35);
+    if (i % 230 === 95) put(i, 'ad', (i / 230 | 0) % 2 ? 2.1 : -2.1, (i / 230 | 0) % 3);
+    if (i % 210 === 150) for (let k = 0; k < 3; k++) cans.push({ z: (i + k * 6) * SEG, x: [-.6, 0, .6][(i / 210 | 0) % 3], t: 0 });
   }
-  put(0, 'gate', 0);
 }
-const NSEG = segs.length, LAP = NSEG * SEG;
-const segAt = z => segs[((Math.floor(z / SEG) % NSEG) + NSEG) % NSEG];
-const yAt = z => { const s = segAt(z), n = segs[(s.i + 1) % NSEG], f = z / SEG - Math.floor(z / SEG); return s.y + (n.y - s.y) * f; };
-
-// Traçado do minimapa: integra as curvas e fecha o circuito.
 const mapPts = (() => {
-  const sum = segs.reduce((a, s) => a + s.curve, 0), k = .0055, base = (Math.PI * 2 - sum * k) / NSEG, p = [];
-  let h = 0, x = 0, y = 0;
-  for (const s of segs) { p.push([x, y]); h += s.curve * k + base; x += Math.sin(h); y -= Math.cos(h); }
-  p.forEach((q, i) => { q[0] -= x * i / NSEG; q[1] -= y * i / NSEG; });
-  const xs = p.map(q => q[0]), ys = p.map(q => q[1]), x0 = Math.min(...xs), y0 = Math.min(...ys), w = Math.max(...xs) - x0, hh = Math.max(...ys) - y0, m = Math.max(w, hh);
-  return p.map(q => [(q[0] - x0 + (m - w) / 2) / m, (q[1] - y0 + (m - hh) / 2) / m]);
+  const x0 = Math.min(...TX), y0 = Math.min(...TZ), w = Math.max(...TX) - x0, h = Math.max(...TZ) - y0, m = Math.max(w, h);
+  return [...TX].map((x, i) => [(x - x0 + (m - w) / 2) / m, (TZ[i] - y0 + (m - h) / 2) / m]);
 })();
