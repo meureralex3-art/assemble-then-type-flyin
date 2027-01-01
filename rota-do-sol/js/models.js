@@ -41,17 +41,15 @@ const CAR = (() => {
   const B = -2.25, dk = '#0b0b10', sides = f => [-1, 1].flatMap(f);
   const wing = box(1.84, .035, .34);
   return {
-    paint: merge([[body.paint], [cab.paint], [cap(B, true)], [cap(2.25, false)], [wing, null, M4(0, 1.27, -2.03, -.1)], ...sides(s => [[box(.03, .2, .38), null, M4(s * .92, 1.24, -2.03)], [new THREE.SphereGeometry(.1, 12, 8), null, M4(s * .95, .97, .52, 0, 0, 0, 1.25, .75, .8)]])]),
+    paint: merge([[body.paint], [cab.paint], [cap(B, true)], [cap(2.25, false)], ...sides(s => [[new THREE.SphereGeometry(.1, 12, 8), null, M4(s * .95, .97, .52, 0, 0, 0, 1.25, .75, .8)]])]),
     stripe: merge([[body.stripe], [cab.stripe]]),
+    wing: merge([[wing, null, M4(0, 1.27, -2.03, -.1)], ...sides(s => [[box(.03, .2, .38), null, M4(s * .92, 1.24, -2.03)], [box(.05, .3, .08), null, M4(s * .6, 1.1, -2)]])]),
     glass: merge([[cab.glass], ...sides(s => [[new THREE.SphereGeometry(.13, 12, 8), null, M4(s * .62, .55, 1.98, .5, s * .25, 0, 1.5, .5, 1)]])]),
     dark: merge([[box(1.44, .42, 3.4), dk, M4(0, .4, -.35)], [box(1.72, .24, .05), dk, M4(0, .68, B - .01)], [box(1.66, .2, .24), '#15151b', M4(0, .28, B + .06)], [box(1.3, .1, .1), dk, M4(0, .3, 2.24)], [box(1.9, .05, 2.2), dk, M4(0, .2, 0)],
-      ...[-.5, -.25, 0, .25, .5].map(x => [box(.025, .17, .3), '#26262e', M4(x, .26, B - .02)]), ...sides(s => [[box(.05, .3, .08), dk, M4(s * .6, 1.1, -2)], [cyl(.075, .075, .14, 18, true), '#9a98a5', M4(s * .62, .32, B - .03, Math.PI / 2)], [new THREE.CircleGeometry(.07, 16), '#020202', M4(s * .62, .32, B - .07, 0, Math.PI)]]),
+      ...[-.5, -.25, 0, .25, .5].map(x => [box(.025, .17, .3), '#26262e', M4(x, .26, B - .02)]), ...sides(s => [[cyl(.075, .075, .14, 18, true), '#9a98a5', M4(s * .62, .32, B - .03, Math.PI / 2)], [new THREE.CircleGeometry(.07, 16), '#020202', M4(s * .62, .32, B - .07, 0, Math.PI)]]),
       [box(.5, .13, .02), '#e9e6da', M4(0, .5, B - .03)], [box(.5, .03, .022), '#2b4c9b', M4(0, .555, B - .031)]]),
     tail: merge(sides(s => [[box(.52, .055, .03), null, M4(s * .54, .74, B - .035)], [box(.2, .1, .03), null, M4(s * .7, .64, B - .035)]])),
     head: merge(sides(s => [[box(.3, .05, .06), null, M4(s * .6, .6, 2.08, .5, s * .3)]])),
-    wheel: merge([[new THREE.LatheGeometry([[.2, -.13], [.3, -.14], [.34, -.12], [.35, -.07], [.35, .07], [.34, .12], [.3, .14], [.2, .13]].map(p => new THREE.Vector2(...p)), 28), '#0d0d10', M4(0, 0, 0, 0, 0, Math.PI / 2)],
-      [cyl(.245, .245, .22, 24, true), '#8b8b95', M4(0, 0, 0, 0, 0, Math.PI / 2)], [cyl(.18, .18, .03, 20), '#55555e', M4(0, 0, 0, 0, 0, Math.PI / 2)], [cyl(.06, .06, .27, 12), '#c9c9d2', M4(0, 0, 0, 0, 0, Math.PI / 2)], [cyl(.245, .245, .01, 20), '#17171c', M4(0, 0, 0, 0, 0, Math.PI / 2)],
-      ...Array.from({ length: 10 }, (_, i) => [box(.02, .2, .042), '#c9c9d2', M4(i % 2 ? .115 : -.115, 0, 0).premultiply(new THREE.Matrix4().makeRotationX((i >> 1) / 5 * TAU)).multiply(M4(0, .14, 0))])]),
   };
 })();
 

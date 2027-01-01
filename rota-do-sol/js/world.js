@@ -32,13 +32,13 @@ const World = {
     this.R = renderer; const S = this.scene = new THREE.Scene(); this.time = { value: 0 }; this.night = { value: 0 }; this.noise = { value: TEX.noise };
     S.fog = new THREE.FogExp2(0xffffff, .00115);
     this.refRT = new THREE.WebGLRenderTarget(512, 288, { type: THREE.HalfFloatType }); this.refM = { value: new THREE.Matrix4() }; this.refOn = { value: 0 }; this.refCam = new THREE.PerspectiveCamera();
-    this.sky(); this.light(); this.load(); this.cars(); this.sparks();
+    this.sky(); this.light(); this.load(); this.cars(cfg.kind); this.sparks();
   },
   // monta (ou remonta) tudo que depende da pista atual
   load() {
     if (this.land) { this.scene.remove(this.land); this.land.traverse(o => { o.geometry?.dispose(); if (o.material) o.material.dispose(); o.dispose?.(); }); this.foam?.dispose(); }
     this.land = new THREE.Group(); this.scene.add(this.land); this.lamps = []; this.foam = null; this.envT = -9; this.scene.fog.density = track.fog;
-    this.zones(); this.road(); this.ground(); if (track.id === 'praia') this.sea(); this.props();
+    this.zones(); this.road(); this.ground(); if (track.id === 'praia') this.sea(); this.props(); this.course();
   },
 
   // ---------- céu e iluminação por imagem ----------
@@ -86,6 +86,7 @@ const World = {
       this.envT = t; u.disc.value = 0; const old = this.envRT; this.envRT = this.pm.fromScene(this.envScene, 0, .1, 20); this.scene.environment = this.envRT.texture; old?.dispose(); u.disc.value = 1;
     }
     this.wallM.emissiveIntensity = s.night * 2.2; this.gateM.emissiveIntensity = .12 + s.night * 1.5; this.adM.forEach(m => m.emissiveIntensity = .06 + s.night * 1.1); this.chevM.emissiveIntensity = .08 + s.night * .8;
+    this.rampM.emissiveIntensity = .3 + s.night * .7;
     this.lampHead.color.setRGB(1, .72, .38).multiplyScalar(.25 + s.night * 9);
   },
 
@@ -313,23 +314,53 @@ const World = {
     }
   },
 
-  // ---------- carros, todos instanciados ----------
-  cars() {
-    const mk = (g, m, n = 8) => { const e = new THREE.InstancedMesh(g, m, n); e.frustumCulled = false; this.scene.add(e); return e; };
-    // alfa 0 marca os carros para o desfoque de movimento não borrá-los
-    const keep = m => hook(m, {}, [['f', 'dithering_fragment', 'gl_FragColor.a=0.;']]), paint = keep(new THREE.MeshPhysicalMaterial({ roughness: .36, metalness: .35, clearcoat: 1, clearcoatRoughness: .04, envMapIntensity: 1.15 }));
-    const lamp = () => keep(new THREE.MeshBasicMaterial({ fog: false }));
-    const c = this.car = { paint: mk(CAR.paint, paint), stripe: mk(CAR.stripe, keep(new THREE.MeshPhysicalMaterial({ color: '#f4f1ea', roughness: .35, clearcoat: 1, clearcoatRoughness: .04 }))), glass: mk(CAR.glass, keep(new THREE.MeshPhysicalMaterial({ color: '#070a10', roughness: .05, metalness: .1, clearcoat: 1, envMapIntensity: 1.5 }))), dark: mk(CAR.dark, keep(new THREE.MeshStandardMaterial({ vertexColors: true, roughness: .5, metalness: .25 }))), tail: mk(CAR.tail, lamp()), head: mk(CAR.head, lamp()), wheel: mk(CAR.wheel, keep(new THREE.MeshStandardMaterial({ vertexColors: true, roughness: .5, metalness: .45 })), 32) };
+  // ---------- veículos, todos instanciados ----------
+  cars(kind) {
+    if (this.fleet) { this.scene.remove(this.fleet); this.fleet.traverse(o => { if (o.isInstancedMesh) { o.geometry.dispose(); o.material.dispose(); o.dispose(); } }); }
+    this.fleet = new THREE.Group(); this.scene.add(this.fleet); const V = this.veh = VEHICLES[kind](), nw = V.wheels.length * 8;
+    const mk = (g, m, n = 8) => { const e = new THREE.InstancedMesh(g, m, n); e.frustumCulled = false; this.fleet.add(e); return e; };
+    // alfa 0 marca os veículos para o desfoque de movimento não borrá-los
+    const keep = m => hook(m, {}, [['f', 'dithering_fragment', 'gl_FragColor.a=0.;']]), gloss = () => keep(new THREE.MeshPhysicalMaterial({ roughness: .36, metalness: .3, clearcoat: 1, clearcoatRoughness: .04, envMapIntensity: 1.15 }));
+    const lamp = () => keep(new THREE.MeshBasicMaterial({ fog: false })), part = (metalness = .25, roughness = .5) => keep(new THREE.MeshStandardMaterial({ vertexColors: true, roughness, metalness }));
+    const c = this.car = { paint: mk(V.paint, gloss()), stripe: mk(V.stripe, gloss()), wing: mk(V.wing, gloss()), glass: mk(V.glass, keep(new THREE.MeshPhysicalMaterial({ color: '#070a10', roughness: .05, metalness: .1, clearcoat: 1, envMapIntensity: 1.5 }))), dark: mk(V.dark, part()), pipe: mk(V.pipe, part(.9, .2)), turbo: mk(V.turbo, part(.3, .3)), tail: mk(V.tail, lamp()), head: mk(V.head, lamp()), tire: mk(STD_WHEEL.tire, part(.05, .75), nw), rim: mk(STD_WHEEL.rim, part(.75, .3), nw), knob: mk(STD_WHEEL.knob, part(0, .9), nw) };
     for (const k in c) { c[k].castShadow = k !== 'tail' && k !== 'head'; c[k].receiveShadow = c[k].castShadow; }
-    for (const k of ['paint', 'tail', 'head']) for (let i = 0; i < 8; i++) c[k].setColorAt(i, C('#fff'));
-    const b = new THREE.ConeGeometry(2.1, 15, 20, 1, true); b.rotateX(-Math.PI / 2); b.translate(0, 0, 7.5); const two = merge([-.6, .6].map(s => [b, null, M4(s, .58, 2.15, .035, s * .05)]));
-    c.beam = mk(two, this.glow('#ffe2b0', 'a=pow(abs(dot(normalize(vN),vV)),2.)*pow(vUv.y,2.6)*.13;')); const pl = new THREE.PlaneGeometry(7, 20); pl.rotateX(-Math.PI / 2); pl.translate(0, .08, 12);
-    c.pool = mk(pl, this.glow('#ffdca0', 'vec2 q=(vUv-vec2(.5,.35))*vec2(2.,1.7); a=pow(max(1.-length(q),0.),1.6)*.22;', { polygonOffset: true, polygonOffsetFactor: -6, polygonOffsetUnits: -6 })); c.beam.layers.set(1); c.pool.layers.set(1); c.beam.renderOrder = c.pool.renderOrder = 8;
+    for (const k of ['paint', 'stripe', 'wing', 'tail', 'head', 'rim']) for (let i = 0; i < c[k].count; i++) c[k].setColorAt(i, C('#fff'));
+    const b = new THREE.ConeGeometry(2.1, 15, 20, 1, true); b.rotateX(-Math.PI / 2); b.translate(0, 0, 7.5); const [by, bz] = V.beam, flat = (w, l, z) => { const g = new THREE.PlaneGeometry(w, l); g.rotateX(-Math.PI / 2); g.translate(0, .08, z); return g; }, off = { polygonOffset: true, polygonOffsetFactor: -6, polygonOffsetUnits: -6 };
+    c.beam = mk(merge(V.beams.map(s => [b, null, M4(s, by, bz, .035, s * .05)])), this.glow('#ffe2b0', 'a=pow(abs(dot(normalize(vN),vV)),2.)*pow(vUv.y,2.6)*.13;'));
+    c.pool = mk(flat(7, 20, bz + 10), this.glow('#ffdca0', 'vec2 q=(vUv-vec2(.5,.35))*vec2(2.,1.7); a=pow(max(1.-length(q),0.),1.6)*.22;', off));
+    c.neon = mk(flat(...V.neon, 0), this.glow('#27d8ff', 'vec2 q=abs(vUv-.5)*2.; a=pow(max(1.-length(pow(q,vec2(2.5))),0.),1.3)*1.5;', { ...off, uniforms: { night: { value: 1 }, col: { value: C('#27d8ff') } } }));
+    for (const k of ['beam', 'pool', 'neon']) { c[k].layers.set(1); c[k].renderOrder = 8; }
   },
-  setCar(n, m, color, spin, steer, brake) {
-    const c = this.car, q = this.night.value; for (const k in c) if (k !== 'wheel') c[k].setMatrixAt(n, m);
-    c.paint.setColorAt(n, C(color)); c.tail.setColorAt(n, new THREE.Color(1, .03, .035).multiplyScalar(brake ? 7 : .55 + q * 2)); c.head.setColorAt(n, new THREE.Color(1, .9, .72).multiplyScalar(.8 + q * 7));
-    WHEELS.forEach(([x, z], i) => c.wheel.setMatrixAt(n * 4 + i, m.clone().multiply(M4(x, WR, z, 0, i < 2 ? steer : 0, 0)).multiply(M4(0, 0, 0, spin, x < 0 ? Math.PI : 0, 0))));
+  setCar(n, m, color, spin, steer, brake, gear) {
+    const c = this.car, V = this.veh, q = this.night.value, no = this.none ||= new THREE.Matrix4().makeScale(0, 0, 0), on = k => gear.acc.includes(k) ? m : no, col = C(color), W = V.wheels.length;
+    for (const k of ['paint', 'stripe', 'glass', 'dark', 'tail', 'head', 'beam', 'pool']) c[k].setMatrixAt(n, m);
+    for (const k of ['wing', 'pipe', 'turbo', 'neon']) c[k].setMatrixAt(n, on(k));
+    c.paint.setColorAt(n, col); c.wing.setColorAt(n, col); c.stripe.setColorAt(n, gear.acc.includes('stripe') ? C(col.r + col.g + col.b > 1.7 ? '#1a1c26' : '#f4f1ea') : col);
+    c.tail.setColorAt(n, new THREE.Color(1, .03, .035).multiplyScalar(brake ? 7 : .55 + q * 2)); c.head.setColorAt(n, new THREE.Color(1, .9, .72).multiplyScalar(.8 + q * 7));
+    const rim = C({ std: '#e6e6ec', slick: '#e0442e', mud: '#4b4d55', sport: '#ffb526' }[gear.tire]), fat = gear.tire === 'mud' ? 1.12 : gear.tire === 'slick' ? 1.14 : 1;
+    V.wheels.forEach(([x, z, r, wd], i) => { const a = m.clone().multiply(M4(x, r, z, 0, z > 0 ? steer : 0, 0)).multiply(M4(0, 0, 0, spin * .35 / r, x < 0 ? Math.PI : 0, 0, wd * fat, r / .35, r / .35)), j = n * W + i; c.tire.setMatrixAt(j, a); c.rim.setMatrixAt(j, a); c.rim.setColorAt(j, rim); c.knob.setMatrixAt(j, gear.tire === 'mud' ? a : no); });
+  },
+
+  // ---------- rampas, moedas e obstáculos ----------
+  course() {
+    const sm = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: .6, metalness: .2 }), R = rampGeo(), tm = this.rampM = new THREE.MeshStandardMaterial({ map: TEX.ramp, emissiveMap: TEX.ramp, emissive: 0xffffff, emissiveIntensity: .35, roughness: .6 });
+    const A = new THREE.InstancedMesh(R.body, sm, ramps.length), B = new THREE.InstancedMesh(R.top, tm, ramps.length); A.castShadow = A.receiveShadow = B.receiveShadow = true;
+    ramps.forEach((r, i) => { const a = onTrack(r.z, r.x * HALF), b = onTrack(r.z + RAMP.len * U, r.x * HALF), m = M4(a.x, a.y, a.z, -Math.atan2(b.y - a.y, RAMP.len), Math.atan2(b.x - a.x, b.z - a.z), 0); m.copy(M4(a.x, a.y, a.z).multiply(new THREE.Matrix4().makeRotationY(Math.atan2(b.x - a.x, b.z - a.z))).multiply(M4(0, 0, 0, -Math.atan2(b.y - a.y, RAMP.len)))); A.setMatrixAt(i, m); B.setMatrixAt(i, m); });
+    this.coinI = new THREE.InstancedMesh(coinGeo(), new THREE.MeshStandardMaterial({ vertexColors: true, metalness: .75, roughness: .25, emissive: '#ff9d00', emissiveIntensity: .55 }), coins.length); this.coinI.castShadow = true;
+    for (const e of [A, B, this.coinI]) { e.frustumCulled = false; this.land.add(e); } this.obI = null; if (obst.length) this.obstacles();
+  },
+  obstacles() {
+    if (this.obI) for (const k in this.obI) { const e = this.obI[k]; this.land.remove(e); e.geometry.dispose(); e.material.dispose(); e.dispose(); }
+    if (this.warn) { this.warn.parent?.remove(this.warn); this.warn.geometry.dispose(); this.warn.material.dispose(); this.warn.dispose(); }
+    this.warn = new THREE.InstancedMesh(warnGeo(), new THREE.MeshBasicMaterial({ vertexColors: true }), obst.length); this.warn.frustumCulled = false; this.land.add(this.warn);
+    this.obI = {}; const by = {}; for (const o of obst) { o.n = (by[o.k] ||= []).length; by[o.k].push(o); const p = onTrack(o.z, o.x * HALF); o.p = [p.x, p.y, p.z, p.h + (OBST[o.k].turn ? Math.PI / 2 : o.k === 'cone' || o.k === 'rock' ? o.ry : 0)]; }
+    for (const k in by) { const wet = k === 'oil' || k === 'mud', e = this.obI[k] = new THREE.InstancedMesh(OBST[k].geo(), new THREE.MeshStandardMaterial({ vertexColors: true, roughness: wet ? .06 : .7, emissive: wet || k === 'cow' ? 0 : '#ffffff', emissiveIntensity: .035, polygonOffset: wet, polygonOffsetFactor: -3, polygonOffsetUnits: -3 }), by[k].length); e.castShadow = !wet; e.receiveShadow = true; e.frustumCulled = false; if (wet) e.layers.set(1); this.land.add(e); }
+  },
+  drawCourse() {
+    const t = this.time.value, no = this.none ||= new THREE.Matrix4().makeScale(0, 0, 0);
+    coins.forEach((c, i) => { if (!c.p) { const o = onTrack(c.z, c.x * HALF); c.p = [o.x, o.y, o.z]; } this.coinI.setMatrixAt(i, c.t ? no : M4(c.p[0], c.p[1] + .85 + c.h, c.p[2], 0, t * 3 + i * .5, 0)); }); this.coinI.instanceMatrix.needsUpdate = true;
+    obst.forEach((o, i) => { const z = clamp(Math.hypot(cam.position.x - o.p[0], cam.position.z - o.p[2]) / 20, 1, 3.4); this.warn.setMatrixAt(i, o.t ? no : M4(o.p[0], o.p[1] + ({ cone: 1.6, tires: 1.7, log: 1.5, oil: 1.1, mud: 1.1 }[o.k] || 2.3) + z * .5 - .5 + Math.sin(t * 5) * .1, o.p[2], 0, Math.atan2(cam.position.x - o.p[0], cam.position.z - o.p[2]), 0, z)); }); this.warn.instanceMatrix.needsUpdate = true;
+    for (const o of obst) { const f = o.fly; this.obI[o.k].setMatrixAt(o.n, f ? M4(f.x, f.y, f.z, f.t * f.sx, o.p[3] + f.t * 3, f.t * f.sz) : o.t ? no : M4(o.p[0], o.p[1], o.p[2], 0, o.p[3], 0)); } for (const k in this.obI) this.obI[k].instanceMatrix.needsUpdate = true;
   },
 
   // ---------- partículas ----------

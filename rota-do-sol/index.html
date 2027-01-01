@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Rota do Sol</title>
-<meta name="claude:search" content="Jogo de corrida arcade em 3D no navegador. O menu rola como um filme: a câmera gira em volta do carro e o sol se põe. O jogador define carro e dificuldade, escolhe uma de quatro pistas (praia, cidade noturna, montanha com curvas e estrada de chão rural) e corre contra sete rivais, com nitro, vácuo e recordes. Teclado, controle ou toque. 3D racing game, arcade racer.">
+<meta name="claude:search" content="Jogo de corrida arcade em 3D no navegador. O menu rola como um filme: a câmera gira em volta do carro e o sol se põe. O jogador escolhe carro, moto ou caminhão, junta moedas, compra cores e peças na garagem, escolhe uma de quatro pistas (praia, cidade noturna, montanha com curvas e estrada de chão rural) e corre contra sete rivais, com rampas, obstáculos e nitro. Teclado, controle ou toque. 3D racing game, arcade racer.">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,500;0,700;1,800&display=swap">
 <style>
@@ -58,19 +58,32 @@ button:focus-visible{outline:3px solid #fff;outline-offset:3px}
 #menu #rec{margin:0 0 16px}
 #load{position:fixed;inset:0;display:grid;place-items:center;text-align:center;padding:24px;background:var(--deep);font-size:28px;font-weight:700}
 .gfx{align-items:center!important;font-size:17px}
-#pick,#tracks{display:grid;gap:8px}
+#tracks{display:grid;gap:8px}
 #tracks{grid-template-columns:repeat(2,minmax(0,1fr))}
 #tracks button{background:#0c2231d9;border-radius:8px;padding:12px;text-align:left;font-size:16px;line-height:1.2;display:flex;flex-direction:column;gap:8px}
 #tracks button[aria-checked=true]{background:var(--ink);color:var(--deep)}
 #tracks svg{width:100%;height:84px;fill:none;stroke:currentColor;stroke-width:5;stroke-linejoin:round}
 #tracks button[aria-checked=true] svg{stroke:var(--coral)}
 #tracks strong{display:block;font-size:25px;line-height:1.05;font-style:italic;font-weight:800}
-#pick button{background:#0c2231d9;border-radius:8px;padding:10px 14px 12px;text-align:left;display:grid;grid-template-columns:1fr 1.5fr;column-gap:14px;align-items:center;border:2px solid transparent}
-#pick button[aria-checked=true]{background:var(--ink);color:var(--deep)}
-#pick strong{grid-row:1/4;font-size:28px;line-height:1;font-style:italic;font-weight:800;display:flex;align-items:center;gap:10px}
-#pick em{width:20px;height:20px;border-radius:50%;border:2px solid #fff;flex:none}
-#pick i{display:grid;grid-template-columns:5em 1fr;align-items:center;gap:8px;font-style:normal;font-size:16px;line-height:1.3}
-#pick u{height:5px;background:currentColor;display:block;transform-origin:left}
+#stats{display:grid;gap:2px;background:#0c2231d9;border-radius:8px;padding:10px 14px;margin:8px 0}
+#stats i{display:grid;grid-template-columns:5em 1fr;align-items:center;gap:8px;font-style:normal;font-size:16px;line-height:1.3}
+#stats u{height:5px;background:var(--sun);display:block;transform-origin:left;transition:transform .2s}
+#kind button,#cats button{flex:1}
+#cats{display:flex;gap:2px;margin-bottom:8px}
+#cats button{min-height:44px;padding:0 4px;background:none;font-size:17px;font-weight:700;border-bottom:3px solid #fff6e455;text-shadow:0 1px 6px #081621}
+#cats button[aria-pressed=true]{border-color:var(--sun);color:var(--sun)}
+#items{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+#items.dots{grid-template-columns:repeat(6,minmax(0,1fr))}
+#items button{background:#0c2231d9;border-radius:8px;padding:8px 10px;text-align:left;min-height:62px;border:2px solid transparent;line-height:1.15}
+#items.dots button{padding:7px 2px;text-align:center}
+#items button[aria-pressed=true]{border-color:var(--sun)}
+#items strong{display:block;font-size:18px}#items small{font-size:14px;display:block}
+#items em{display:block;width:28px;height:28px;border-radius:50%;margin:0 auto 4px;border:2px solid #fff}
+.c::before{content:"";display:inline-block;width:.72em;height:.72em;border-radius:50%;background:radial-gradient(circle,#ffe27a 38%,#e09a10 42%,#ffc933 60%);margin-right:.25em;vertical-align:-.04em}
+#menu h2 .c{float:right;font-size:.62em;line-height:1.5;color:var(--sun)}
+#hud #got{font-size:26px;color:var(--sun)}
+#buy{font-size:21px!important;padding:0 18px}#buy:disabled{background:#3b4a55;color:var(--ink);cursor:default}
+#won{display:flex;align-items:center;gap:12px;font-size:16px;margin:0 0 8px;color:var(--sun)}#won b{font-size:34px;font-style:italic;font-weight:800}
 .row{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px;align-items:stretch}
 .seg{display:flex;background:#12324ae6;border-radius:8px;padding:3px}
 .seg button{background:none;min-height:50px;padding:0 16px;border-radius:6px;font-weight:700}
@@ -89,14 +102,14 @@ button:focus-visible{outline:3px solid #fff;outline-offset:3px}
 .box li.me{background:var(--ink);color:var(--deep);font-weight:700}
 @media(max-aspect-ratio:115/100){#menu{background:linear-gradient(0deg,#081621cc,#08162100 65%)}#menu section{align-items:flex-end}#menu section>div{width:100%;max-width:520px}#s1{align-items:stretch!important}#s1>div{display:flex;flex-direction:column}#s1 p{margin-top:auto!important}}
 @media(max-width:520px){.go{flex:1}#lvl{flex:1 1 100%}#lvl button{flex:1}#laps{left:16px;transform:none;text-align:left;top:124px}}
-@media(max-height:560px){#menu section{padding-top:20px;padding-bottom:16px}#menu h1{font-size:72px}#menu h2{font-size:36px;margin-bottom:8px}#menu p{margin-top:10px;font-size:17px}#pick,#tracks{gap:5px}#tracks{grid-template-columns:repeat(4,minmax(0,1fr))}#s2>div{width:min(620px,100%)!important}#tracks button{padding:8px}#tracks svg{height:54px}#tracks strong{font-size:19px}#pick button{padding:4px 12px}#pick i{font-size:15px;line-height:1.15}#pause,#end{justify-content:flex-start}#map{width:76px;height:76px}.touch #dash{top:142px}}
+@media(max-height:560px){#menu section{padding-top:20px;padding-bottom:16px}#menu h1{font-size:72px}#menu h2{font-size:36px;margin-bottom:8px}#menu p{margin-top:10px;font-size:17px}#tracks{gap:5px}#s3>div{width:min(400px,54%)!important}#stats{margin:4px 0;padding:4px 12px;grid-template-columns:repeat(3,1fr);gap:12px}#stats i{grid-template-columns:1fr;gap:1px;font-size:14px}#cats{margin-bottom:4px}#items:not(.dots){grid-template-columns:repeat(3,minmax(0,1fr))}#items button{min-height:44px;padding:4px 7px}#items:not(.dots) strong{font-size:16px}#items:not(.dots) small{font-size:13px}#s3 h2{margin-bottom:4px}#items.dots small{font-size:13px}#items em{width:20px;height:20px;margin-bottom:1px}#kind button{min-height:44px}#s3 .row{margin-top:6px}#s3 .row button{min-height:46px;font-size:17px!important;padding:0 12px}#s3 .row{flex-wrap:nowrap}#tracks{grid-template-columns:repeat(4,minmax(0,1fr))}#s2>div{width:min(620px,100%)!important}#tracks button{padding:8px}#tracks svg{height:54px}#tracks strong{font-size:19px}#pause,#end{justify-content:flex-start}#map{width:76px;height:76px}.touch #dash{top:142px}}
 </style>
 </head>
 <body>
 <canvas id="view" aria-label="Pista de corrida"></canvas>
 
 <div id="hud" hidden>
-  <div id="pos"><b id="p">8</b>º de 8</div>
+  <div id="pos"><b id="p">8</b>º de 8<div><b class="c" id="got">0</b></div></div>
   <div id="laps"><span id="lap">Volta 1 de 3</span><b id="time">0:00.0</b></div>
   <canvas id="map"></canvas>
   <div id="dash"><b id="kmh">0</b> km/h<div id="bar"><div id="fill"></div></div>Nitro</div>
@@ -109,10 +122,10 @@ button:focus-visible{outline:3px solid #fff;outline-offset:3px}
 </div>
 
 <main id="menu" tabindex="-1">
-  <section id="s1"><div><h1>Rota <br>do Sol</h1><p>Quatro pistas: praia, cidade, montanha e roça. Sete rivais. Largue em último e chegue na frente.</p>
+  <section id="s1"><div><h1>Rota <br>do Sol</h1><p>Quatro pistas: praia, cidade, montanha e roça. Sete rivais. Junte moedas e melhore seu carro, moto ou caminhão.</p>
     <div class="row"><button class="go start">Largar</button><button class="alt" data-to="s2">Escolher pista</button></div></div></section>
   <section id="s2"><div><h2>Escolha a pista</h2><div id="tracks" role="radiogroup" aria-label="Pista"></div><div class="row"><button class="alt" data-to="s3">Continuar</button></div></div></section>
-  <section id="s3"><div><h2>Escolha o carro</h2><div id="pick" role="radiogroup" aria-label="Carro"></div><div class="row"><button class="alt" data-to="s4">Continuar</button></div></div></section>
+  <section id="s3"><div><h2>Garagem <b class="c bal">0</b></h2><div id="kind" class="seg" role="radiogroup" aria-label="Veículo"></div><div id="stats"></div><div id="cats"></div><div id="items"></div><div class="row"><button id="buy" class="go" hidden></button><button class="alt" data-to="s4">Continuar</button></div></div></section>
   <section id="s4"><div><h2>Pronto para largar?</h2><p id="rec"></p>
     <div class="row"><div id="lvl" class="seg" role="radiogroup" aria-label="Dificuldade"></div><button class="go start">Largar</button></div>
     <p id="keys"><span class="k">Setas ou WASD dirigem, espaço solta o nitro, P pausa, M corta o som.</span><span class="t">O carro acelera sozinho. Use os botões para virar, frear e soltar o nitro.</span></p>
@@ -121,7 +134,7 @@ button:focus-visible{outline:3px solid #fff;outline-offset:3px}
 <div id="load">Construindo a pista</div>
 
 <div id="pause" class="panel" hidden><div class="box"><h2>Pausa</h2><div class="row"><button id="resume" class="go">Continuar</button><button id="quit" class="alt">Sair da corrida</button></div><div class="row gfx"><span>Gráficos</span><div class="seg"><button data-q="0">Leve</button><button data-q="1">Médio</button><button data-q="2">Alto</button></div></div></div></div>
-<div id="end" class="panel" hidden><div class="box"><h2 id="eh"></h2><p id="ep"></p><ol id="el"></ol><div class="row"><button id="again" class="go">Correr de novo</button><button id="back" class="alt">Trocar de carro</button></div></div></div>
+<div id="end" class="panel" hidden><div class="box"><h2 id="eh"></h2><p id="ep"></p><div id="won"></div><ol id="el"></ol><div class="row"><button id="again" class="go">Correr de novo</button><button id="back" class="alt">Garagem</button></div></div></div>
 
 <div id="tools">
   <button id="snd" aria-label="Som"><svg viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9z"/><path class="on" d="M16.5 8.5a5 5 0 0 1 0 7M19 6a9 9 0 0 1 0 12"/></svg></button>
@@ -132,6 +145,8 @@ button:focus-visible{outline:3px solid #fff;outline-offset:3px}
 <script src="js/track.js"></script>
 <script src="js/textures.js"></script>
 <script src="js/models.js"></script>
+<script src="js/vehicles.js"></script>
+<script src="js/garage.js"></script>
 <script src="js/world.js"></script>
 <script src="js/fx.js"></script>
 <script src="js/sound.js"></script>

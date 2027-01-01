@@ -21,7 +21,7 @@ const Sound = {
   drive(live, v, skid, dirt, nitro) {
     if (!this.ctx) return;
     const t = this.ctx.currentTime, gear = Math.min(4, Math.floor(v * 5)), rpm = .42 + .58 * (v * 5 - gear) * (gear < 4 ? 1 : .55) + gear * .05;
-    this.osc.forEach((o, i) => o.frequency.setTargetAtTime([1, .5, 2][i] * (48 + rpm * 84), t, .05));
+    this.osc.forEach((o, i) => o.frequency.setTargetAtTime([1, .5, 2][i] * (48 + rpm * 84) * (this.pitch || 1), t, .05));
     this.lp.frequency.setTargetAtTime(380 + rpm * 900 + nitro * 1500, t, .05);
     const s = (g, x) => g.gain.setTargetAtTime(live ? x : 0, t, .06);
     s(this.eng, .13 + nitro * .05); s(this.skid, skid * .22); s(this.wind, v * v * .09 + nitro * .22); s(this.dirt, dirt * .6);

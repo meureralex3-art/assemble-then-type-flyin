@@ -8,7 +8,7 @@ function rng(seed) { return () => ((seed = (seed * 16807) % 2147483647) - 1) / 2
 const SEG = 200, HALF = 7, U = 1000 / 7; // U: unidades de física por metro
 const TAU = Math.PI * 2, A0 = Math.PI - .42, MAXSEG = 6000;
 let NSEG = 3000, LAP = NSEG * SEG, LEN = 4200, LAPS = 3, PULL = .26, track = null, mapPts = [];
-const segs = [], cans = [];
+const segs = [], cans = [], ramps = [], coins = [];
 const TX = new Float32Array(MAXSEG), TY = new Float32Array(MAXSEG), TZ = new Float32Array(MAXSEG), TH = new Float32Array(MAXSEG);
 const wrapA = a => a - TAU * Math.round(a / TAU);
 
@@ -50,9 +50,9 @@ function setTrack(n) {
   for (let i = 0, j = 0; i < NSEG; i++) { const d = i / NSEG * tot; while (len[j + 1] < d) j++; const f = (d - len[j]) / (len[j + 1] - len[j] || 1); TX[i] = (lerp(p[j][0], p[j + 1][0], f) - cx) * sc; TZ[i] = (lerp(p[j][1], p[j + 1][1], f) - cz) * sc; TY[i] = T.y(i / NSEG); }
   const at = i => (i % NSEG + NSEG) % NSEG;
   for (let i = 0; i < NSEG; i++) TH[i] = Math.atan2(TX[at(i + 1)] - TX[at(i - 1)], TZ[at(i + 1)] - TZ[at(i - 1)]);
-  segs.length = cans.length = galleries.length = 0;
+  segs.length = cans.length = galleries.length = ramps.length = coins.length = 0;
   for (let i = 0; i < NSEG; i++) { let k = 0; for (let j = -8; j <= 8; j += 4) k -= wrapA(TH[at(i + j + 6)] - TH[at(i + j - 6)]) / (12 * 1.4) / 5; segs.push({ i, curve: clamp(k * 480, -7.5, 7.5), zone: T.zone(i / NSEG), things: [] }); }
-  populate(T);
+  populate(T); spread();
   const X = TX.subarray(0, NSEG), Z = TZ.subarray(0, NSEG), x0 = Math.min(...X), y0 = Math.min(...Z), w = Math.max(...X) - x0, h = Math.max(...Z) - y0, m = Math.max(w, h);
   mapPts = [...X].map((x, i) => [(x - x0 + (m - w) / 2) / m, (Z[i] - y0 + (m - h) / 2) / m]);
 }
@@ -111,5 +111,19 @@ function populate(T) {
       if (i % 430 === 120) put(i, 'barn', (i / 430 | 0) % 2 ? -5 : 5);
       if (i % 430 === 300) put(i, 'mill', (i / 430 | 0) % 2 ? 3.4 : -3.4);
     }
+  }
+}
+
+// Rampas nos trechos retos e fileiras de moedas; em cima de cada salto há moedas no ar
+function spread() {
+  const bend = (i, a, b) => { let m = 0; for (let j = a; j <= b; j += 3) m = Math.max(m, Math.abs(segs[(i + j + NSEG) % NSEG].curve)); return m; };
+  for (const [lim, gap] of [[1.5, 420], [2.8, 420], [4, 500]]) for (let i = 170; i < NSEG - 190 && ramps.length < 5; i += 5) {
+    if (bend(i, -14, 62) > lim || ramps.some(r => Math.abs(r.i - i) < gap) || galleries.some(([a, b]) => i > a - 110 && i < b + 20) || cans.some(c => c.z / SEG > i - 12 && c.z / SEG < i + 30) || segs.slice(i, i + 75).some(s => s.things.some(t => t.k === 'bridge'))) continue;
+    if (lim > 1.5 && ramps.length >= 3) break;
+    const x = ramps.length % 2 ? .42 : -.42; ramps.push({ i, z: i * SEG, x }); for (let k = 1; k <= 5; k++) { const t = k * .15; coins.push({ z: i * SEG + (9 + 66 * t) * U, x, h: 1.5 + 9 * t - 10 * t * t + .6, t: 0 }); }
+  }
+  for (let q = 0; q < 12; q++) {
+    const i = Math.round((q + .55) / 12 * (NSEG - 120)) + 50, z = i * SEG, x = [-.6, .6, 0][q % 3]; if (ramps.some(r => z > r.z - 7000 && z < r.z + 13000)) continue;
+    for (let k = 0; k < 5; k++) if (!cans.some(c => Math.abs(c.z - z - k * 1000) < 700 && Math.abs(c.x - x) < .3)) coins.push({ z: z + k * 1000, x: x + (q % 3 === 2 ? Math.sin(k * 1.2) * .45 : 0), h: 0, t: 0 });
   }
 }
