@@ -13,7 +13,7 @@ Abra `index.html` no navegador. Não precisa instalar nada.
 | Nitro | Espaço ou Shift | X ou RB |
 | Pausa / som | P / M | |
 
-No celular o carro acelera sozinho e os botões aparecem na tela. O nitro enche com os cilindros da pista e ao andar no vácuo de um rival.
+No celular há botões na tela para virar, frear, acelerar e soltar o nitro. O nitro enche com os cilindros da pista e ao andar no vácuo de um rival.
 
 Gráficos: Leve, Médio ou Alto, no fim do menu e na pausa. Se o aparelho não acompanhar, o jogo reduz a resolução e depois a qualidade.
 

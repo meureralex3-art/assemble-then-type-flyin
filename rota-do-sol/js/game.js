@@ -32,7 +32,7 @@ function reset(next) {
 }
 
 // ---------- entrada ----------
-const keys = new Set(), touch = { tl: 0, tr: 0, tb: 0, tn: 0 };
+const keys = new Set(), touch = { tl: 0, tr: 0, tb: 0, tn: 0, tg: 0 };
 const MAP = { ArrowLeft: 'l', KeyA: 'l', ArrowRight: 'r', KeyD: 'r', ArrowUp: 'u', KeyW: 'u', ArrowDown: 'd', KeyS: 'd', Space: 'n', ShiftLeft: 'n', ShiftRight: 'n' };
 addEventListener('keydown', e => {
   if (e.ctrlKey || e.metaKey || e.altKey) return;
@@ -55,10 +55,10 @@ for (const id in touch) {
 }
 function input() {
   const g = [...(navigator.getGamepads?.() || [])].find(Boolean), b = i => g?.buttons[i]?.pressed, ax = g?.axes[0] || 0;
-  const mob = document.body.classList.contains('touch'), brake = keys.has('d') || touch.tb || b(6) || b(1);
+  const brake = keys.has('d') || touch.tb || b(6) || b(1);
   let s = (keys.has('r') || touch.tr || b(15) ? 1 : 0) - (keys.has('l') || touch.tl || b(14) ? 1 : 0);
   if (!s && Math.abs(ax) > .15) s = ax;
-  return { s, brake, gas: !brake && (keys.has('u') || mob || b(7) || b(0)), nitro: keys.has('n') || touch.tn || b(2) || b(5) };
+  return { s, brake, gas: !brake && (keys.has('u') || touch.tg || b(7) || b(0)), nitro: keys.has('n') || touch.tn || b(2) || b(5) };
 }
 // Piloto automático do menu e depois da chegada
 function auto(c) {
@@ -269,7 +269,7 @@ function ui() {
   if (mode === 'menu') { const r = store.get(recKey(), 0); $('rec').textContent = r ? `Seu recorde em ${TRACKS[cfg.track].name}, ${LEVELS[cfg.level].name}: ${fmt(r)}.` : `${TRACKS[cfg.track].name}: ${TRACKS[cfg.track].laps} voltas. Você ainda não tem recorde neste nível.`; }
   size(); if (mode === 'menu') cut = true;
 }
-function pause(on) { if (mode !== 'grid' && mode !== 'race' || on === paused) return; paused = on; keys.clear(); ui(); if (on) $('resume').focus(); }
+function pause(on) { if (mode !== 'grid' && mode !== 'race' || on === paused) return; paused = on; keys.clear(); for (const id in touch) { touch[id] = 0; $(id).classList.remove('hit'); } ui(); if (on) $('resume').focus(); }
 function sound(on) { cfg.sound = on; store.set('cfg', cfg); $('snd').classList.toggle('off', !on); $('snd').setAttribute('aria-pressed', on); Sound.set(on); }
 function results() {
   const now = clock + doneT, all = [P, ...rivals].map(c => ({ c, t: c.end || now + (LAP * LAPS - c.d) / (MAX * (c.top || 1) * .93) })).sort((a, b) => a.t - b.t);
