@@ -220,14 +220,15 @@ function puff(k, c = P, wall = 0) {
 }
 
 // ---------- cena 3D ----------
-const view = $('view'); let R, cam, tod = 0, cut = true, res = 1, slow = 0, scroll = 0, aspect = 1;
+const view = $('view'); let R, cam, tod = 0, cut = true, res = 1, scroll = 0, aspect = 1;
 const eye = new THREE.Vector3(), aim = new THREE.Vector3(), look = { fov: 60, off: 0, offY: 0 };
 function size() {
   if (!R) return; const w = innerWidth, h = innerHeight, d = Math.min(devicePixelRatio || 1, [1, 1.25, 1.5][cfg.q]) * res, k = Math.min(d, 2200 / Math.max(w, h));
   aspect = w / h; R.setPixelRatio(1); R.setSize(Math.max(2, w * k | 0), Math.max(2, h * k | 0), false); FX.size(R.domElement.width, R.domElement.height, cfg.q);
   const m = $('map'); m.width = m.height = (m.clientWidth || 110) * Math.min(2, devicePixelRatio || 1);
 }
-addEventListener('resize', () => { size(); cut = true; });
+addEventListener('pagehide', () => Garage.flush()); document.addEventListener('visibilitychange', () => { Garage.flush(); settle(); });
+addEventListener('resize', () => { settle(); size(); cut = true; });
 function quality(q) {
   cfg.q = q; World.q = q; World.reach = [.55, .8, 1][q]; World.refOn.value = q ? 1 : 0; World.refRT.setSize(q > 1 ? 960 : 512, q > 1 ? 540 : 288);
   const s = World.sun.shadow, n = [1024, 1536, 2048][q]; if (s.mapSize.x !== n) { s.mapSize.set(n, n); s.map?.dispose(); s.map = null; }
@@ -236,6 +237,7 @@ function quality(q) {
 function start3D() {
   R = new THREE.WebGLRenderer({ canvas: view, antialias: false, powerPreference: 'high-performance' }); R.toneMapping = THREE.NoToneMapping; R.shadowMap.enabled = true; R.shadowMap.type = THREE.PCFSoftShadowMap; R.shadowMap.autoUpdate = false;
   setTrack(cfg.track); placeObst(cfg.level, 7); cam = new THREE.PerspectiveCamera(60, 1, .25, 5000); cam.layers.enable(1); World.init(R); FX.init(R); quality(cfg.q);
+  view.addEventListener('webglcontextlost', e => { e.preventDefault(); cfg.q = 0; store.set('cfg', cfg); Garage.flush(); pause(true); $('load').textContent = 'Faltou memória de vídeo. Abra o jogo de novo: ele volta no gráfico Leve.'; $('load').hidden = false; });
 }
 // posição e inclinação de um carro; e: segundos desde o último passo da física
 function pose(c, e) {
@@ -253,8 +255,13 @@ function shot(t) { let i = 0; while (i < SHOTS.length - 2 && t > SHOTS[i + 1][0]
 
 function render(dt, e = 0) {
   const t3 = mode === 'menu' ? null : clamp(P.d / (LAP * LAPS), 0, 1); dt = Math.min(dt, .1);
-  [P, ...rivals].forEach((c, n) => { c.spin = ((c.spin || 0) + (mode === 'menu' || mode === 'grid' ? 0 : c.v / U / .35 * dt)) % TAU; World.setCar(n, pose(c, e), c.me ? c.car.color : c.color, c.spin, c.me ? -c.steer * .3 : 0, c.me ? c.brake && mode !== 'menu' || mode === 'grid' : (c.lv || 0) - c.v > MAX * .002, c.me ? c.car.gear : c.gear); c.lv = c.v; });
-  for (const k in World.car) { World.car[k].instanceMatrix.needsUpdate = true; if (World.car[k].instanceColor) World.car[k].instanceColor.needsUpdate = true; }
+  let n = 0; const still = mode === 'menu' || mode === 'grid';
+  for (const c of [P, ...rivals]) {
+    c.spin = ((c.spin || 0) + (still ? 0 : c.v / U / .35 * dt)) % TAU; const g = c.me ? 0 : gapOf(c, P) / U, lv = c.lv || 0; c.lv = c.v;
+    if (!c.me && !still && mode !== 'done' && (g < -30 || g > 420 * World.reach)) continue; // longe ou atrás: não desenha
+    World.setCar(n++, pose(c, e), c.me ? c.car.color : c.color, c.spin, c.me ? -c.steer * .3 : 0, c.me ? c.brake && mode !== 'menu' || mode === 'grid' : lv - c.v > MAX * .002, c.me ? c.car.gear : c.gear);
+  }
+  World.fleetDraw(n);
   const M = new THREE.Matrix4(), now = World.time.value; cans.forEach((c, i) => { const o = onTrack(c.z, c.x * HALF); World.cans.setMatrixAt(i, c.t ? M.makeScale(0, 0, 0) : M4(o.x, o.y + .25 + Math.sin(now * 3 + i) * .12, o.z, 0, now * 2.5, .2, 1.25)); }); World.cans.instanceMatrix.needsUpdate = true; World.drawCourse();
 
   const fwd = V3(Math.sin(P.yaw), 0, Math.cos(P.yaw)), right = V3(-fwd.z, 0, fwd.x), vp = P.v / MAX, want = V3(), at = V3(); let fov, off = 0, offY = 0, goal, dof, ease;
@@ -275,12 +282,19 @@ function render(dt, e = 0) {
   World.setTime(tod); World.pu.value = R.domElement.height / 2 * cam.projectionMatrix.elements[5]; World.update(mode === 'grid' || !paused ? dt : 0, P.pos, fwd, cam); World.drawParts(parts, P.pos); World.beam.visible = true;
   if (World.refOn.value) World.reflect(cam, P);
   if (cut) FX.prev.multiplyMatrices(cam.projectionMatrix, cam.matrixWorldInverse);
-  FX.render(World.scene, cam, { pal: World.pal, sun: (World.moon ? World.su.moonD : World.su.sunD).value, blur: calm || cut || paused ? 0 : mode === 'menu' ? .25 : .55 * clamp(1 / 60 / Math.max(dt, .004), .2, 2), dof, ca: P.boost && mode !== 'menu' ? .035 : .008, ray: World.moon ? .25 : .5 * clamp(World.pal.gl, 0, 1), time: now }); cut = false;
+  FX.render(World.scene, cam, { pal: World.pal, sun: (World.moon ? World.su.moonD : World.su.sunD).value, blur: calm || cut || paused ? 0 : mode === 'menu' ? .25 : .55 * clamp(1 / 60 / Math.max(dt, .004), .2, 2), dof, ca: P.boost && mode !== 'menu' ? .035 : .008, ray: World.moon ? .25 : .5 * clamp(World.pal.gl, 0, 1), time: now, race: mode !== 'menu', cut }); cut = false;
 }
-// baixa a resolução e depois a qualidade se o aparelho não acompanhar
+// Mede o tempo de quadro a cada segundo e baixa a qualidade se o aparelho não acompanhar. Vale também no menu.
+const pace = { t: 0, n: 0, skip: 1500, last: 0, off: false };
+const settle = (ms = 700) => { pace.t = pace.n = 0; pace.skip = ms; };
 function watch(ms) {
-  if (mode !== 'race' || paused || ms > 400) return; slow += ((ms > 24 ? 1 : ms < 18 ? -1 : 0) - slow) * .01;
-  if (slow > .6) { slow = 0; if (res > .7) { res -= .15; size(); } else if (cfg.q) { res = .85; quality(cfg.q - 1); } cut = true; }
+  if (pace.off || paused || document.hidden || ms > 1500) return; if (pace.skip > 0) { pace.skip -= ms; return; }
+  pace.t += ms; pace.n++; if (pace.t < 1000) return; const avg = pace.t / pace.n; pace.t = pace.n = 0;
+  if (avg < 25) { pace.last = 0; return; }
+  if (pace.last && avg > pace.last * .93 && avg < 36) { pace.off = true; return; } // baixar não ajudou: a tela é que está presa em 30 quadros
+  pace.last = avg; const hard = avg > 42;
+  if (cfg.q && (hard || res < .8)) { res = 1; quality(hard ? 0 : cfg.q - 1); store.set('cfg', cfg); } else if (res > .5) { res = Math.max(.5, res - (hard ? .25 : .15)); size(); } else pace.off = true;
+  cut = true; settle();
 }
 
 // ---------- telas ----------
@@ -309,11 +323,11 @@ function ui() {
   if (mode === 'menu') { const r = store.get(recKey(), 0); $('rec').textContent = r ? `Seu recorde em ${TRACKS[cfg.track].name}, ${LEVELS[cfg.level].name}: ${fmt(r)}.` : `${TRACKS[cfg.track].name}: ${TRACKS[cfg.track].laps} voltas. Você ainda não tem recorde neste nível.`; }
   size(); if (mode === 'menu') cut = true;
 }
-function pause(on) { if (mode !== 'grid' && mode !== 'race' || on === paused) return; paused = on; keys.clear(); for (const id in touch) { touch[id] = 0; $(id).classList.remove('hit'); } ui(); if (on) $('resume').focus(); }
+function pause(on) { if (mode !== 'grid' && mode !== 'race' || on === paused) return; paused = on; Garage.flush(); settle(); keys.clear(); for (const id in touch) { touch[id] = 0; $(id).classList.remove('hit'); } ui(); if (on) $('resume').focus(); }
 function sound(on) { cfg.sound = on; store.set('cfg', cfg); $('snd').classList.toggle('off', !on); $('snd').setAttribute('aria-pressed', on); Sound.set(on); }
 function results() {
   const now = clock + doneT, all = [P, ...rivals].map(c => ({ c, t: c.end || now + (LAP * LAPS - c.d) / (MAX * (c.top || 1) * .93) })).sort((a, b) => a.t - b.t);
-  const pos = all.findIndex(a => a.c.me) + 1, prize = Math.round(PRIZE[pos - 1] * PRIZEX[cfg.level]); Garage.add(prize); Garage.show(); $('won').innerHTML = `<b class="c">${P.got + prize}</b><span>${P.got} na pista + ${prize} pela chegada. Total: ${Garage.coins}</span>`;
+  const pos = all.findIndex(a => a.c.me) + 1, prize = Math.round(PRIZE[pos - 1] * PRIZEX[cfg.level]); Garage.add(prize); Garage.flush(); Garage.show(); $('won').innerHTML = `<b class="c">${P.got + prize}</b><span>${P.got} na pista + ${prize} pela chegada. Total: ${Garage.coins}</span>`;
   const k = recKey(), old = store.get(k, 0), rec = !old || P.end < old;
   if (rec) store.set(k, P.end);
   $('eh').textContent = pos === 1 ? 'Você venceu!' : `${pos}º lugar`;
@@ -332,7 +346,7 @@ let trackT = 0;
 function askTrack() { $('load').textContent = 'Construindo a pista'; $('load').hidden = false; clearTimeout(trackT); trackT = setTimeout(putTrack, 120); }
 function putTrack() {
   clearTimeout(trackT); trackT = 0; if (!R) return;
-  setTrack(cfg.track); obst = []; World.load(); reset('menu'); Garage.show(); cut = true; $('load').hidden = true;
+  setTrack(cfg.track); obst = []; World.load(); reset('menu'); Garage.show(); cut = true; warm(); settle(1500); $('load').hidden = true;
 }
 const sketch = T => { const p = T.path(), X = p.map(q => q[0]), Z = p.map(q => q[1]), x0 = Math.min(...X), z0 = Math.min(...Z), m = Math.max(Math.max(...X) - x0, Math.max(...Z) - z0), n = Math.max(1, p.length / 300 | 0); return `<svg viewBox="-6 -6 112 112"><path d="M${p.filter((_, i) => i % n === 0).map(q => `${((q[0] - x0) / m * 100).toFixed(1)} ${((q[1] - z0) / m * 100).toFixed(1)}`).join('L')}Z"/></svg>`; };
 radio($('tracks'), TRACKS, 'track', T => `${sketch(T)}<span><strong>${T.name}</strong>${T.text}</span>`);
@@ -341,7 +355,7 @@ radio($('lvl'), LEVELS, 'level', c => c.name); Garage.wire();
 const go = () => { if (!R) return; if (trackT) putTrack(); Garage.trial = null; Sound.start(); document.activeElement?.blur(); const stay = mode === 'menu'; reset('grid'); cut = !stay; };
 document.querySelectorAll('.start').forEach(b => b.onclick = go); $('again').onclick = go;
 document.querySelectorAll('[data-to]').forEach(b => b.onclick = () => $(b.dataset.to).scrollIntoView({ behavior: calm ? 'auto' : 'smooth' }));
-document.querySelectorAll('[data-q]').forEach(b => b.onclick = () => { res = 1; quality(+b.dataset.q); store.set('cfg', cfg); cut = true; });
+document.querySelectorAll('[data-q]').forEach(b => b.onclick = () => { res = 1; pace.off = false; pace.last = 0; settle(); quality(+b.dataset.q); store.set('cfg', cfg); cut = true; });
 $('quit').onclick = () => reset('menu');
 $('back').onclick = () => { reset('menu'); $('s3').scrollIntoView(); };
 $('resume').onclick = () => { Sound.start(); pause(false); document.activeElement?.blur(); };
@@ -350,6 +364,8 @@ $('snd').onclick = () => { sound(!cfg.sound); $('snd').blur(); };
 
 Garage.load(); setTrack(cfg.track); reset('menu'); Garage.show(); sound(cfg.sound);
 let last = 0, acc = 0;
+// compila tudo na tela de carga, para não engasgar na primeira vez que algo aparece
+function warm() { for (const o of [World.refRT, FX.main]) { R.setRenderTarget(o); R.compile(World.scene, cam); } R.setRenderTarget(null); }
 function frame(now) {
   const ms = now - last; acc += Math.min(.1, ms / 1000); last = now; if (paused) acc = 0;
   while (acc >= DT) { step(); acc -= DT; }
@@ -361,6 +377,6 @@ function frame(now) {
 }
 // deixa a tela de carga aparecer antes de montar o mundo
 setTimeout(() => {
-  try { start3D(); size(); cut = true; render(0); } catch (e) { console.error(e); $('load').textContent = 'Este aparelho não conseguiu abrir o 3D. Tente em outro navegador ou com a aceleração de vídeo ligada.'; return; }
+  try { start3D(); size(); cut = true; warm(); render(0); } catch (e) { console.error(e); $('load').textContent = 'Este aparelho não conseguiu abrir o 3D. Tente em outro navegador ou com a aceleração de vídeo ligada.'; return; }
   $('load').hidden = true; if (!window.noLoop) requestAnimationFrame(t => { last = t; frame(t); });
 }, 60);

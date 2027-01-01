@@ -23,7 +23,7 @@ As moedas pegas e o prêmio de chegada compram cores, pneus, motores e acessóri
 
 No celular o veículo acelera sozinho e os botões aparecem na tela. O nitro enche com os cilindros da pista e ao andar no vácuo de um rival.
 
-Gráficos: Leve, Médio ou Alto, no fim do menu e na pausa. Se o aparelho não acompanhar, o jogo reduz a resolução e depois a qualidade.
+Gráficos: Leve, Médio ou Alto, no fim do menu e na pausa. Se o aparelho não acompanhar, o jogo reduz a qualidade e a resolução sozinho em poucos segundos, já no menu.
 
 ## Arquivos
 

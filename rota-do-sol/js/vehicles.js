@@ -46,7 +46,7 @@ const VEHICLES = [
 // ---------- pista: rampas, moedas e obstáculos ----------
 const RAMP = { len: 9, h: 1.5, w: 2.1 };
 const rampGeo = () => { const a = [[0, 0], [RAMP.len, RAMP.h], [RAMP.len, 0]], g = slab(a, RAMP.w * 2, .02), t = new THREE.PlaneGeometry(RAMP.w * 2 - .3, Math.hypot(RAMP.len, RAMP.h) - .4); t.rotateX(-Math.PI / 2); return { body: merge([[g, '#3b3f4a'], ...two(s => [[slab([[0, 0], [0, .12], [RAMP.len, RAMP.h + .12], [RAMP.len, RAMP.h]], .12, .01), '#ff5a3c', M4(s * (RAMP.w - .05), 0, 0)]])]), top: (() => { t.rotateY(Math.PI); t.rotateX(-Math.atan2(RAMP.h, RAMP.len)); t.translate(0, RAMP.h / 2 + .05, RAMP.len / 2); return t; })() }; };
-const coinGeo = () => merge([[cyl(.48, .48, .1, 28), '#ffc21f', M4(0, 0, 0, Math.PI / 2)], ...two(s => [[new THREE.TorusGeometry(.42, .045, 6, 28), '#fff0a0', M4(0, 0, s * .05)], [box(.1, .42, .02), '#b97a08', M4(0, 0, s * .06)]])]);
+const coinGeo = () => merge([[cyl(.48, .48, .1, 18), '#ffc21f', M4(0, 0, 0, Math.PI / 2)], ...two(s => [[new THREE.TorusGeometry(.42, .045, 4, 18), '#fff0a0', M4(0, 0, s * .05)], [box(.1, .42, .02), '#b97a08', M4(0, 0, s * .06)]])]);
 // w: meia largura (em meias pistas); slow: quanto da velocidade sobra; fly: sai voando; slick: escorrega
 const OBST = {
   cone: { w: .05, slow: .9, fly: 1, geo: () => merge([[box(.52, .05, .52), '#e5480f', M4(0, .03, 0)], [cyl(.05, .2, .8, 16), '#ff5a14', M4(0, .44, 0)], [cyl(.102, .142, .2, 16), '#ffffff', M4(0, .5, 0)]]) },

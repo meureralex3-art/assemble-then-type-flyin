@@ -316,9 +316,10 @@ const World = {
 
   // ---------- veículos, todos instanciados ----------
   cars(kind) {
-    if (this.fleet) { this.scene.remove(this.fleet); this.fleet.traverse(o => { if (o.isInstancedMesh) { o.geometry.dispose(); o.material.dispose(); o.dispose(); } }); }
+    if (this.fleet) { this.scene.remove(this.fleet); this.fleet.traverse(o => { if (o.isInstancedMesh) { o.geometry.dispose(); o.dispose(); } }); }
     this.fleet = new THREE.Group(); this.scene.add(this.fleet); const V = this.veh = VEHICLES[kind](), nw = V.wheels.length * 8;
-    const mk = (g, m, n = 8) => { const e = new THREE.InstancedMesh(g, m, n); e.frustumCulled = false; this.fleet.add(e); return e; };
+    const old = this.fleetM ||= []; let at = 0; // os materiais são reaproveitados: recompilar na troca de veículo trava a tela
+    const mk = (g, m, n = 8) => { if (old[at]) { m.dispose(); m = old[at]; } else old[at] = m; at++; const e = new THREE.InstancedMesh(g, m, n); e.frustumCulled = false; this.fleet.add(e); return e; };
     // alfa 0 marca os veículos para o desfoque de movimento não borrá-los
     const keep = m => hook(m, {}, [['f', 'dithering_fragment', 'gl_FragColor.a=0.;']]), gloss = () => keep(new THREE.MeshPhysicalMaterial({ roughness: .36, metalness: .3, clearcoat: 1, clearcoatRoughness: .04, envMapIntensity: 1.15 }));
     const lamp = () => keep(new THREE.MeshBasicMaterial({ fog: false })), part = (metalness = .25, roughness = .5) => keep(new THREE.MeshStandardMaterial({ vertexColors: true, roughness, metalness }));
@@ -334,12 +335,19 @@ const World = {
   setCar(n, m, color, spin, steer, brake, gear) {
     const c = this.car, V = this.veh, q = this.night.value, no = this.none ||= new THREE.Matrix4().makeScale(0, 0, 0), on = k => gear.acc.includes(k) ? m : no, col = C(color), W = V.wheels.length;
     for (const k of ['paint', 'stripe', 'glass', 'dark', 'tail', 'head', 'beam', 'pool']) c[k].setMatrixAt(n, m);
-    for (const k of ['wing', 'pipe', 'turbo', 'neon']) c[k].setMatrixAt(n, on(k));
+    for (const k of ['wing', 'pipe', 'turbo', 'neon']) { const e = gear.acc.includes(k); if (e) this.used[k] = 1; c[k].setMatrixAt(n, on(k)); } if (gear.tire === 'mud') this.used.knob = 1;
     c.paint.setColorAt(n, col); c.wing.setColorAt(n, col); c.stripe.setColorAt(n, gear.acc.includes('stripe') ? C(col.r + col.g + col.b > 1.7 ? '#1a1c26' : '#f4f1ea') : col);
     c.tail.setColorAt(n, new THREE.Color(1, .03, .035).multiplyScalar(brake ? 7 : .55 + q * 2)); c.head.setColorAt(n, new THREE.Color(1, .9, .72).multiplyScalar(.8 + q * 7));
     const rim = C({ std: '#e6e6ec', slick: '#e0442e', mud: '#4b4d55', sport: '#ffb526' }[gear.tire]), fat = gear.tire === 'mud' ? 1.12 : gear.tire === 'slick' ? 1.14 : 1;
     V.wheels.forEach(([x, z, r, wd], i) => { const a = m.clone().multiply(M4(x, r, z, 0, z > 0 ? steer : 0, 0)).multiply(M4(0, 0, 0, spin * .35 / r, x < 0 ? Math.PI : 0, 0, wd * fat, r / .35, r / .35)), j = n * W + i; c.tire.setMatrixAt(j, a); c.rim.setMatrixAt(j, a); c.rim.setColorAt(j, rim); c.knob.setMatrixAt(j, gear.tire === 'mud' ? a : no); });
   },
+
+  // desenha só os n primeiros veículos e só as peças que alguém está usando
+  fleetDraw(n) {
+    const W = this.veh.wheels.length; for (const k in this.car) { const e = this.car[k]; e.count = ['tire', 'rim', 'knob'].includes(k) ? n * W : n; e.visible = !['wing', 'pipe', 'turbo', 'neon', 'knob'].includes(k) || !!this.used[k]; e.instanceMatrix.needsUpdate = true; if (e.instanceColor) e.instanceColor.needsUpdate = true; }
+    this.used = {};
+  },
+  used: {}, obM: {},
 
   // ---------- rampas, moedas e obstáculos ----------
   course() {
@@ -350,17 +358,23 @@ const World = {
     for (const e of [A, B, this.coinI]) { e.frustumCulled = false; this.land.add(e); } this.obI = null; if (obst.length) this.obstacles();
   },
   obstacles() {
-    if (this.obI) for (const k in this.obI) { const e = this.obI[k]; this.land.remove(e); e.geometry.dispose(); e.material.dispose(); e.dispose(); }
-    if (this.warn) { this.warn.parent?.remove(this.warn); this.warn.geometry.dispose(); this.warn.material.dispose(); this.warn.dispose(); }
-    this.warn = new THREE.InstancedMesh(warnGeo(), new THREE.MeshBasicMaterial({ vertexColors: true }), obst.length); this.warn.frustumCulled = false; this.land.add(this.warn);
+    if (this.obI) for (const k in this.obI) { const e = this.obI[k]; this.land.remove(e); e.geometry.dispose(); e.dispose(); }
+    if (this.warn) { this.warn.parent?.remove(this.warn); this.warn.geometry.dispose(); this.warn.dispose(); }
+    this.warn = new THREE.InstancedMesh(warnGeo(), this.warnM ||= new THREE.MeshBasicMaterial({ vertexColors: true }), obst.length); this.warn.frustumCulled = false; this.land.add(this.warn);
     this.obI = {}; const by = {}; for (const o of obst) { o.n = (by[o.k] ||= []).length; by[o.k].push(o); const p = onTrack(o.z, o.x * HALF); o.p = [p.x, p.y, p.z, p.h + (OBST[o.k].turn ? Math.PI / 2 : o.k === 'cone' || o.k === 'rock' ? o.ry : 0)]; }
-    for (const k in by) { const wet = k === 'oil' || k === 'mud', e = this.obI[k] = new THREE.InstancedMesh(OBST[k].geo(), new THREE.MeshStandardMaterial({ vertexColors: true, roughness: wet ? .06 : .7, emissive: wet || k === 'cow' ? 0 : '#ffffff', emissiveIntensity: .035, polygonOffset: wet, polygonOffsetFactor: -3, polygonOffsetUnits: -3 }), by[k].length); e.castShadow = !wet; e.receiveShadow = true; e.frustumCulled = false; if (wet) e.layers.set(1); this.land.add(e); }
+    for (const k in by) { const wet = k === 'oil' || k === 'mud', e = this.obI[k] = new THREE.InstancedMesh(OBST[k].geo(), this.obM[k] ||= new THREE.MeshStandardMaterial({ vertexColors: true, roughness: wet ? .06 : .7, emissive: wet || k === 'cow' ? 0 : '#ffffff', emissiveIntensity: .035, polygonOffset: wet, polygonOffsetFactor: -3, polygonOffsetUnits: -3 }), by[k].length); e.castShadow = !wet; e.receiveShadow = true; e.frustumCulled = false; if (wet) e.layers.set(1); this.land.add(e); }
   },
-  drawCourse() {
-    const t = this.time.value, no = this.none ||= new THREE.Matrix4().makeScale(0, 0, 0);
-    coins.forEach((c, i) => { if (!c.p) { const o = onTrack(c.z, c.x * HALF); c.p = [o.x, o.y, o.z]; } this.coinI.setMatrixAt(i, c.t ? no : M4(c.p[0], c.p[1] + .85 + c.h, c.p[2], 0, t * 3 + i * .5, 0)); }); this.coinI.instanceMatrix.needsUpdate = true;
-    obst.forEach((o, i) => { const z = clamp(Math.hypot(cam.position.x - o.p[0], cam.position.z - o.p[2]) / 20, 1, 3.4); this.warn.setMatrixAt(i, o.t ? no : M4(o.p[0], o.p[1] + ({ cone: 1.6, tires: 1.7, log: 1.5, oil: 1.1, mud: 1.1 }[o.k] || 2.3) + z * .5 - .5 + Math.sin(t * 5) * .1, o.p[2], 0, Math.atan2(cam.position.x - o.p[0], cam.position.z - o.p[2]), 0, z)); }); this.warn.instanceMatrix.needsUpdate = true;
-    for (const o of obst) { const f = o.fly; this.obI[o.k].setMatrixAt(o.n, f ? M4(f.x, f.y, f.z, f.t * f.sx, o.p[3] + f.t * 3, f.t * f.sz) : o.t ? no : M4(o.p[0], o.p[1], o.p[2], 0, o.p[3], 0)); } for (const k in this.obI) this.obI[k].instanceMatrix.needsUpdate = true;
+  drawCourse() { // só o que está perto entra na lista
+    const t = this.time.value, far = 300 * this.reach * U, near = z => { const g = (((z - P.d + 20 * U) % LAP) + LAP) % LAP; return g < far + 20 * U; }; let n = 0;
+    coins.forEach((c, i) => { if (c.t || !near(c.z)) return; if (!c.p) { const o = onTrack(c.z, c.x * HALF); c.p = [o.x, o.y, o.z]; } this.coinI.setMatrixAt(n++, M4(c.p[0], c.p[1] + .85 + c.h, c.p[2], 0, t * 3 + i * .5, 0)); });
+    const put = (e, n) => { e.count = n; e.visible = n > 0; e.instanceMatrix.needsUpdate = true; }, by = {}; put(this.coinI, n); n = 0; if (!this.obI) return;
+    for (const o of obst) {
+      const f = o.fly; if (!f && (o.t || !near(o.z))) continue; const k = by[o.k] = by[o.k] || 0; by[o.k]++;
+      if (f) { this.obI[o.k].setMatrixAt(k, M4(f.x, f.y, f.z, f.t * f.sx, o.p[3] + f.t * 3, f.t * f.sz)); continue; }
+      this.obI[o.k].setMatrixAt(k, M4(o.p[0], o.p[1], o.p[2], 0, o.p[3], 0)); const dx = cam.position.x - o.p[0], dz = cam.position.z - o.p[2], z = clamp(Math.hypot(dx, dz) / 20, 1, 3.4);
+      this.warn.setMatrixAt(n++, M4(o.p[0], o.p[1] + ({ cone: 1.6, tires: 1.7, log: 1.5, oil: 1.1, mud: 1.1 }[o.k] || 2.3) + z * .5 - .5 + Math.sin(t * 5) * .1, o.p[2], 0, Math.atan2(dx, dz), 0, z));
+    }
+    put(this.warn, n); for (const k in this.obI) put(this.obI[k], by[k] || 0);
   },
 
   // ---------- partículas ----------

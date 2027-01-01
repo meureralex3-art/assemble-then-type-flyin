@@ -24,7 +24,8 @@ const Garage = {
   // cores valem para os três veículos; peças, só para aquele em que foram compradas
   key: (c, id, k) => c === 'color' ? 'color-' + id : `${k}-${c}-${id}`,
   has(c, id, k = cfg.kind) { return !this.item(c, id).price || !!this.own[this.key(c, id, k)]; },
-  add(n) { this.coins += n; this.save(); },
+  add(n) { this.coins += n; this.dirty = true; }, // gravar custa caro: fica para a pausa, a chegada ou a saída
+  flush() { if (this.dirty) { this.dirty = false; this.save(); } },
   gear() { const e = this.eq[cfg.kind], t = this.trial, g = { ...e, acc: [...e.acc] }; if (t) { if (t.c === 'acc') g.acc.push(t.id); else g[t.c] = t.id; } return g; },
   spec() {
     const K = KINDS[cfg.kind], g = this.gear(), on = a => g.acc.includes(a), lv = +g.engine[1], dirt = !!track?.dirt;

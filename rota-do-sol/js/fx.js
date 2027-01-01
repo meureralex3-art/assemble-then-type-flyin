@@ -28,11 +28,12 @@ const FX = {
   },
   pass(m, src, dst) { const s = src.texture || src, r = dst || this.main; m.uniforms.t.value = s; m.uniforms.px.value.set(1 / (src.width || r.width), 1 / (src.height || r.height)); this.quad.material = m; this.R.setRenderTarget(dst); this.R.render(this.sc, this.cam); },
   render(scene, cam, o) { // o: pal, sun, blur, dof, ca, time
-    const { R, main: A, q } = this; R.setRenderTarget(A); R.clear(); R.shadowMap.needsUpdate = true; R.render(scene, cam);
+    const { R, main: A, q } = this; R.setRenderTarget(A); R.clear(); R.shadowMap.needsUpdate = q > 0 || o.cut || !!(this.odd = !this.odd); // no Leve a sombra é refeita quadro sim, quadro não
+    R.render(scene, cam);
     for (const m of [this.mot, this.dof, this.ray]) { m.uniforms.tD.value = A.depthTexture; m.uniforms.nr.value = cam.near; m.uniforms.fr.value = cam.far; }
     const vp = new THREE.Matrix4().multiplyMatrices(cam.projectionMatrix, cam.matrixWorldInverse); let cur = A;
     if (q && o.blur > 0) { const k = this.mot.uniforms; k.inv.value.copy(vp).invert(); k.pre.value.copy(this.prev); k.amt.value = o.blur; this.pass(this.mot, cur, this.a); cur = this.a; } this.prev.copy(vp);
-    if (q && o.dof.mx > 0) { const k = this.dof.uniforms; k.foc.value = o.dof.foc; k.rng.value = o.dof.rng; k.mx.value = o.dof.mx * this.h / 720; k.farR.value.set(...o.dof.far); this.pass(this.dof, cur, this.b); cur = this.b; }
+    if (q > (o.race ? 1 : 0) && o.dof.mx > 0) { const k = this.dof.uniforms; k.foc.value = o.dof.foc; k.rng.value = o.dof.rng; k.mx.value = o.dof.mx * this.h / 720; k.farR.value.set(...o.dof.far); this.pass(this.dof, cur, this.b); cur = this.b; }
     this.pass(this.pre, cur, this.dn[0]); for (let i = 1; i < this.dn.length; i++) this.pass(this.down, this.dn[i - 1], this.dn[i]);
     let b = this.dn[this.dn.length - 1]; for (let i = this.dn.length - 2; i >= 0; i--) { this.up.uniforms.b.value = this.dn[i].texture; this.pass(this.up, b, this.upR[i]); b = this.upR[i]; }
     const f = this.fin.uniforms, s = cam.position.clone().addScaledVector(o.sun, 1000).project(cam), look = V3(0, 0, -1).applyQuaternion(cam.quaternion).dot(o.sun); f.ry.value = this.black;
