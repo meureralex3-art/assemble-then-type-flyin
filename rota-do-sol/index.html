@@ -43,10 +43,6 @@ button:focus-visible{outline:3px solid #fff;outline-offset:3px}
 #touch button{pointer-events:auto;touch-action:none;width:74px;height:74px;border-radius:50%;background:#0b223399;border:2px solid #fff6e488;font-weight:700;font-size:17px;padding:0}
 #touch button.hit{background:#fff6e4;color:var(--deep)}
 #touch #tn{background:var(--coral)}
-#touch #tg{width:88px;height:88px;background:#fff6e4d9;color:var(--deep);font-size:19px}
-#touch #tg.hit,#touch #tn.hit{background:var(--sun);color:var(--deep)}
-#touch #pedals{display:grid;grid-template:". n" "b g";gap:10px;justify-items:center}
-#tn{grid-area:n}#tb{grid-area:b}#tg{grid-area:g}
 #touch svg{width:30px;height:30px;fill:currentColor;vertical-align:middle}
 .touch #dash{bottom:auto;top:calc(76px + clamp(84px,18vmin,140px));right:16px;width:110px}
 .touch #dash b{font-size:44px}
@@ -92,9 +88,8 @@ button:focus-visible{outline:3px solid #fff;outline-offset:3px}
 .box li{display:grid;grid-template-columns:2em 1fr auto;padding:5px 10px;font-size:20px;line-height:1.25}
 .box li.me{background:var(--ink);color:var(--deep);font-weight:700}
 @media(max-aspect-ratio:115/100){#menu{background:linear-gradient(0deg,#081621cc,#08162100 65%)}#menu section{align-items:flex-end}#menu section>div{width:100%;max-width:520px}#s1{align-items:stretch!important}#s1>div{display:flex;flex-direction:column}#s1 p{margin-top:auto!important}}
-@media(max-width:400px){#touch button{width:66px;height:66px}#touch #tg{width:80px;height:80px;font-size:18px}}
 @media(max-width:520px){.go{flex:1}#lvl{flex:1 1 100%}#lvl button{flex:1}#laps{left:16px;transform:none;text-align:left;top:124px}}
-@media(max-height:560px){#touch #pedals{grid-template:"n b g"}#menu section{padding-top:20px;padding-bottom:16px}#menu h1{font-size:72px}#menu h2{font-size:36px;margin-bottom:8px}#menu p{margin-top:10px;font-size:17px}#pick,#tracks{gap:5px}#tracks{grid-template-columns:repeat(4,minmax(0,1fr))}#s2>div{width:min(620px,100%)!important}#tracks button{padding:8px}#tracks svg{height:54px}#tracks strong{font-size:19px}#pick button{padding:4px 12px}#pick i{font-size:15px;line-height:1.15}#pause,#end{justify-content:flex-start}#map{width:76px;height:76px}.touch #dash{top:142px}}
+@media(max-height:560px){#menu section{padding-top:20px;padding-bottom:16px}#menu h1{font-size:72px}#menu h2{font-size:36px;margin-bottom:8px}#menu p{margin-top:10px;font-size:17px}#pick,#tracks{gap:5px}#tracks{grid-template-columns:repeat(4,minmax(0,1fr))}#s2>div{width:min(620px,100%)!important}#tracks button{padding:8px}#tracks svg{height:54px}#tracks strong{font-size:19px}#pick button{padding:4px 12px}#pick i{font-size:15px;line-height:1.15}#pause,#end{justify-content:flex-start}#map{width:76px;height:76px}.touch #dash{top:142px}}
 </style>
 </head>
 <body>
@@ -110,7 +105,7 @@ button:focus-visible{outline:3px solid #fff;outline-offset:3px}
 
 <div id="touch">
   <div><button id="tl" aria-label="Esquerda"><svg viewBox="0 0 24 24"><path d="M17 3v18L4 12z"/></svg></button><button id="tr" aria-label="Direita"><svg viewBox="0 0 24 24"><path d="M7 3v18l13-9z"/></svg></button></div>
-  <div id="pedals"><button id="tn">Nitro</button><button id="tb">Freio</button><button id="tg">Acelerar</button></div>
+  <div><button id="tb">Freio</button><button id="tn">Nitro</button></div>
 </div>
 
 <main id="menu" tabindex="-1">
@@ -120,7 +115,7 @@ button:focus-visible{outline:3px solid #fff;outline-offset:3px}
   <section id="s3"><div><h2>Escolha o carro</h2><div id="pick" role="radiogroup" aria-label="Carro"></div><div class="row"><button class="alt" data-to="s4">Continuar</button></div></div></section>
   <section id="s4"><div><h2>Pronto para largar?</h2><p id="rec"></p>
     <div class="row"><div id="lvl" class="seg" role="radiogroup" aria-label="Dificuldade"></div><button class="go start">Largar</button></div>
-    <p id="keys"><span class="k">Setas ou WASD dirigem, espaço solta o nitro, P pausa, M corta o som.</span><span class="t">Segure Acelerar para andar. Nitro, Freio e as setas têm botões próprios na tela.</span></p>
+    <p id="keys"><span class="k">Setas ou WASD dirigem, espaço solta o nitro, P pausa, M corta o som.</span><span class="t">O carro acelera sozinho. Use os botões para virar, frear e soltar o nitro.</span></p>
     <div class="row gfx"><span>Gráficos</span><div class="seg"><button data-q="0">Leve</button><button data-q="1">Médio</button><button data-q="2">Alto</button></div></div></div></section>
 </main>
 <div id="load">Construindo a pista</div>

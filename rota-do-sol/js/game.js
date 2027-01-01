@@ -32,7 +32,7 @@ function reset(next) {
 }
 
 // ---------- entrada ----------
-const keys = new Set(), touch = { tl: 0, tr: 0, tb: 0, tn: 0, tg: 0 };
+const keys = new Set(), touch = { tl: 0, tr: 0, tb: 0, tn: 0 };
 const MAP = { ArrowLeft: 'l', KeyA: 'l', ArrowRight: 'r', KeyD: 'r', ArrowUp: 'u', KeyW: 'u', ArrowDown: 'd', KeyS: 'd', Space: 'n', ShiftLeft: 'n', ShiftRight: 'n' };
 addEventListener('keydown', e => {
   if (e.ctrlKey || e.metaKey || e.altKey) return;
@@ -55,10 +55,10 @@ for (const id in touch) {
 }
 function input() {
   const g = [...(navigator.getGamepads?.() || [])].find(Boolean), b = i => g?.buttons[i]?.pressed, ax = g?.axes[0] || 0;
-  const brake = keys.has('d') || touch.tb || b(6) || b(1);
+  const mob = document.body.classList.contains('touch'), brake = keys.has('d') || touch.tb || b(6) || b(1);
   let s = (keys.has('r') || touch.tr || b(15) ? 1 : 0) - (keys.has('l') || touch.tl || b(14) ? 1 : 0);
   if (!s && Math.abs(ax) > .15) s = ax;
-  return { s, brake, gas: !brake && (keys.has('u') || touch.tg || b(7) || b(0)), nitro: keys.has('n') || touch.tn || b(2) || b(5) };
+  return { s, brake, gas: !brake && (keys.has('u') || mob || b(7) || b(0)), nitro: keys.has('n') || touch.tn || b(2) || b(5) };
 }
 // Piloto automático do menu e depois da chegada
 function auto(c) {
