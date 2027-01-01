@@ -1,6 +1,6 @@
 # Rota do Sol
 
-Jogo de corrida arcade em 3D, em português. Três voltas contra sete rivais, da tarde até a noite, por praia, serra e cidade. Nenhum modelo ou imagem é carregado: geometria, texturas, céu e sons são gerados por código.
+Jogo de corrida arcade em 3D, em português. Quatro pistas contra sete rivais: praia, cidade noturna, montanha cheia de curvas e estrada de chão rural. Nenhum modelo ou imagem é carregado: geometria, texturas, céu e sons são gerados por código.
 
 Abra `index.html` no navegador. Não precisa instalar nada.
 
@@ -19,7 +19,7 @@ Gráficos: Leve, Médio ou Alto, no fim do menu e na pausa. Se o aparelho não a
 
 ## Arquivos
 
-- `js/track.js`: traçado, altura, zonas e obstáculos
+- `js/track.js`: as pistas (`TRACKS`: traçado, altura, horário, voltas, aderência) e os obstáculos de cada uma
 - `js/textures.js`: ruído, mapas de normal e rugosidade, folhagem, fachadas, placas
 - `js/models.js`: geometria dos carros, árvores, palmeiras, casas e objetos
 - `js/world.js`: céu HDR, luz e sombras, terreno, asfalto com reflexo planar, mar, instâncias e partículas

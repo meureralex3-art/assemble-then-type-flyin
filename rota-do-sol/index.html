@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Rota do Sol</title>
-<meta name="claude:search" content="Jogo de corrida arcade em 3D no navegador. O menu rola como um filme: a câmera gira em volta do carro e o sol se põe. O jogador escolhe carro e dificuldade e disputa três voltas contra sete rivais entre praia, serra e cidade, da tarde até a noite, com nitro, vácuo e recordes. Teclado, controle ou toque. 3D racing game, arcade racer.">
+<meta name="claude:search" content="Jogo de corrida arcade em 3D no navegador. O menu rola como um filme: a câmera gira em volta do carro e o sol se põe. O jogador define carro e dificuldade, escolhe uma de quatro pistas (praia, cidade noturna, montanha com curvas e estrada de chão rural) e corre contra sete rivais, com nitro, vácuo e recordes. Teclado, controle ou toque. 3D racing game, arcade racer.">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,500;0,700;1,800&display=swap">
 <style>
@@ -58,7 +58,13 @@ button:focus-visible{outline:3px solid #fff;outline-offset:3px}
 #menu #rec{margin:0 0 16px}
 #load{position:fixed;inset:0;display:grid;place-items:center;text-align:center;padding:24px;background:var(--deep);font-size:28px;font-weight:700}
 .gfx{align-items:center!important;font-size:17px}
-#pick{display:grid;gap:8px}
+#pick,#tracks{display:grid;gap:8px}
+#tracks{grid-template-columns:repeat(2,minmax(0,1fr))}
+#tracks button{background:#0c2231d9;border-radius:8px;padding:12px;text-align:left;font-size:16px;line-height:1.2;display:flex;flex-direction:column;gap:8px}
+#tracks button[aria-checked=true]{background:var(--ink);color:var(--deep)}
+#tracks svg{width:100%;height:84px;fill:none;stroke:currentColor;stroke-width:5;stroke-linejoin:round}
+#tracks button[aria-checked=true] svg{stroke:var(--coral)}
+#tracks strong{display:block;font-size:25px;line-height:1.05;font-style:italic;font-weight:800}
 #pick button{background:#0c2231d9;border-radius:8px;padding:10px 14px 12px;text-align:left;display:grid;grid-template-columns:1fr 1.5fr;column-gap:14px;align-items:center;border:2px solid transparent}
 #pick button[aria-checked=true]{background:var(--ink);color:var(--deep)}
 #pick strong{grid-row:1/4;font-size:28px;line-height:1;font-style:italic;font-weight:800;display:flex;align-items:center;gap:10px}
@@ -83,7 +89,7 @@ button:focus-visible{outline:3px solid #fff;outline-offset:3px}
 .box li.me{background:var(--ink);color:var(--deep);font-weight:700}
 @media(max-aspect-ratio:115/100){#menu{background:linear-gradient(0deg,#081621cc,#08162100 65%)}#menu section{align-items:flex-end}#menu section>div{width:100%;max-width:520px}#s1{align-items:stretch!important}#s1>div{display:flex;flex-direction:column}#s1 p{margin-top:auto!important}}
 @media(max-width:520px){.go{flex:1}#lvl{flex:1 1 100%}#lvl button{flex:1}#laps{left:16px;transform:none;text-align:left;top:124px}}
-@media(max-height:560px){#menu section{padding-top:20px;padding-bottom:16px}#menu h1{font-size:72px}#menu h2{font-size:36px;margin-bottom:8px}#menu p{margin-top:10px;font-size:17px}#pick{gap:5px}#pick button{padding:4px 12px}#pick i{font-size:15px;line-height:1.15}#pause,#end{justify-content:flex-start}#map{width:76px;height:76px}.touch #dash{top:142px}}
+@media(max-height:560px){#menu section{padding-top:20px;padding-bottom:16px}#menu h1{font-size:72px}#menu h2{font-size:36px;margin-bottom:8px}#menu p{margin-top:10px;font-size:17px}#pick,#tracks{gap:5px}#tracks{grid-template-columns:repeat(4,minmax(0,1fr))}#s2>div{width:min(620px,100%)!important}#tracks button{padding:8px}#tracks svg{height:54px}#tracks strong{font-size:19px}#pick button{padding:4px 12px}#pick i{font-size:15px;line-height:1.15}#pause,#end{justify-content:flex-start}#map{width:76px;height:76px}.touch #dash{top:142px}}
 </style>
 </head>
 <body>
@@ -103,10 +109,11 @@ button:focus-visible{outline:3px solid #fff;outline-offset:3px}
 </div>
 
 <main id="menu" tabindex="-1">
-  <section id="s1"><div><h1>Rota <br>do Sol</h1><p>Três voltas do fim da tarde até a noite. Sete rivais. Largue em último e chegue na frente.</p>
-    <div class="row"><button class="go start">Largar</button><button class="alt" data-to="s2">Escolher carro</button></div></div></section>
-  <section id="s2"><div><h2>Escolha o carro</h2><div id="pick" role="radiogroup" aria-label="Carro"></div><div class="row"><button class="alt" data-to="s3">Continuar</button></div></div></section>
-  <section id="s3"><div><h2>Pronto para a noite?</h2><p id="rec"></p>
+  <section id="s1"><div><h1>Rota <br>do Sol</h1><p>Quatro pistas: praia, cidade, montanha e roça. Sete rivais. Largue em último e chegue na frente.</p>
+    <div class="row"><button class="go start">Largar</button><button class="alt" data-to="s2">Escolher pista</button></div></div></section>
+  <section id="s2"><div><h2>Escolha a pista</h2><div id="tracks" role="radiogroup" aria-label="Pista"></div><div class="row"><button class="alt" data-to="s3">Continuar</button></div></div></section>
+  <section id="s3"><div><h2>Escolha o carro</h2><div id="pick" role="radiogroup" aria-label="Carro"></div><div class="row"><button class="alt" data-to="s4">Continuar</button></div></div></section>
+  <section id="s4"><div><h2>Pronto para largar?</h2><p id="rec"></p>
     <div class="row"><div id="lvl" class="seg" role="radiogroup" aria-label="Dificuldade"></div><button class="go start">Largar</button></div>
     <p id="keys"><span class="k">Setas ou WASD dirigem, espaço solta o nitro, P pausa, M corta o som.</span><span class="t">O carro acelera sozinho. Use os botões para virar, frear e soltar o nitro.</span></p>
     <div class="row gfx"><span>Gráficos</span><div class="seg"><button data-q="0">Leve</button><button data-q="1">Médio</button><button data-q="2">Alto</button></div></div></div></section>

@@ -46,6 +46,7 @@ const TEX = (() => {
   // tufo de folhas
   T.leaf = texOf(canvas(128, 128, g => {
     for (let i = 0; i < 64; i++) { const a = r() * 7, d = Math.sqrt(r()) * 44, x = 64 + Math.cos(a) * d, y = 64 + Math.sin(a) * d, v = 165 + r() * 90 | 0; g.save(); g.translate(x, y); g.rotate(a + (r() - .5) * 1.4); g.fillStyle = `rgb(${v},${v},${v})`; g.beginPath(); g.ellipse(6, 0, 13, 5.5, 0, 0, 7); g.fill(); g.restore(); }
+    g.fillStyle = '#eee'; g.beginPath(); g.arc(64, 64, 9, 0, 7); g.fill(); // ponto cheio usado pelos troncos
   }), 0, { srgb: 1 });
   // folha de palmeira: nervura na horizontal
   T.frond = texOf(canvas(256, 64, g => {
@@ -63,10 +64,18 @@ const TEX = (() => {
   T.wallE = texOf(canvas(256, 256, (g, w) => { g.fillStyle = '#000'; g.fillRect(0, 0, w, w); cell((c, x, y) => { if (!lit[y * 4 + x]) return; c.fillStyle = ['#ffc46b', '#ffdca0', '#ff9e4a'][(x + y) % 3]; c.fillRect(19, 15, 26, 34); c.fillStyle = '#3a2412'; c.fillRect(31, 15, 2, 34); c.fillRect(19, 30, 26, 2); })(g, w); }), 0, { srgb: 1 });
   T.tile = normalTex(heights(canvas(128, 128, g => { for (let x = 0; x < 128; x++) { const v = Math.abs(Math.sin(x / 128 * Math.PI * 8)) * 200; g.fillStyle = `rgb(${v},${v},${v})`; g.fillRect(x, 0, 1, 128); } g.fillStyle = 'rgba(0,0,0,.5)'; for (let y = 0; y < 128; y += 32) g.fillRect(0, y, 128, 4); })), 128, 3);
 
+  // torres: 16x16 janelas, com um sorteio de luzes; milho
+  const t16 = (f) => canvas(512, 512, (g, w) => { for (let y = 0; y < 16; y++) for (let x = 0; x < 16; x++) f(g, x * 32, y * 32, x, y); }), lum = Array.from({ length: 256 }, () => r());
+  T.tower = texOf(t16((g, x, y) => { g.fillStyle = '#d6d3da'; g.fillRect(x, y, 32, 32); g.fillStyle = '#26303f'; g.fillRect(x + 4, y + 6, 24, 20); g.fillStyle = '#a5a2ad'; g.fillRect(x, y + 29, 32, 3); }), 0, { srgb: 1 });
+  T.towerE = texOf(t16((g, x, y, i, j) => { g.fillStyle = '#000'; g.fillRect(x, y, 32, 32); const v = lum[j * 16 + i]; if (v > .42) return; g.globalAlpha = .35 + v * 1.5; g.fillStyle = v < .2 ? '#ffc274' : v < .33 ? '#ffe3b0' : '#a9ccff'; g.fillRect(x + 4, y + 6, 24, 20); g.globalAlpha = 1; g.fillStyle = '#000'; g.fillRect(x + 15, y + 6, 2, 20); }), 0, { srgb: 1 });
+  T.corn = texOf(canvas(128, 192, g => { for (let i = 0; i < 9; i++) { const x = 10 + i * 13.5, v = 160 + r() * 80 | 0; g.strokeStyle = g.fillStyle = `rgb(${v},${v},${v})`; g.lineWidth = 3.5; g.beginPath(); g.moveTo(x, 192); g.lineTo(x + 2, 20 + r() * 20); g.stroke(); for (let y = 44; y < 180; y += 21) { const s = (y / 21 | 0) % 2 ? 1 : -1; g.beginPath(); g.moveTo(x, y); g.quadraticCurveTo(x + s * 12, y - 20, x + s * 22, y + 6); g.quadraticCurveTo(x + s * 11, y - 8, x, y + 7); g.fill(); } } }), 0, { srgb: 1 });
+
   const FONT = '"Barlow Condensed","Arial Narrow",sans-serif', redraw = [];
   const sign = (w, h, f) => { const c = canvas(w, h, f), t = texOf(c, 0, { srgb: 1 }); t.wrapS = t.wrapT = THREE.ClampToEdgeWrapping; redraw.push(() => { f(c.getContext('2d'), w, h); t.needsUpdate = true; }); return t; };
   const ad = (bg, fg, a, b) => sign(512, 256, (g, w, h) => { g.fillStyle = bg; g.fillRect(0, 0, w, h); g.fillStyle = 'rgba(255,255,255,.2)'; g.beginPath(); g.arc(430, 70, 120, 0, 7); g.fill(); g.fillStyle = fg; g.textBaseline = 'middle'; g.font = `italic 800 112px ${FONT}`; g.fillText(a, 32, 104, 448); g.font = `700 48px ${FONT}`; g.fillText(b, 34, 196, 440); });
   T.ads = [ad('#0f8b8d', '#fff6e4', 'Caju Gelado', 'logo depois da curva'), ad('#ff5a3c', '#fff6e4', 'Pastel do Zeca', 'aberto até tarde'), ad('#ffd23e', '#12324a', 'Rádio Maré', 'a trilha da estrada')];
+  const neon = (txt, c) => sign(128, 384, (g, w, h) => { g.fillStyle = '#0a0810'; g.fillRect(0, 0, w, h); g.strokeStyle = c; g.lineWidth = 6; g.strokeRect(9, 9, w - 18, h - 18); g.fillStyle = c; g.textAlign = 'center'; g.textBaseline = 'middle'; const q = (h - 44) / txt.length; g.font = `800 ${Math.min(84, q * 1.02)}px ${FONT}`; [...txt].forEach((l, i) => g.fillText(l, w / 2, 24 + q * (i + .54))); });
+  T.neon = [neon('HOTEL', '#ff4fa3'), neon('PASTEL', '#ffb52e'), neon('KARAOKÊ', '#39d0ff'), neon('CINEMA', '#ff5340'), neon('SUCOS', '#5dff8f'), neon('24 H', '#b98cff')];
   T.gate = sign(1024, 128, (g, w, h) => { g.fillStyle = '#0d2a40'; g.fillRect(0, 0, w, h); for (let i = 0; i < 64; i++) for (let j = 0; j < 2; j++) { g.fillStyle = (i + j) % 2 ? '#fff' : '#111'; g.fillRect(i * 16, 102 + j * 13, 16, 13); } g.fillStyle = '#ffd23e'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.font = `italic 800 98px ${FONT}`; g.fillText('ROTA DO SOL', w / 2, 54, 900); });
   T.chev = sign(256, 128, (g, w, h) => { g.fillStyle = '#16131f'; g.fillRect(0, 0, w, h); g.fillStyle = '#ffd23e'; for (const x of [22, 96, 170]) { g.beginPath(); for (const [a, b] of [[0, 14], [28, 14], [62, 64], [28, 114], [0, 114], [34, 64]]) g.lineTo(x + a, b); g.fill(); } });
   document.fonts?.load(`italic 800 20px "Barlow Condensed"`).then(() => redraw.forEach(f => f()), () => {});
